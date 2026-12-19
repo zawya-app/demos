@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf8f3">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>مركز د. عاطف مراد — معاينة للمراجعة</title>
+<meta name="description" content="صفحة معاينة للمراجعة. ليست الموقع الرسمي للمركز.">
+
+<!-- ══════════════════════════════════════════════════════════════════
+     ✏️  عدّل بيانات العيادة من هنا وبس — مفيش حاجة تانية تتغير
+     ══════════════════════════════════════════════════════════════════ -->
+<script>
+var CLINIC = {
+  name:        "مركز د. عاطف مراد",              // اسم المركز زي ما هيظهر في الصفحة
+  doctor:      "د. عاطف مراد",                    // اسم الدكتور
+  specialty:   "طب وتجميل الأسنان",               // التخصص
+  city:        "طنطا",
+  tagline:     "علاج وتجميل الأسنان لكل أفراد الأسرة، بمواعيد مريحة وحجز سهل على واتساب.",
+  phone:       "01002223380",                     // رقم التليفون
+  whatsapp:    "01002223380",                     // رقم الواتساب
+  address:     "طنطا، الغربية",                   // العنوان — اكتب الشارع بالتفصيل
+  addressNote: "العنوان بالتفصيل بيتكتب هنا بعد ما المركز يأكد الشارع.",
+  mapQuery:    "مركز د عاطف مراد طنطا",
+  bookingMsg:  "السلام عليكم، عايز أحجز موعد في مركز د. عاطف مراد. إمتى أقرب ميعاد متاح؟",
+
+  services: [                                     // كل خدمة: عنوان + سطر واحد
+    { icon: "tooth",   title: "حشو وعلاج التسوس",   line: "حشو تجميلي بلون السن، ببنحّد الوجع من أول زيارة." },
+    { icon: "nerve",   title: "علاج العصب",         line: "علاج جذور الأسنان بدقة عشان تحافظ على سنك بدل الخلع." },
+    { icon: "crown",   title: "تركيبات وتيجان",     line: "تيجان زيركون وإيماكس شكلها طبيعي وتدوم سنين." },
+    { icon: "implant", title: "زراعة الأسنان",      line: "زراعة بتعوّض السن المفقود وتشتغل زي سنك الأصلي." },
+    { icon: "braces",  title: "تقويم الأسنان",      line: "تقويم ثابت ومتحرك لترتيب الأسنان وتحسين العضة." },
+    { icon: "sparkle", title: "تنظيف وتبييض",       line: "إزالة الجير والتصبغات، وجلسة تبييض تفرق من أول مرة." },
+    { icon: "child",   title: "أسنان الأطفال",      line: "تعامل هادي مع الصغيرين، وتوعية بالتفريش الصح." }
+  ],
+
+  reasons: [
+    "مش هتستنى على التليفون — ابعت رسالة في أي وقت، بنرد عليك في نفس اليوم.",
+    "بنقولك أقرب المواعيد المتاحة قبل ما تتحرك من البيت.",
+    "التأكيد بيوصلك على نفس المحادثة، مفيش لبس في الميعاد.",
+    "بنفتح ملفك ونجهّز اللي محتاجه قبل ما توصل، فالزيارة تبقى أقصر."
+  ],
+
+  hours: [                                        // d: 0=الأحد … 6=السبت
+    { d: 6, day: "السبت",   time: "2 م – 10 م" },
+    { d: 0, day: "الأحد",   time: "2 م – 10 م" },
+    { d: 1, day: "الاثنين", time: "2 م – 10 م" },
+    { d: 2, day: "الثلاثاء",time: "2 م – 10 م" },
+    { d: 3, day: "الأربعاء",time: "2 م – 10 م" },
+    { d: 4, day: "الخميس",  time: "2 م – 10 م" },
+    { d: 5, day: "الجمعة",  time: "مغلق", closed: true }
+  ],
+  hoursNote: "الحجز المسبق بيقلل الانتظار، ولو عندك وجع بنحاول نظبطلك نفس اليوم.",
+
+  /* ── وضع المعاينة: البانر والعلامات والأزرار المتوقفة ── */
+  reviewMode:  true,
+  reviewTitle: "معاينة للمراجعة — دي مش الموقع الرسمي للمركز",
+  reviewText:  "الصفحة دي معمولة عشان المركز يشوف شكل الموقع قبل ما نعمله. المواعيد والخدمات والأسماء اللي تحت أمثلة للعرض، والحجز والتليفون متوقفين في النسخة دي.",
+  sampleTag:   "مثال",
+
+  demoNote: true,
+  demoText: "نسخة تجريبية للمراجعة — المواعيد والعنوان والخدمات أمثلة، ومش بيانات المركز الرسمية."
+};
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#14322d;
+    --ink-soft:#4a625d;
+    --teal:#0e7c6b;
+    --teal-dark:#0a6155;
+    --mint:#e9f4f0;
+    --mint-2:#d8ece5;
+    --sand:#fbf8f3;
+    --card:#ffffff;
+    --line:#e7e1d6;
+    --wa:#25d366;
+    --warn-bg:#fff3dd;
+    --warn-line:#efd5a2;
+    --warn-ink:#6d4a10;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--sand);color:var(--ink);
+    font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    font-size:16px;line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  h1,h2,h3,p,ul{margin:0}
+  h2{font-size:20px;font-weight:700;letter-spacing:-.2px}
+  .sec{padding:30px 0}
+  .sec-head{margin-bottom:16px}
+  .sec-head p{color:var(--ink-soft);font-size:14.5px;margin-top:4px}
+
+  /* ── review banner ── */
+  .review{
+    background:var(--warn-bg);border-bottom:2px solid var(--warn-line);color:var(--warn-ink);
+    padding:12px 18px;
+  }
+  .review-in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:flex-start}
+  .review-ico{width:22px;height:22px;flex:none;margin-top:3px}
+  .review-t{font-weight:700;font-size:14px;line-height:1.6}
+  .review-p{font-size:12.8px;line-height:1.7;margin-top:2px}
+
+  /* ── header ── */
+  .top{padding:14px 0 0}
+  .brand{display:flex;align-items:center;gap:10px}
+  .mark{
+    width:40px;height:40px;border-radius:13px;background:var(--teal);
+    display:grid;place-items:center;color:#fff;flex:none;
+    box-shadow:0 6px 14px rgba(14,124,107,.22);
+  }
+  .mark svg{width:22px;height:22px}
+  .brand-txt{line-height:1.35}
+  .brand-name{display:block;font-weight:700;font-size:15.5px}
+  .brand-sub{display:block;font-size:12.5px;color:var(--ink-soft)}
+
+  /* ── hero ── */
+  .hero{position:relative;overflow:hidden;padding-bottom:6px}
+  .hero:before{
+    content:"";position:absolute;inset:-90px -40% auto -40%;height:420px;
+    background:radial-gradient(60% 60% at 50% 40%,#e3f2ec 0%,rgba(227,242,236,0) 72%);
+    z-index:0;
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;
+    background:#fff;border:1px solid var(--line);color:var(--teal-dark);
+    font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px;margin-top:20px;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--wa)}
+  .hero h1{font-size:clamp(27px,7.4vw,38px);line-height:1.35;font-weight:700;letter-spacing:-.6px;margin-top:14px}
+  .hero .lead{color:var(--ink-soft);font-size:15.5px;margin-top:10px;max-width:34ch}
+
+  .cta{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    border-radius:16px;padding:16px 20px;font-weight:700;font-size:16.5px;
+    border:1px solid transparent;transition:transform .15s ease, box-shadow .15s ease;
+    font-family:inherit;width:100%;cursor:pointer;text-align:center;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-wa{
+    background:var(--teal);color:#fff;
+    box-shadow:0 10px 22px rgba(14,124,107,.26);
+  }
+  .btn-wa svg{width:20px;height:20px;flex:none}
+  .btn-ghost{
+    background:#fff;border-color:var(--line);color:var(--ink);font-weight:600;font-size:15.5px;
+  }
+  .btn-ghost svg{width:18px;height:18px;color:var(--teal)}
+  .btn.is-inert{cursor:default}
+  .micro{font-size:12.5px;color:var(--ink-soft);text-align:center;margin-top:8px}
+  .cta-note{
+    margin-top:10px;background:var(--warn-bg);border:1px solid var(--warn-line);
+    color:var(--warn-ink);font-size:13px;line-height:1.7;border-radius:12px;padding:10px 12px;text-align:center;
+  }
+
+  /* ── sample tag ── */
+  .tag{
+    display:inline-block;font-size:11px;font-weight:700;color:var(--warn-ink);
+    background:var(--warn-bg);border:1px solid var(--warn-line);
+    border-radius:999px;padding:1px 8px;margin-inline-start:8px;vertical-align:middle;
+    letter-spacing:0;
+  }
+
+  /* ── cards ── */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:18px;
+  }
+  .grid{display:grid;gap:12px}
+  .svc{display:flex;gap:13px;align-items:flex-start}
+  .ico{
+    width:42px;height:42px;border-radius:13px;background:var(--mint);
+    color:var(--teal-dark);display:grid;place-items:center;flex:none;
+  }
+  .ico svg{width:22px;height:22px}
+  .svc h3{font-size:15.5px;font-weight:700}
+  .svc p{font-size:13.8px;color:var(--ink-soft);line-height:1.7}
+
+  /* ── why online ── */
+  .why{background:var(--mint);border-color:var(--mint-2)}
+  .why-list{display:grid;gap:12px;margin-top:14px}
+  .why-item{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;line-height:1.75}
+  .tick{
+    width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;
+    display:grid;place-items:center;flex:none;margin-top:4px;
+  }
+  .tick svg{width:12px;height:12px}
+
+  /* ── hours ── */
+  .hours{display:grid;gap:0;margin-top:6px}
+  .hour{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:10px 2px;border-bottom:1px dashed var(--line);font-size:14.5px;
+  }
+  .hour:last-child{border-bottom:0}
+  .hour .t{font-weight:600}
+  .hour .v{color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .hour.closed .v{color:#b0483f}
+  .hour.today{background:var(--mint);border-radius:12px;padding:10px 12px;border-bottom-color:transparent;margin:2px 0}
+  .hour.today .t{color:var(--teal-dark)}
+  .chip{
+    font-size:11px;font-weight:700;color:#fff;background:var(--teal);
+    border-radius:999px;padding:2px 8px;margin-inline-start:7px;vertical-align:middle;
+  }
+  .hours-note{font-size:13px;color:var(--ink-soft);margin-top:12px}
+
+  /* ── location ── */
+  .loc{display:flex;gap:13px;align-items:flex-start}
+  .loc h3{font-size:15.5px;font-weight:700}
+  .loc p{font-size:14px;color:var(--ink-soft)}
+  .loc .btn{margin-top:14px}
+
+  /* ── footer ── */
+  footer{padding:26px 0 34px;border-top:1px solid var(--line);margin-top:26px}
+  .foot-in{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink-soft)}
+  .foot-name{font-weight:700;color:var(--ink)}
+  .demo-note{font-size:11.5px;color:#8b9a96;margin-top:12px;line-height:1.6}
+
+  /* ── sticky bar ── */
+  .bar{
+    position:fixed;inset:auto 0 0 0;z-index:30;
+    background:rgba(251,248,243,.94);backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);
+    padding:10px 18px calc(10px + env(safe-area-inset-bottom));
+    display:none;
+  }
+  .bar .btn{padding:14px 18px;font-size:15.5px}
+
+  @media (min-width:640px){
+    .grid.svc-grid{grid-template-columns:1fr 1fr}
+    .sec{padding:38px 0}
+    h2{font-size:22px}
+  }
+  @media (max-width:639px){
+    .bar{display:block}
+    body{padding-bottom:82px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="review" id="reviewBar" hidden>
+  <div class="review-in">
+    <svg class="review-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.6 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.5M12 17h.01"/></svg>
+    <div>
+      <p class="review-t" id="reviewTitle"></p>
+      <p class="review-p" id="reviewText"></p>
+    </div>
+  </div>
+</div>
+
+<div class="top wrap">
+  <div class="brand">
+    <span class="mark" id="mark"></span>
+    <span class="brand-txt">
+      <span class="brand-name" id="brandName"></span>
+      <span class="brand-sub" id="brandSub"></span>
+    </span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span><span id="eyebrow"></span></span>
+    <h1 id="clinicName"></h1>
+    <p class="lead" id="lead"></p>
+
+    <div class="cta" id="heroCta">
+      <a class="btn btn-wa" id="waTop" href="#">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.54 3.75 1.5 5.3L2 22l4.98-1.65a9.8 9.8 0 0 0 5.06 1.4c5.44 0 9.84-4.4 9.84-9.84C21.88 6.4 17.48 2 12.04 2Zm5.7 13.9c-.24.68-1.4 1.3-1.94 1.35-.54.06-1.03.26-3.5-.72-2.98-1.18-4.86-4.24-5-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.45.75-2.16 1.03-2.46.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.5-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.3.15.47.13.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.7.8 2 .95.28.15.47.22.54.34.07.13.07.73-.17 1.42Z"/></svg>
+        <span>احجز موعدك على واتساب</span>
+      </a>
+      <a class="btn btn-ghost" id="callTop" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+        <span id="callLabel"></span>
+      </a>
+    </div>
+    <p class="micro" id="micro"></p>
+  </div>
+</header>
+
+<main>
+  <section class="sec wrap" id="services">
+    <div class="sec-head">
+      <h2>خدماتنا<span class="tag" id="svcTag" hidden></span></h2>
+      <p>من الحشو البسيط لحد الزراعة والتقويم، كله في مكان واحد.</p>
+    </div>
+    <div class="grid svc-grid" id="svcGrid"></div>
+  </section>
+
+  <section class="sec wrap">
+    <div class="card why">
+      <h2>ليه تعمل حجز أونلاين؟</h2>
+      <div class="why-list" id="whyList"></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="hours">
+    <div class="card">
+      <h2>مواعيد العمل<span class="tag" id="hoursTag" hidden></span></h2>
+      <div class="hours" id="hoursList"></div>
+      <p class="hours-note" id="hoursNote"></p>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="location">
+    <div class="card">
+      <div class="loc">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+        </span>
+        <div>
+          <h3><span id="locTitle">العيادة</span><span class="tag" id="locTag" hidden></span></h3>
+          <p id="locText"></p>
+        </div>
+      </div>
+      <a class="btn btn-ghost" id="mapBtn" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
+        <span>افتح الموقع على الخريطة</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec wrap">
+    <div class="card" style="text-align:center;background:linear-gradient(180deg,#fff, #f4faf8)">
+      <h2>محتاج تحجز أو تسأل؟</h2>
+      <p style="color:var(--ink-soft);font-size:14.5px;margin-top:6px">ابعت رسالة على واتساب، وبنرد عليك ونظبطلك الميعاد.</p>
+      <a class="btn btn-wa" id="waBottom" href="#" style="margin-top:14px">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.54 3.75 1.5 5.3L2 22l4.98-1.65a9.8 9.8 0 0 0 5.06 1.4c5.44 0 9.84-4.4 9.84-9.84C21.88 6.4 17.48 2 12.04 2Zm5.7 13.9c-.24.68-1.4 1.3-1.94 1.35-.54.06-1.03.26-3.5-.72-2.98-1.18-4.86-4.24-5-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.45.75-2.16 1.03-2.46.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.5-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.3.15.47.13.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.7.8 2 .95.28.15.47.22.54.34.07.13.07.73-.17 1.42Z"/></svg>
+        <span>احجز على واتساب</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="foot-in">
+    <span class="foot-name" id="footName"></span>
+    <span id="footPhone"></span>
+  </div>
+  <p class="demo-note" id="demoNote"></p>
+</footer>
+
+<div class="bar">
+  <a class="btn btn-wa" id="waBar" href="#">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.54 3.75 1.5 5.3L2 22l4.98-1.65a9.8 9.8 0 0 0 5.06 1.4c5.44 0 9.84-4.4 9.84-9.84C21.88 6.4 17.48 2 12.04 2Zm5.7 13.9c-.24.68-1.4 1.3-1.94 1.35-.54.06-1.03.26-3.5-.72-2.98-1.18-4.86-4.24-5-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.45.75-2.16 1.03-2.46.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.5-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.3.15.47.13.65-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.7.8 2 .95.28.15.47.22.54.34.07.13.07.73-.17 1.42Z"/></svg>
+    <span>احجز على واتساب</span>
+  </a>
+</div>
+
+<noscript>
+  <div class="wrap" style="padding:24px 18px;background:#fff;border-top:1px solid #e7e1d6">
+    <p>دي صفحة معاينة للمراجعة. الحجز والتليفون متوقفين فيها.</p>
+  </div>
+</noscript>
+
+<script>
+(function () {
+  var C = CLINIC;
+
+  var ICONS = {
+    tooth:   '<path d="M12 3.2c-2.2 0-3-1.1-4.6-1.1C5.4 2.1 3.8 3.8 3.8 6.2c0 2 .8 3.3 1.4 5.1.5 1.6.6 3 .8 5 .2 2 .7 4 1.9 4 1.2 0 1.2-2 1.6-3.6.3-1.2.7-1.9 1.5-1.9s1.2.7 1.5 1.9c.4 1.6.4 3.6 1.6 3.6 1.2 0 1.7-2 1.9-4 .2-2 .3-3.4.8-5 .6-1.8 1.4-3.1 1.4-5.1 0-2.4-1.6-4.1-3.6-4.1-1.6 0-2.4 1.1-4.6 1.1Z"/>',
+    nerve:   '<path d="M12 3.2c-2.2 0-3-1.1-4.6-1.1C5.4 2.1 3.8 3.8 3.8 6.2c0 2 .8 3.3 1.4 5.1.5 1.6.6 3 .8 5 .2 2 .7 4 1.9 4 1.2 0 1.2-2 1.6-3.6.3-1.2.7-1.9 1.5-1.9s1.2.7 1.5 1.9c.4 1.6.4 3.6 1.6 3.6 1.2 0 1.7-2 1.9-4 .2-2 .3-3.4.8-5 .6-1.8 1.4-3.1 1.4-5.1 0-2.4-1.6-4.1-3.6-4.1-1.6 0-2.4 1.1-4.6 1.1Z"/><path d="M12 7v5.5" stroke-width="1.2"/>',
+    crown:   '<path d="M12 3.2c-2.2 0-3-1.1-4.6-1.1C5.4 2.1 3.8 3.8 3.8 6.2c0 2 .8 3.3 1.4 5.1.5 1.6.6 3 .8 5 .2 2 .7 4 1.9 4 1.2 0 1.2-2 1.6-3.6.3-1.2.7-1.9 1.5-1.9s1.2.7 1.5 1.9c.4 1.6.4 3.6 1.6 3.6 1.2 0 1.7-2 1.9-4 .2-2 .3-3.4.8-5 .6-1.8 1.4-3.1 1.4-5.1 0-2.4-1.6-4.1-3.6-4.1-1.6 0-2.4 1.1-4.6 1.1Z"/><path d="M6.7 7.9h10.6"/>',
+    implant: '<path d="M12 2.8v4.2"/><path d="M8.8 7h6.4l-1.2 3.4H10z"/><path d="M12 10.4v7.6"/><path d="M10.2 11.8h3.6M10.6 14.4h2.8M11 17h2"/>',
+    braces:  '<rect x="3.4" y="9.2" width="5" height="5" rx="1.4"/><rect x="9.5" y="9.2" width="5" height="5" rx="1.4"/><rect x="15.6" y="9.2" width="5" height="5" rx="1.4"/><path d="M2 11.7h20" stroke-width="1.1" opacity=".45"/>',
+    sparkle: '<path d="M11 3.6l1.5 4.1 4.1 1.5-4.1 1.5L11 14.8 9.5 10.7 5.4 9.2l4.1-1.5z"/><path d="M17.6 14.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/>',
+    child:   '<circle cx="12" cy="12" r="8.2"/><path d="M8.8 14.2c.9 1.3 1.9 1.9 3.2 1.9s2.3-.6 3.2-1.9"/><circle cx="9.6" cy="10.2" r=".9" fill="currentColor" stroke="none"/><circle cx="14.4" cy="10.2" r=".9" fill="currentColor" stroke="none"/>'
+  };
+
+  function icon(name) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || ICONS.tooth) + '</svg>';
+  }
+
+  function digits(s) { return String(s || "").replace(/[^0-9]/g, ""); }
+  function intl(phone) {
+    var d = digits(phone);
+    if (d.indexOf("00") === 0) d = d.slice(2);
+    if (d.indexOf("20") === 0) return d;
+    if (d.charAt(0) === "0") return "20" + d.slice(1);
+    return d;
+  }
+  var waHref = "https://wa.me/" + intl(C.whatsapp) + "?text=" + encodeURIComponent(C.bookingMsg);
+  var telHref = "tel:" + digits(C.phone);
+  var mapHref = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(C.mapQuery || (C.name + " " + C.city));
+
+  function set(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
+  function href(id, url) { var el = document.getElementById(id); if (el) el.setAttribute("href", url); }
+  function showTag(id, text) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    el.hidden = false;
+  }
+
+  document.getElementById("mark").innerHTML = icon("tooth");
+  set("brandName", C.name);
+  set("brandSub", C.specialty + " — " + C.city);
+  set("eyebrow", "عيادة أسنان في " + C.city);
+  set("clinicName", C.name);
+  set("lead", C.tagline);
+
+  document.title = C.name + (C.reviewMode ? " — معاينة للمراجعة" : " — أسنان في " + C.city);
+
+  set("callLabel", "اتصل: " + C.phone);
+
+  set("locTitle", "العيادة في " + C.city);
+  set("locText", C.address + ". " + C.addressNote);
+
+  document.getElementById("svcGrid").innerHTML = C.services.map(function (s) {
+    return '<article class="card svc"><span class="ico">' + icon(s.icon) + '</span>' +
+           '<div><h3>' + s.title + '</h3><p>' + s.line + '</p></div></article>';
+  }).join("");
+
+  document.getElementById("whyList").innerHTML = C.reasons.map(function (r) {
+    return '<div class="why-item"><span class="tick">' +
+           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>' +
+           '</span><span>' + r + '</span></div>';
+  }).join("");
+
+  var today = new Date().getDay();
+  document.getElementById("hoursList").innerHTML = C.hours.map(function (h) {
+    var isToday = h.d === today;
+    return '<div class="hour' + (h.closed ? " closed" : "") + (isToday ? " today" : "") + '">' +
+           '<span class="t">' + h.day + (isToday ? '<span class="chip">النهارده</span>' : '') + '</span>' +
+           '<span class="v">' + h.time + '</span></div>';
+  }).join("");
+  set("hoursNote", C.hoursNote);
+
+  set("footName", C.name + " — " + C.city);
+  set("footPhone", C.phone);
+
+  if (C.demoNote) { set("demoNote", C.demoText); }
+  else { var dn = document.getElementById("demoNote"); if (dn) dn.remove(); }
+
+  /* ── review mode ── */
+  var PREVIEW_NOTE = "الحجز متوقف في نسخة المعاينة — الصفحة دي للعرض والمراجعة بس، ومفيش أي رسالة أو مكالمة بتتبعت من هنا.";
+
+  function noteAfter(el, text) {
+    var old = el.parentNode.querySelector(".cta-note");
+    if (old) old.remove();
+    var p = document.createElement("p");
+    p.className = "cta-note";
+    p.setAttribute("role", "status");
+    p.textContent = text;
+    el.insertAdjacentElement("afterend", p);
+  }
+
+  function makeInert(el, note) {
+    if (!el) return;
+    el.removeAttribute("href");
+    el.removeAttribute("target");
+    el.removeAttribute("rel");
+    el.setAttribute("role", "button");
+    el.setAttribute("aria-disabled", "true");
+    el.setAttribute("tabindex", "0");
+    el.classList.add("is-inert");
+    var go = function (e) { e.preventDefault(); noteAfter(el, note); };
+    el.addEventListener("click", go);
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") go(e);
+    });
+  }
+
+  if (C.reviewMode) {
+    var bar = document.getElementById("reviewBar");
+    bar.hidden = false;
+    set("reviewTitle", C.reviewTitle);
+    set("reviewText", C.reviewText);
+
+    showTag("svcTag", C.sampleTag);
+    showTag("hoursTag", C.sampleTag);
+    showTag("locTag", C.sampleTag);
+
+    makeInert(document.getElementById("waTop"), PREVIEW_NOTE);
+    makeInert(document.getElementById("waBottom"), PREVIEW_NOTE);
+    makeInert(document.getElementById("waBar"), PREVIEW_NOTE);
+    makeInert(document.getElementById("callTop"), "المكالمة متوقفة في نسخة المعاينة — الرقم مش بيتطلب من هنا.");
+    makeInert(document.getElementById("mapBtn"), "الخريطة متوقفة في نسخة المعاينة.");
+
+    set("micro", "نسخة معاينة: الحجز والتليفون والخريطة متوقفين.");
+  } else {
+    href("waTop", waHref);
+    href("waBottom", waHref);
+    href("waBar", waHref);
+    href("callTop", telHref);
+    href("mapBtn", mapHref);
+    set("micro", "الرد على واتساب في نفس مواعيد العمل.");
+  }
+})();
+</script>
+</body>
+</html>

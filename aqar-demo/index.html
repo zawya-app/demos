@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230E1B2A'/%3E%3Cpath d='M14 30l18-14 18 14' fill='none' stroke='%23C6A15B' stroke-width='3'/%3E%3Cpath d='M20 29v20h24V29' fill='none' stroke='%23C6A15B' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0E1B2A">
+<title>النخبة العقاري — وحدات للبيع في التجمع الخامس والرحاب والشروق</title>
+<meta name="description" content="النخبة العقاري: شقق وفلل ومحلات وأراضي للبيع في التجمع الخامس والرحاب والشروق ومدينتي، بفلترة بالسعر والمساحة وعدد الغرف.">
+<style>
+:root{
+  --navy:#0E1B2A;
+  --navy-2:#16283A;
+  --navy-3:#1E3448;
+  --ivory:#F4F1EA;
+  --paper:#FFFFFF;
+  --gold:#C6A15B;
+  --gold-dim:#9C7C40;
+  --ink:#12212F;
+  --muted:#6C7A88;
+  --line:#DCD5C7;
+  --line-d:#2A4055;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ivory);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+  font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%;overflow-x:hidden;
+}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4{line-height:1.3;font-weight:700}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{max-width:100%}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+@media(max-width:359px){.wrap{padding:0 13px}}
+
+/* header */
+.hd{background:var(--navy);color:#EDE6D8;padding:12px 0}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center}
+.logo .mark{width:34px;height:34px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;margin-left:10px}
+.logo .mark svg{width:20px;height:20px}
+.logo b{font-size:17px;display:block;line-height:1.1}
+.logo span{font-size:10.5px;color:var(--gold);display:block;margin-top:3px}
+.hd-tel{font-size:12.5px;color:#B9C4CF;border:1px solid var(--line-d);padding:7px 11px}
+
+/* hero */
+.hero{background:var(--navy);color:#EDE6D8;padding:26px 0 0;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-90px;top:-120px;width:220px;height:220px;border:1px solid rgba(198,161,91,.14);transform:rotate(18deg);pointer-events:none;z-index:1}
+.hero .wrap{position:relative;z-index:2}
+.kicker{font-size:11.5px;color:var(--gold);display:inline-block;margin-bottom:12px;border-bottom:1px solid rgba(198,161,91,.4);padding-bottom:3px}
+.hero h1{font-size:27px;line-height:1.4;margin-bottom:10px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:14px;color:#B9C4CF;max-width:32em}
+@media(max-width:359px){.hero h1{font-size:23px}.hero p{font-size:13.5px}}
+.search{margin-top:20px;background:var(--paper);padding:6px;display:flex;border:1px solid var(--gold)}
+.search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:14.5px;padding:10px;color:var(--ink)}
+.search input:focus{outline:none}
+.search button{background:var(--navy);color:var(--ivory);padding:0 16px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.stats{display:flex;margin:18px 0 0;border-top:1px solid var(--line-d)}
+.stat{flex:1;padding:12px 0 16px;text-align:center;border-left:1px solid var(--line-d)}
+.stat:last-child{border-left:0}
+.stat b{display:block;font-size:19px;color:var(--gold);line-height:1.2}
+.stat span{font-size:11px;color:#93A2B0}
+
+/* sticky filters */
+.filters{position:sticky;top:0;z-index:30;background:var(--navy-2);border-bottom:1px solid var(--gold-dim);padding:9px 0}
+.frow{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.frow::-webkit-scrollbar{display:none}
+.frow.sel{overflow:visible}
+.frow.sel select:last-child{margin-left:0}
+.fchip{flex:0 0 auto;border:1px solid var(--line-d);color:#C9D3DC;font-size:12.5px;padding:7px 12px;margin-left:7px;white-space:nowrap}
+.fchip.on{background:var(--gold);border-color:var(--gold);color:#20180A;font-weight:700}
+.frow select{
+  flex:1 1 0;min-width:0;border:1px solid var(--line-d);background:var(--navy-3);color:#E4E9EE;
+  font:inherit;font-size:12px;padding:7px 6px;margin-left:6px;
+  -webkit-appearance:none;appearance:none;padding-left:22px;
+  background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23C6A15B' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 8px center;
+}
+.fcount{font-size:11.5px;color:#93A2B0;padding:6px 0 0;display:flex;justify-content:space-between}
+.fcount button{color:var(--gold);font-size:11.5px;text-decoration:underline}
+
+/* listings */
+.list{padding:16px 0 0}
+.card{
+  background:var(--paper);border:1px solid var(--line);margin-bottom:14px;display:block;width:100%;
+  text-align:right;overflow:hidden;
+}
+.card .art{display:block;width:100%;height:132px;background:#E8E2D6;overflow:hidden}
+.card .art svg,.detail .hero-art svg{display:block;width:100%;height:100%}
+.card .body{padding:12px 13px 14px}
+.card .code{font-size:10.5px;color:var(--muted);display:flex;justify-content:space-between}
+.card .code b{color:var(--gold-dim);font-weight:700}
+.card h3{font-size:16px;margin:5px 0 6px;font-weight:700}
+.card .specs{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap}
+.card .specs span{margin-left:12px;position:relative}
+.card .specs span:after{content:"·";position:absolute;left:-8px;color:var(--line)}
+.card .specs span:last-child:after{content:""}
+.card .price{display:flex;align-items:baseline;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.card .price b{font-size:18px;color:var(--navy);font-weight:700}
+.card .price b small{font-size:11.5px;font-weight:400;color:var(--muted);margin-right:3px}
+.card .price i{font-style:normal;font-size:11.5px;color:var(--gold-dim)}
+.empty{background:var(--paper);border:1px dashed var(--line);padding:30px 18px;text-align:center;margin-bottom:14px}
+.empty b{display:block;font-size:15px;margin-bottom:6px}
+.empty p{font-size:13px;color:var(--muted);margin-bottom:14px}
+.empty button{border:1px solid var(--navy);padding:9px 16px;font-size:13px;font-weight:600}
+
+/* detail */
+.detail{display:none;padding:16px 0 0}
+.detail.on{display:block}
+.back{font-size:13px;color:var(--gold-dim);margin-bottom:12px;display:inline-flex;align-items:center}
+.detail .hero-art{height:170px;border:1px solid var(--line);overflow:hidden;background:#E8E2D6}
+.detail h2{font-size:21px;margin:14px 0 4px}
+.detail .sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.big-price{background:var(--navy);color:var(--ivory);padding:14px;display:flex;justify-content:space-between;align-items:center}
+.big-price b{font-size:22px;color:var(--gold)}
+.big-price span{font-size:11.5px;color:#B9C4CF}
+.spec-table{border:1px solid var(--line);border-top:0;background:var(--paper)}
+.spec-row{display:flex;justify-content:space-between;padding:11px 13px;border-bottom:1px solid var(--line);font-size:13.5px}
+.spec-row:last-child{border-bottom:0}
+.spec-row span{color:var(--muted)}
+.spec-row b{font-weight:600}
+.desc{background:var(--paper);border:1px solid var(--line);border-top:0;padding:14px 13px;font-size:13.5px;line-height:1.9}
+.desc h4{font-size:13.5px;margin-bottom:6px}
+.detail-actions{display:flex;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 18px;font-size:14px;font-weight:600;margin:0 0 10px 9px}
+.btn-gold{background:var(--gold);color:#20180A}
+.btn-navy{background:var(--navy);color:var(--ivory)}
+.btn-outline{border:1px solid var(--navy)}
+.btn-wa{background:#1F6B4A;color:#fff}
+.note{font-size:11.5px;color:var(--muted);margin-top:4px}
+
+/* owner section */
+.own{background:var(--navy);color:#E7DED0;padding:34px 0 30px;margin-top:22px}
+.own h2{font-size:22px;margin-bottom:8px}
+.own p{font-size:13.5px;color:#B9C4CF}
+.own ul{list-style:none;padding:0;margin:16px 0 20px}
+.own li{font-size:13px;padding:7px 0 7px 0;border-bottom:1px solid var(--line-d);display:flex}
+.own li:before{content:"—";color:var(--gold);margin-left:9px}
+.form{background:var(--navy-2);border:1px solid var(--line-d);padding:14px}
+.demolabel{background:rgba(198,161,91,.12);border:1px dashed rgba(198,161,91,.55);padding:9px 12px;font-size:11.5px;line-height:1.65;color:#E2D3B4;margin-bottom:13px}
+.demolabel b{color:#F0DFBE}
+.f2{display:flex;flex-wrap:wrap;margin:0 -5px}
+.f2 > div{flex:1 1 45%;padding:0 5px}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:11.5px;color:#9FB0BE;margin-bottom:5px}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--navy-3);border:1px solid var(--line-d);color:#EDE6D8;
+  font:inherit;font-size:14px;padding:10px;border-radius:0;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+.field textarea{min-height:64px;resize:vertical}
+.err{color:#F0A38C;font-size:12px;display:none;margin-top:6px}
+.err.on{display:block}
+.form .btn{width:100%;margin:6px 0 0}
+
+footer{background:#0A1420;color:#8FA0AE;padding:26px 0 30px;font-size:11.5px;line-height:1.9}
+footer b{color:#D9CFBE;font-size:14px;display:block;margin-bottom:8px}
+footer a{color:var(--gold);text-decoration:underline}
+footer .fine{margin-top:12px;padding-top:12px;border-top:1px solid #1B2A38;color:#6E8090}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <div class="wrap">
+    <div class="logo">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#C6A15B" stroke-width="1.4"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg>
+      </div>
+      <div><b>النخبة العقاري</b><span>التجمع · الرحاب · الشروق</span></div>
+    </div>
+    <a class="hd-tel" href="tel:+201204696965">اتصل بينا</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">وحدات معروضة للبيع</span>
+    <h1>دوّر على وحدتك<br><em>بالسعر والمساحة والمنطقة</em></h1>
+    <p>شقق وفلل ومحلات وأراضي في التجمع الخامس والرحاب والشروق ومدينتي. الفلترة بتشتغل على الوحدات المعروضة دلوقتي، وكل وحدة ليها كود نقدر نكلمك عليه.</p>
+    <div class="search">
+      <input id="q" type="search" placeholder="اكتب منطقة أو كود وحدة…" aria-label="بحث">
+      <button id="qbtn" type="button">ابحث</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statN">0</b><span>وحدة معروضة</span></div>
+      <div class="stat"><b id="statA">0</b><span>منطقة</span></div>
+      <div class="stat"><b id="statMin">0</b><span>أقل سعر (جنيه)</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="filters">
+  <div class="wrap">
+    <div class="frow" id="typeRow"></div>
+    <div class="frow sel" style="margin-top:7px">
+      <select id="fArea" aria-label="المنطقة"><option value="">كل المناطق</option></select>
+      <select id="fPrice" aria-label="السعر">
+        <option value="">كل الأسعار</option>
+        <option value="0-2000000">أقل من 2 مليون</option>
+        <option value="2000000-4000000">من 2 لـ 4 مليون</option>
+        <option value="4000000-7000000">من 4 لـ 7 مليون</option>
+        <option value="7000000-999999999">أكتر من 7 مليون</option>
+      </select>
+      <select id="fRooms" aria-label="عدد الغرف">
+        <option value="">كل الغرف</option>
+        <option value="1">غرفة واحدة</option>
+        <option value="2">غرفتين</option>
+        <option value="3">3 غرف</option>
+        <option value="4">4 غرف وأكتر</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="list" id="listBox">
+      <div class="fcount" style="padding:12px 0 10px"><span id="count">…</span><span id="sortWrap" style="color:#6C7A88">ترتيب: <button id="sortBtn" style="color:#9C7C40;text-decoration:underline">الأرخص الأول</button></span></div>
+      <div id="cards"></div>
+    </div>
+
+    <div class="detail" id="detailBox"></div>
+  </div>
+</main>
+
+<section class="own">
+  <div class="wrap">
+    <h2>اعرض وحدتك معانا</h2>
+    <p>لو عندك شقة أو محل أو أرض عايز تبيعها، املأ التفاصيل وشوف شكل الطلب. النموذج للعرض بس — مش بيبعت حاجة ومفيش حد هيستلم الوحدة من هنا.</p>
+    <ul>
+      <li>تنزيل الوحدة بكود وصور، من غير ما نطلب منك حاجة مقدمًا</li>
+      <li>بنفلتر اللي بيتصل: بنسأل على الميزانية والمنطقة قبل ما نوصلك بحد</li>
+      <li>المعاينة بموعد، ومش بنسلّم مفاتيح ولا ناخد عربون قبل ما تتفق</li>
+    </ul>
+    <div class="form">
+      <p class="demolabel"><b>نموذج تجريبي.</b> اللي بيتكتب هنا مش بيتبعت ولا بيتسجل، ومحدش هيستلم الوحدة. الشكل بس هو اللي بيتباع.</p>
+      <div class="f2">
+        <div class="field">
+          <label for="oT">نوع الوحدة</label>
+          <select id="oT">
+            <option>شقة</option><option>فيلا</option><option>محل</option><option>مكتب</option><option>أرض</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="oA">المنطقة</label>
+          <input id="oA" type="text" placeholder="مثال: الرحاب">
+        </div>
+      </div>
+      <div class="f2">
+        <div class="field">
+          <label for="oR">عدد الغرف</label>
+          <input id="oR" type="number" inputmode="numeric" placeholder="3">
+        </div>
+        <div class="field">
+          <label for="oS">المساحة (م²)</label>
+          <input id="oS" type="number" inputmode="numeric" placeholder="130">
+        </div>
+      </div>
+      <div class="field">
+        <label for="oP">السعر المطلوب (جنيه)</label>
+        <input id="oP" type="number" inputmode="numeric" placeholder="1500000">
+      </div>
+      <div class="f2">
+        <div class="field">
+          <label for="oN">اسمك</label>
+          <input id="oN" type="text" placeholder="الاسم">
+        </div>
+        <div class="field">
+          <label for="oM">موبايلك</label>
+          <input id="oM" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx">
+        </div>
+      </div>
+      <div class="field">
+        <label for="oX">ملاحظات</label>
+        <textarea id="oX" placeholder="الدور، التشطيب، جاهزة على المعاينة امتى…"></textarea>
+      </div>
+      <div class="err" id="oErr">اكتب المنطقة واسمك ورقم موبايل صح (11 رقم يبدأ بـ 01).</div>
+      <button class="btn btn-gold" id="oSend" type="button">اعرض شكل الطلب</button>
+      <p class="note" id="oNote">النموذج ده للعرض بس: مفيش بيانات بتتبعت ولا بتتسجل، ومفيش حد هيتواصل معاك من هنا.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>النخبة العقاري</b>
+    <div>القاهرة الجديدة — التجمع الخامس · واتساب <a href="https://wa.me/201204696965" target="_blank" rel="noopener">01204696965</a></div>
+    <div class="fine">نسخة تجريبية (Demo) معمولة كنموذج عرض لمكتب عقاري. الوحدات والأسعار والمساحات والمناطق كلها بيانات توضيحية، مش وحدات حقيقية معروضة، ومفيش أي تعامل مالي على الموقع. بياناتك بتتسجّل على المتصفح بس، والرسالة بتتبعت على واتساب.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var WA = '201204696965';
+  var UNITS = [
+    {c:'TG-104', t:'شقة',  a:'التجمع الخامس', r:3, s:130, p:4800000,  f:'الدور 3', fin:'سوبر لوكس',  d:'قريبة من التسعين الشمالي، الصالة على الشارع والغرف على الحياطة. المطبخ معمول جديد والحمام الرئيسي فيه دش.'},
+    {c:'RH-118', t:'شقة',  a:'الرحاب',        r:2, s:95,  p:3200000,  f:'الدور 1', fin:'نصف تشطيب',  d:'جوه الرحاب، قريبة من السوق التجاري والمسجد. العمارة فيها أسانسير وبواب، والشارع هادي بالليل.'},
+    {c:'TG-127', t:'شقة',  a:'التجمع الخامس', r:4, s:160, p:6200000,  f:'الدور 5', fin:'سوبر لوكس',  d:'في النرجس، تشطيب جاهز وريسبشن قطعتين. قريبة من المدارس والخدمات على التسعين.'},
+    {c:'MD-203', t:'فيلا', a:'مدينتي',        r:5, s:320, p:12500000, f:'دورين',  fin:'تشطيب كامل', d:'فيلا بحوش صغير من قدام، الدور الأرضي ريسبشن ومطبخ، والدور التاني فيه 3 غرف وحمامين.'},
+    {c:'SH-311', t:'محل',  a:'الشروق',        r:0, s:45,  p:2100000,  f:'أرضي',   fin:'تشطيب كامل', d:'محل على شارع تجاري بحركة طول اليوم. واجهة زجاج وعَدّاد كهرباء تجاري مستقل.'},
+    {c:'TG-140', t:'مكتب', a:'التجمع الخامس', r:2, s:80,  p:3600000,  f:'الدور 2', fin:'سوبر لوكس',  d:'مكان مناسب لعيادة أو مكتب محاسبة: أوضتين واستقبال، والعمارة فيها أسانسير.'},
+    {c:'SH-402', t:'أرض',  a:'الشروق',        r:0, s:400, p:5400000,  f:'—',       fin:'—',          d:'أرض فضاء على شارع 8 متر، مياه وكهرباء على الحد. صالحة للبناء السكني حسب تنظيم المنطقة.'},
+    {c:'MD-215', t:'شقة',  a:'مدينتي',        r:3, s:120, p:2900000,  f:'الدور 2', fin:'نصف تشطيب',  d:'قريبة من البوابة والخدمات. المحارة والتأسيس جاهزين، والباقي على مزاج اللي هيشتري.'},
+    {c:'RH-109', t:'شقة',  a:'الرحاب',        r:1, s:55,  p:1650000,  f:'الدور 4', fin:'مفروشة',    d:'استوديو مفروش بالكامل، مناسب لطالب أو حد شغله في القاهرة الجديدة. جاهزة على السكن فورًا.'},
+    {c:'SH-501', t:'شقة',  a:'الشروق',        r:4, s:145, p:3100000,  f:'الدور 3', fin:'تشطيب كامل', d:'شقة عائلية بأربع غرف وريسبشن كبير. الشارع فيه كل الخدمات وقريب من المدارس.'},
+    {c:'MD-132', t:'محل',  a:'مدينتي',        r:0, s:30,  p:1450000,  f:'أرضي',   fin:'نصف تشطيب',  d:'محل صغير على شارع فرعي، مناسب لمشروع صغير أو مخزن. فيه حمام ومياه.'},
+    {c:'RH-207', t:'فيلا', a:'الرحاب',        r:4, s:240, p:9800000,  f:'دورين',  fin:'سوبر لوكس',  d:'فيلا متصلة بجار واحد، حوش من ورا ومدخل مستقل. التشطيب حديث والمطبخ أمريكي.'},
+    {c:'TG-121', t:'شقة',  a:'التجمع الخامس', r:3, s:110, p:3950000,  f:'الدور 1', fin:'نصف تشطيب',  d:'قريبة من الجامعة الأمريكية والمواصلات، مناسبة للسكن أو للتأجير للطلبة. العمارة هادية.'}
+  ];
+
+  var state = {type:'', area:'', price:'', rooms:'', q:'', sort:'cheap', open:null};
+  var uid = 0;
+  function $(id){ return document.getElementById(id); }
+  function fmt(n){ 
+    var s = '' + n, out = '', c = 0;
+    for (var i = s.length - 1; i >= 0; i--){ out = s.charAt(i) + out; c++; if (c % 3 === 0 && i > 0) out = ',' + out; }
+    return out;
+  }
+  function roomsLabel(r){
+    if (!r) return '';
+    if (r === 1) return 'غرفة واحدة';
+    if (r === 2) return 'غرفتين';
+    return r + ' غرف';
+  }
+  function priceLabel(n){
+    if (n >= 1000000) return fmt(n) + ' جنيه';
+    return fmt(n) + ' جنيه';
+  }
+
+  // ---------- art ----------
+  function art(u, i, big){
+    var pals = [['#1B2F42','#33526B'],['#233240','#3E5A6E'],['#2B2620','#4C4034'],['#1E2A33','#365264'],['#232D36','#41606F']];
+    var p = pals[i % pals.length];
+    var h = big ? 170 : 132, w = 320;
+    var seed = (i * 53 + 17) % 89;
+    var bars = '';
+    for (var k = 0; k < 8; k++){
+      var bh = 26 + ((seed * (k + 3)) % (big ? 100 : 74));
+      var bx = k * 40 + 2;
+      bars += '<rect x="' + bx + '" y="' + (h - bh) + '" width="33" height="' + bh + '" fill="rgba(255,255,255,' + (0.05 + ((k + i) % 3) * 0.035) + ')"/>';
+      var wins = '';
+      for (var wy = 0; wy < Math.floor(bh / 16); wy++){
+        for (var wx = 0; wx < 2; wx++){
+          if ((wy + wx + k + i) % 3 === 0) continue;
+          wins += '<rect x="' + (bx + 6 + wx * 14) + '" y="' + (h - bh + 8 + wy * 15) + '" width="8" height="8" fill="rgba(226,199,143,' + (0.16 + ((wy + k) % 4) * 0.06) + ')"/>';
+        }
+      }
+      bars += wins;
+    }
+    var kind = u.t === 'فيلا' ? 'v' : (u.t === 'أرض' ? 'g' : (u.t === 'محل' || u.t === 'مكتب' ? 's' : 'a'));
+    var extra = '';
+    if (kind === 'v'){
+      extra = '<path d="M88 ' + (h - 62) + 'l72-42 72 42z" fill="rgba(13,24,35,.9)" stroke="rgba(226,199,143,.6)" stroke-width="1.3"/>' +
+              '<rect x="98" y="' + (h - 62) + '" width="124" height="62" fill="rgba(13,24,35,.92)"/>' +
+              '<rect x="112" y="' + (h - 50) + '" width="18" height="16" fill="rgba(226,199,143,.42)"/>' +
+              '<rect x="190" y="' + (h - 50) + '" width="18" height="16" fill="rgba(226,199,143,.42)"/>' +
+              '<rect x="150" y="' + (h - 30) + '" width="20" height="30" fill="rgba(226,199,143,.55)"/>';
+    } else if (kind === 'g'){
+      extra = '<rect x="20" y="' + (h - 30) + '" width="280" height="30" fill="rgba(96,120,86,.34)"/>' +
+              '<path d="M20 ' + (h - 30) + 'h280" stroke="rgba(226,199,143,.4)" stroke-width="1.2"/>' +
+              '<g stroke="rgba(226,199,143,.28)" stroke-width="1"><path d="M60 ' + (h - 30) + 'v30M120 ' + (h - 30) + 'v30M200 ' + (h - 30) + 'v30M260 ' + (h - 30) + 'v30"/></g>';
+    } else if (kind === 's'){
+      extra = '<rect x="60" y="' + (h - 52) + '" width="200" height="52" fill="rgba(13,24,35,.86)"/>' +
+              '<rect x="60" y="' + (h - 52) + '" width="200" height="52" fill="none" stroke="rgba(226,199,143,.4)"/>' +
+              '<path d="M60 ' + (h - 40) + 'h200" stroke="rgba(226,199,143,.35)" stroke-width="2"/>' +
+              '<rect x="150" y="' + (h - 34) + '" width="20" height="34" fill="rgba(226,199,143,.3)"/>';
+    }
+    return '<svg viewBox="0 0 320 ' + h + '" preserveAspectRatio="none" role="img" aria-label="رسم توضيحي لوحدة ' + u.t + '">' +
+      '<defs><linearGradient id="sk' + (uid++) + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + p[1] + '"/><stop offset="1" stop-color="' + p[0] + '"/></linearGradient></defs>' +
+      '<rect width="320" height="' + h + '" fill="url(#sk' + (uid - 1) + ')"/>' +
+      '<circle cx="268" cy="26" r="12" fill="rgba(226,199,143,.35)"/>' +
+      bars + extra + '</svg>';
+  }
+
+  // ---------- filters ----------
+  var TYPES = ['شقة','فيلا','محل','مكتب','أرض'];
+  function renderTypeChips(){
+    var box = $('typeRow');
+    box.innerHTML = '';
+    var items = [{v:'', l:'الكل'}].concat(TYPES.map(function(t){ return {v:t, l:t}; }));
+    items.forEach(function(it){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fchip' + (state.type === it.v ? ' on' : '');
+      b.innerHTML = it.l;
+      b.onclick = function(){ state.type = it.v; renderTypeChips(); render(); };
+      box.appendChild(b);
+    });
+  }
+  function fillAreas(){
+    var sel = $('fArea');
+    var seen = {}, out = [];
+    UNITS.forEach(function(u){ if (!seen[u.a]){ seen[u.a] = 1; out.push(u.a); } });
+    out.sort();
+    out.forEach(function(a){
+      var o = document.createElement('option');
+      o.value = a; o.innerHTML = a;
+      sel.appendChild(o);
+    });
+  }
+
+  function matches(u){
+    if (state.type && u.t !== state.type) return false;
+    if (state.area && u.a !== state.area) return false;
+    if (state.rooms){
+      var r = parseInt(state.rooms, 10);
+      if (r === 4){ if (u.r < 4) return false; }
+      else if (u.r !== r) return false;
+    }
+    if (state.price){
+      var parts = state.price.split('-');
+      var lo = parseInt(parts[0], 10), hi = parseInt(parts[1], 10);
+      if (u.p < lo || u.p > hi) return false;
+    }
+    if (state.q){
+      var q = state.q.replace(/\s+/g, '').toLowerCase();
+      var hay = (u.a + u.t + u.c + u.d).replace(/\s+/g, '').toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  }
+
+  function render(){
+    var box = $('cards');
+    var list = UNITS.filter(matches);
+    if (state.sort === 'cheap') list.sort(function(a,b){ return a.p - b.p; });
+    else if (state.sort === 'expensive') list.sort(function(a,b){ return b.p - a.p; });
+    else list.sort(function(a,b){ return a.c < b.c ? -1 : 1; });
+
+    $('count').innerHTML = list.length ? ('<b style="color:#12212F">' + list.length + '</b> وحدة مطابقة') : 'مفيش نتايج';
+
+    if (!list.length){
+      box.innerHTML = '<div class="empty"><b>مفيش وحدة مطابقة للفلتر ده</b><p>جرّب تشيل فلتر أو توسّع السعر — عندنا وحدات في مناطق وأسعار تانية.</p><button type="button" id="emptyReset">امسح الفلاتر واعرض الكل</button></div>';
+      var b = $('emptyReset');
+      if (b) b.onclick = clearAll;
+      return;
+    }
+
+    var html = '';
+    list.forEach(function(u){
+      var i = UNITS.indexOf(u);
+      html += '<button type="button" class="card" data-c="' + u.c + '">' +
+        '<span class="art">' + art(u, i) + '</span>' +
+        '<span class="body">' +
+          '<span class="code"><b>' + u.c + '</b><span>' + u.t + ' · ' + u.fin + '</span></span>' +
+          '<h3>' + u.t + (u.r ? ' ' + roomsLabel(u.r) : '') + ' · ' + u.a + '</h3>' +
+          '<span class="specs"><span>' + u.s + ' م²</span>' + (u.r ? '<span>' + roomsLabel(u.r) + '</span>' : '') + '<span>' + u.f + '</span></span>' +
+          '<span class="price"><b>' + priceLabel(u.p) + '</b><i>اعرض التفاصيل</i></span>' +
+        '</span></button>';
+    });
+    box.innerHTML = html;
+    var cards = box.getElementsByClassName('card');
+    for (var k = 0; k < cards.length; k++){
+      (function(el){
+        el.onclick = function(){ openUnit(el.getAttribute('data-c')); };
+      })(cards[k]);
+    }
+  }
+
+  function clearAll(){
+    state.type = ''; state.area = ''; state.price = ''; state.rooms = ''; state.q = '';
+    $('fArea').value = ''; $('fPrice').value = ''; $('fRooms').value = ''; $('q').value = '';
+    renderTypeChips(); render();
+  }
+
+  $('fArea').onchange = function(){ state.area = this.value; render(); };
+  $('fPrice').onchange = function(){ state.price = this.value; render(); };
+  $('fRooms').onchange = function(){ state.rooms = this.value; render(); };
+  $('qbtn').onclick = function(){ state.q = $('q').value; render(); };
+  $('q').onkeydown = function(e){ if (e.keyCode === 13){ state.q = this.value; render(); } };
+  $('sortBtn').onclick = function(){
+    if (state.sort === 'cheap'){ state.sort = 'expensive'; this.innerHTML = 'الأغلى الأول'; }
+    else if (state.sort === 'expensive'){ state.sort = 'code'; this.innerHTML = 'كود الوحدة'; }
+    else { state.sort = 'cheap'; this.innerHTML = 'الأرخص الأول'; }
+    render();
+  };
+
+  // ---------- detail ----------
+  function openUnit(code){
+    var u = null;
+    for (var i = 0; i < UNITS.length; i++){ if (UNITS[i].c === code) u = UNITS[i]; }
+    if (!u) return;
+    var idx = UNITS.indexOf(u);
+    var msg = 'السلام عليكم النخبة العقاري،\nمهتم بالوحدة ' + u.c + ' — ' + u.t + ' ' + u.a + '.\n' +
+      (u.r ? roomsLabel(u.r) + ' · ' : '') + u.s + ' م² · ' + u.f + ' · ' + u.fin + '\nالسعر المعروض: ' + priceLabel(u.p) + '\nممكن تفاصيل أكتر ومعاينة؟';
+    var box = $('detailBox');
+    box.innerHTML =
+      '<button type="button" class="back" id="backBtn">→ رجوع للنتايج</button>' +
+      '<div class="hero-art">' + art(u, idx, true) + '</div>' +
+      '<h2>' + u.t + (u.r ? ' ' + roomsLabel(u.r) : '') + ' في ' + u.a + '</h2>' +
+      '<div class="sub">كود الوحدة: ' + u.c + ' · ' + u.fin + '</div>' +
+      '<div class="big-price"><div><span>السعر المطلوب</span><br><b>' + priceLabel(u.p) + '</b></div><div style="text-align:left"><span>المساحة</span><br><b style="color:#EDE6D8;font-size:16px">' + u.s + ' م²</b></div></div>' +
+      '<div class="spec-table">' +
+        '<div class="spec-row"><span>النوع</span><b>' + u.t + '</b></div>' +
+        '<div class="spec-row"><span>المنطقة</span><b>' + u.a + '</b></div>' +
+        '<div class="spec-row"><span>المساحة</span><b>' + u.s + ' م²</b></div>' +
+        (u.r ? '<div class="spec-row"><span>عدد الغرف</span><b>' + u.r + '</b></div>' : '') +
+        '<div class="spec-row"><span>الدور</span><b>' + u.f + '</b></div>' +
+        '<div class="spec-row"><span>التشطيب</span><b>' + u.fin + '</b></div>' +
+        '<div class="spec-row"><span>سعر المتر</span><b>' + fmt(Math.round(u.p / u.s)) + ' جنيه</b></div>' +
+      '</div>' +
+      '<div class="desc"><h4>عن الوحدة</h4>' + u.d + '<br><br>المعاينة بموعد، والتفاوض بيتحصل مع المكتب مش على الموقع.</div>' +
+      '<div class="detail-actions">' +
+        '<a class="btn btn-wa" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">كلّمنا على واتساب</a>' +
+        '<a class="btn btn-outline" href="tel:+201204696965">اتصال</a>' +
+      '</div>' +
+      '<p class="note">الرسالة بتوصل وفيها كود الوحدة والسعر — مش محتاج تكتب حاجة.</p>';
+    $('listBox').style.display = 'none';
+    box.className = 'detail on';
+    $('backBtn').onclick = function(){
+      box.className = 'detail';
+      $('listBox').style.display = 'block';
+      window.scrollTo(0, 0);
+    };
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- owner form ----------
+  $('oSend').onclick = function(){
+    var t = $('oT').value, a = $('oA').value.replace(/^\s+|\s+$/g,''),
+        r = $('oR').value, s = $('oS').value, p = $('oP').value,
+        n = $('oN').value.replace(/^\s+|\s+$/g,''), m = $('oM').value.replace(/[^0-9]/g,''),
+        x = $('oX').value.replace(/^\s+|\s+$/g,'');
+    if (a.length < 2 || n.length < 2 || !/^01[0-9]{9}$/.test(m)){
+      $('oErr').className = 'err on';
+      return;
+    }
+    $('oErr').className = 'err';
+    var msg = 'السلام عليكم النخبة العقاري، عايز أعرض وحدة.\n' +
+      'النوع: ' + t + '\n' +
+      'المنطقة: ' + a + '\n' +
+      (r ? 'عدد الغرف: ' + r + '\n' : '') +
+      (s ? 'المساحة: ' + s + ' م²\n' : '') +
+      (p ? 'السعر المطلوب: ' + p + ' جنيه\n' : '') +
+      (x ? 'ملاحظات: ' + x + '\n' : '') +
+      'الاسم: ' + n + '\n' +
+      'الموبايل: ' + m;
+    $('oNote').innerHTML = 'تم على الصفحة بس: ' + t + ' في ' + a + (p ? ' — ' + p + ' جنيه' : '') +
+      '. البيانات دي متسجلتش ومتبعتتش لحد، ومفيش حد هيتواصل معاك من النموذج ده.';
+  };
+
+  // ---------- init ----------
+  $('statN').innerHTML = UNITS.length;
+  var areas = {}; UNITS.forEach(function(u){ areas[u.a] = 1; });
+  $('statA').innerHTML = Object.keys(areas).length;
+  var min = UNITS[0].p; UNITS.forEach(function(u){ if (u.p < min) min = u.p; });
+  $('statMin').innerHTML = fmt(min);
+  fillAreas();
+  renderTypeChips();
+  render();
+})();
+</script>
+</body>
+</html>

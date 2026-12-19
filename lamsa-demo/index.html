@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233A221D'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23D8A46F' stroke-width='3'/%3E%3Cpath d='M32 17v30M17 32h30' stroke='%23D8A46F' stroke-width='1.6'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#241512">
+<title>لمسة — مركز تجميل وكوافير في القاهرة الجديدة</title>
+<meta name="description" content="لمسة، مركز تجميل وكوافير في القاهرة الجديدة: قص وصبغة وبروتين وأظافر وميك أب مناسبات، بحجز مسبق ومواعيد محددة.">
+<style>
+:root{
+  --cream:#F8F2EA;
+  --paper:#FFFBF6;
+  --ink:#241512;
+  --copper:#B4703C;
+  --copper-soft:#D8A46F;
+  --plum:#3A221D;
+  --line:rgba(36,21,18,.16);
+  --line-soft:rgba(36,21,18,.08);
+  --sage:#77826A;
+  --radius:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--cream);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+  font-size:16px;line-height:1.75;
+  -webkit-text-size-adjust:100%;
+  padding-bottom:84px;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.35}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:100%;max-width:620px;margin:0 auto;padding:0 20px}
+@media(max-width:359px){.wrap{padding:0 14px}}
+
+.top{
+  position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px 12px;border-bottom:1px solid var(--line-soft);background:var(--cream);
+}
+@media(max-width:359px){.top{padding:12px 14px 10px}}
+.brand{display:flex;align-items:center;flex-direction:column;line-height:1}
+.brand b{font-size:21px;font-weight:700}
+.brand i{font-style:normal;font-size:10px;color:var(--copper);margin-top:5px}
+.top-cta{
+  display:inline-flex;align-items:center;height:38px;padding:0 14px;border:1px solid var(--ink);
+  border-radius:999px;font-size:13px;font-weight:600;background:transparent;
+}
+.top-cta .dot{width:6px;height:6px;border-radius:50%;background:var(--sage);margin-left:7px;display:inline-block}
+
+.hero{
+  position:relative;overflow:hidden;color:#F6ECE1;
+  background:radial-gradient(120% 100% at 88% 0%,#6E3E31 0%,#43241F 48%,#241512 100%);
+  padding:38px 0 34px;
+}
+.hero .wrap{position:relative;z-index:2}
+.hero-orn{position:absolute;top:-40px;left:-70px;width:280px;height:280px;opacity:.33;z-index:1}
+@media(max-width:359px){.hero-orn{width:220px;height:220px;top:-30px;left:-70px}}
+.eyebrow{
+  display:inline-flex;align-items:center;font-size:12px;color:var(--copper-soft);
+  border:1px solid rgba(216,164,111,.42);border-radius:999px;padding:4px 12px;margin-bottom:18px;
+}
+.hero h1{font-size:40px;line-height:1.15;margin-bottom:14px;font-weight:700}
+.hero h1 span{display:block;font-size:15px;font-weight:400;color:#E2C7B2;margin-top:10px;line-height:1.7}
+.hero p{color:#E7D3C4;font-size:15px;max-width:30em}
+@media(max-width:359px){.hero h1{font-size:32px}.hero p{font-size:14.5px}}
+.hero-actions{display:flex;flex-wrap:wrap;margin-top:24px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 22px;
+  border-radius:999px;font-size:15px;font-weight:600;margin:0 0 10px 10px;
+  transition:transform .12s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn-solid{background:var(--copper);color:#2A1712;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.btn-ghost{border:1px solid rgba(246,236,225,.4);color:#F6ECE1}
+.hero-facts{
+  display:flex;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid rgba(246,236,225,.18);
+  font-size:12.5px;color:#D9BEAC;
+}
+.hero-facts span{margin-left:18px;margin-bottom:4px}
+.hero-facts b{color:#F6ECE1;font-weight:600}
+
+section{padding:40px 0}
+.sect-head{margin-bottom:22px}
+.sect-num{font-size:11.5px;color:var(--copper);font-weight:600;display:block;margin-bottom:6px}
+.sect-head h2{font-size:24px;line-height:1.3}
+.sect-head p{color:#6A574E;font-size:14.5px;margin-top:8px;max-width:34em}
+@media(max-width:359px){.sect-head h2{font-size:21px}}
+.rule{height:1px;background:var(--line-soft);margin:0}
+
+.svc-group{margin-bottom:26px}
+.svc-group:last-child{margin-bottom:0}
+.svc-group h3{font-size:14px;color:var(--copper);display:flex;align-items:center;margin-bottom:10px;font-weight:600}
+.svc-group h3:after{content:"";flex:1;height:1px;background:var(--line);margin-right:12px}
+.svc{display:flex;align-items:baseline;width:100%;text-align:right;padding:11px 0;border-bottom:1px dashed var(--line-soft)}
+.svc:last-child{border-bottom:0}
+.svc-n{font-size:15.5px;font-weight:600;flex:0 1 auto}
+.svc-note{display:block;font-size:12px;color:#8B776C;font-weight:400;margin-top:2px}
+.svc-d{flex:1 1 auto;border-bottom:1px dotted rgba(36,21,18,.22);margin:0 10px;transform:translateY(-4px)}
+.svc-p{font-size:15px;font-weight:700;color:var(--plum);white-space:nowrap}
+.svc-p small{font-size:11px;font-weight:400;color:#8B776C;margin-right:2px}
+
+.gal{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:116px;grid-gap:10px}
+.gal figure{margin:0;position:relative;border-radius:10px;overflow:hidden;background:#E8DCCE}
+.gal .ph{width:100%;height:100%;display:block}
+.gal figcaption{position:absolute;bottom:0;right:0;left:0;padding:16px 10px 9px;font-size:11.5px;color:#FBF3EA;font-weight:600;background:linear-gradient(to top,rgba(18,9,7,.88) 0%,rgba(18,9,7,.5) 46%,rgba(18,9,7,0) 100%)}
+@media(max-width:359px){.gal{grid-auto-rows:104px;grid-gap:8px}.gal figcaption{font-size:10.5px}}
+
+.staff{display:grid;grid-template-columns:1fr;grid-gap:10px}
+.person{display:flex;align-items:center;padding:13px 14px;background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--radius)}
+.avatar{width:46px;height:46px;border-radius:50%;flex:0 0 46px;margin-left:13px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;background:linear-gradient(150deg,#E8D2BC,#C89368);color:#3A221D}
+.person b{display:block;font-size:15px}
+.person span{display:block;font-size:12.5px;color:#7B6659;margin-top:1px}
+
+.loc-card{background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden}
+.map{display:block;width:100%;height:170px}
+.loc-body{padding:16px}
+.loc-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line-soft);font-size:14px}
+.loc-row:last-child{border-bottom:0}
+.loc-row span:first-child{color:#7B6659}
+.loc-row b{font-weight:600}
+.loc-actions{display:flex;flex-wrap:wrap;margin-top:14px}
+.btn-line{border:1px solid var(--ink);border-radius:999px;height:44px;padding:0 18px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;margin:0 0 10px 10px}
+.btn-wa{background:#1F6B4A;color:#fff;border-radius:999px;height:44px;padding:0 18px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;margin:0 0 10px 10px}
+
+.demolabel{background:#FBF1E7;border:1px dashed var(--copper);border-radius:10px;padding:9px 12px;font-size:11.5px;line-height:1.65;color:#7A5330;margin-bottom:14px}
+.demolabel b{color:#5E3C22}
+.book{background:var(--paper);border:1px solid var(--line-soft);border-radius:18px;padding:18px 16px 20px;box-shadow:0 18px 40px -30px rgba(58,34,29,.5)}
+.steps{display:flex;align-items:center;margin-bottom:20px}
+.step-dot{flex:1;text-align:center;font-size:11px;color:#A2917F;position:relative;padding-top:26px}
+.step-dot:before{content:"";position:absolute;top:0;right:50%;transform:translateX(50%);width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:11px;line-height:20px;color:#A2917F;text-align:center}
+.step-dot:nth-child(1):before{content:"1"}
+.step-dot:nth-child(2):before{content:"2"}
+.step-dot:nth-child(3):before{content:"3"}
+.step-dot.on{color:var(--ink);font-weight:600}
+.step-dot.on:before{border-color:var(--copper);background:var(--copper);color:#2A1712}
+.step-dot.done:before{border-color:var(--sage);color:var(--sage);background:transparent}
+.panel{display:none}
+.panel.on{display:block}
+.panel h4{font-size:15px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;margin:-4px}
+.chip{border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:4px;font-size:13.5px;background:#fff;text-align:right}
+.chip b{display:block;font-weight:600}
+.chip small{color:#8B776C;font-size:11.5px}
+.chip.sel{border-color:var(--copper);background:#FBF1E7;box-shadow:inset 0 0 0 1px var(--copper)}
+.chip[disabled]{opacity:.42}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:8px}
+.slot{border:1px solid var(--line);border-radius:10px;padding:10px 4px;font-size:13.5px;background:#fff;text-align:center}
+.slot.sel{border-color:var(--copper);background:#FBF1E7;box-shadow:inset 0 0 0 1px var(--copper);font-weight:600}
+.slot[disabled]{opacity:.38;text-decoration:line-through}
+.days{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:8px}
+.day{border:1px solid var(--line);border-radius:10px;padding:9px 2px;background:#fff;text-align:center;font-size:12px}
+.day b{display:block;font-size:13.5px;font-weight:600}
+.day.sel{border-color:var(--copper);background:#FBF1E7;box-shadow:inset 0 0 0 1px var(--copper)}
+.day[disabled]{opacity:.4}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12.5px;color:#6A574E;margin-bottom:5px}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px;font:inherit;font-size:15px;color:var(--ink)}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--copper)}
+.err{color:#A63A2A;font-size:12px;margin-top:5px;display:none}
+.err.on{display:block}
+.wiz-nav{display:flex;margin-top:16px;flex-wrap:wrap}
+.wiz-nav .btn{flex:1 1 auto;margin:0 0 0 8px;height:46px;white-space:nowrap;padding:0 14px}
+.wiz-nav .btn:last-child{margin-left:0}
+.btn-primary{background:var(--plum);color:#FBF1E7}
+.btn-soft{background:#EFE3D6;color:var(--ink)}
+.btn[disabled]{opacity:.45}
+.done-code{border:1px dashed var(--copper);border-radius:12px;padding:14px;text-align:center;margin:6px 0 16px;background:#FBF1E7}
+.done-code small{display:block;font-size:11.5px;color:#8B776C;margin-bottom:4px}
+.done-code b{font-size:26px;letter-spacing:2px;color:var(--plum);font-family:"Courier New",monospace}
+.sum{font-size:13.5px}
+.sum div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line-soft)}
+.sum div:last-child{border-bottom:0}
+.sum span{color:#7B6659}
+
+footer{background:var(--plum);color:#EBD9CB;padding:34px 0 28px;margin-top:10px}
+footer .brand b{color:#FBF1E7}
+footer p{font-size:12.5px;color:#C6A996;margin-top:14px;line-height:1.9}
+footer .fine{margin-top:16px;padding-top:14px;border-top:1px solid rgba(235,217,203,.18);font-size:11.5px;color:#B79883}
+footer a{color:#F0D7C4;text-decoration:underline}
+
+.bar{position:fixed;bottom:0;right:0;left:0;z-index:20;background:rgba(255,251,246,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;align-items:center;padding:0;max-width:620px}
+.bar .btn{margin:0;height:44px;flex:1;font-size:14px}
+.bar .btn-wa{flex:0 0 44%;margin-right:10px;background:#1F6B4A;color:#fff}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand"><b>لمسة</b><i>مركز تجميل وكوافير</i></div>
+  <a class="top-cta" href="#book"><span class="dot"></span>احجزي موعدك</a>
+</div>
+
+<header class="hero">
+  <svg class="hero-orn" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="none" stroke="#D8A46F" stroke-width=".7" opacity=".8">
+      <circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="74"/>
+      <circle cx="100" cy="100" r="52"/>
+      <path d="M100 4v192M4 100h192M32 32l136 136M168 32L32 168"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow">القاهرة الجديدة · التجمع الخامس</span>
+    <h1>لمسة
+      <span>مركز تجميل وكوافير — موعد محدّد، مكان هادي، وشغل معمول بالراحة.</span>
+    </h1>
+    <p>بنسمع منك الأول: انتي عايزة إيه بالظبط، وإيه اللي مش بيظبط معاك في شغلك القديم. وبعدها نبدأ.</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="#book">احجزي موعد</a>
+      <a class="btn btn-ghost" href="#services">الأسعار</a>
+    </div>
+    <div class="hero-facts">
+      <span><b>مفتوح</b> من السبت لـ الخميس</span>
+      <span><b>من</b> 11 ص لـ 9 م</span>
+      <span><b>حجز</b> مسبق بس</span>
+    </div>
+  </div>
+</header>
+
+<div class="rule"></div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sect-head">
+      <span class="sect-num">٠١ — الخدمات والأسعار</span>
+      <h2>كل حاجة بالسعر، قبل ما تقعدي على الكرسي</h2>
+      <p>الأسعار ثابتة ومش بتتغير حسب طول الشعر، إلا لو الحالة محتاجة شغل زيادة — وساعتها بنقولك قبل ما نبدأ.</p>
+    </div>
+
+    <div class="svc-group">
+      <h3>الشعر</h3>
+      <button class="svc" data-svc="قص وتصفيف"><span class="svc-n">قص وتصفيف</span><span class="svc-d"></span><span class="svc-p">150<small>ج</small></span></button>
+      <button class="svc" data-svc="سشوار وتصفيف"><span class="svc-n">سشوار وتصفيف</span><span class="svc-d"></span><span class="svc-p">120<small>ج</small></span></button>
+      <button class="svc" data-svc="صبغة كاملة"><span class="svc-n">صبغة كاملة<span class="svc-note">بما فيها سحب اللون لو محتاج</span></span><span class="svc-d"></span><span class="svc-p">450<small>ج</small></span></button>
+      <button class="svc" data-svc="بروتين"><span class="svc-n">بروتين<span class="svc-note">الجلسة بتاخد من ساعتين لـ ٣</span></span><span class="svc-d"></span><span class="svc-p">900<small>ج</small></span></button>
+      <button class="svc" data-svc="حمام كريم"><span class="svc-n">حمام كريم</span><span class="svc-d"></span><span class="svc-p">200<small>ج</small></span></button>
+    </div>
+
+    <div class="svc-group">
+      <h3>البشرة</h3>
+      <button class="svc" data-svc="تنظيف بشرة"><span class="svc-n">تنظيف بشرة</span><span class="svc-d"></span><span class="svc-p">250<small>ج</small></span></button>
+      <button class="svc" data-svc="ماسك مرطب"><span class="svc-n">ماسك مرطب</span><span class="svc-d"></span><span class="svc-p">180<small>ج</small></span></button>
+      <button class="svc" data-svc="إزالة شعر بالشمع"><span class="svc-n">إزالة شعر بالشمع</span><span class="svc-d"></span><span class="svc-p">130<small>ج</small></span></button>
+    </div>
+
+    <div class="svc-group">
+      <h3>الأظافر</h3>
+      <button class="svc" data-svc="مانيكير"><span class="svc-n">مانيكير</span><span class="svc-d"></span><span class="svc-p">120<small>ج</small></span></button>
+      <button class="svc" data-svc="بديكير"><span class="svc-n">بديكير</span><span class="svc-d"></span><span class="svc-p">150<small>ج</small></span></button>
+      <button class="svc" data-svc="جل أظافر"><span class="svc-n">جل أظافر</span><span class="svc-d"></span><span class="svc-p">250<small>ج</small></span></button>
+    </div>
+
+    <div class="svc-group">
+      <h3>مناسبات</h3>
+      <button class="svc" data-svc="ميك أب عروسة"><span class="svc-n">ميك أب عروسة<span class="svc-note">بيتحجز قبلها بأسبوع</span></span><span class="svc-d"></span><span class="svc-p">1200<small>ج</small></span></button>
+      <button class="svc" data-svc="تسريحة عروسة"><span class="svc-n">تسريحة عروسة</span><span class="svc-d"></span><span class="svc-p">600<small>ج</small></span></button>
+      <button class="svc" data-svc="ميك أب سواريه"><span class="svc-n">ميك أب سواريه</span><span class="svc-d"></span><span class="svc-p">500<small>ج</small></span></button>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="sect-head">
+      <span class="sect-num">٠٢ — من الشغل</span>
+      <h2>نماذج من الشغل</h2>
+      <p>الصور رسومات توضيحية للستايل، مش صور شغل حقيقي — بنحط صور الشغل الحقيقي هنا أول ما العميل يوافق.</p>
+    </div>
+    <div class="gal">
+      <figure>
+        <svg class="ph" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="رسم توضيحي لقص درجات">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A4634"/><stop offset="1" stop-color="#2A1613"/></linearGradient></defs>
+          <rect width="200" height="200" fill="url(#g1)"/>
+          <g fill="none" stroke="#F0D6BF" stroke-width="1.1" opacity=".85">
+            <path d="M40 40c26 14 40 42 34 70s-26 44-46 52"/>
+            <path d="M66 30c30 18 46 50 38 82s-30 50-54 58"/>
+            <path d="M94 24c34 20 52 56 42 92s-34 56-62 64"/>
+            <path d="M124 26c36 24 54 62 42 100s-36 58-66 66"/>
+          </g>
+          <circle cx="150" cy="52" r="5" fill="#D8A46F" opacity=".9"/>
+        </svg>
+        <figcaption>قص درجات</figcaption>
+      </figure>
+      <figure>
+        <svg class="ph" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="رسم توضيحي لأظافر جل">
+          <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E6A5A"/><stop offset="1" stop-color="#3B241F"/></linearGradient></defs>
+          <rect width="200" height="200" fill="url(#g2)"/>
+          <g fill="#F3DFCC" opacity=".92">
+            <rect x="26" y="96" width="22" height="46" rx="11"/>
+            <rect x="58" y="78" width="22" height="64" rx="11"/>
+            <rect x="90" y="62" width="22" height="80" rx="11"/>
+            <rect x="122" y="80" width="22" height="62" rx="11"/>
+            <rect x="154" y="98" width="22" height="44" rx="11"/>
+          </g>
+          <g stroke="#2A1613" stroke-width="1.2" opacity=".5"><path d="M32 108v22M64 90v26M96 74v30"/></g>
+        </svg>
+        <figcaption>جل أظافر</figcaption>
+      </figure>
+      <figure>
+        <svg class="ph" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="رسم توضيحي لميك أب ناعم">
+          <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6F7C63"/><stop offset="1" stop-color="#28301F"/></linearGradient></defs>
+          <rect width="200" height="200" fill="url(#g3)"/>
+          <g fill="none" stroke="#F1E6D2" stroke-width="1.3" opacity=".9">
+            <path d="M118 46c-22 4-36 22-36 46 0 18 8 30 8 44 0 10-4 16-4 22"/>
+            <path d="M112 92c8-6 20-6 26 2"/>
+            <path d="M126 108c-6 6-14 6-18 0"/>
+            <path d="M96 84c6-4 12-4 16 1"/>
+          </g>
+          <circle cx="140" cy="140" r="16" fill="none" stroke="#D8A46F" stroke-width="1" opacity=".8"/>
+        </svg>
+        <figcaption>ميك أب ناعم</figcaption>
+      </figure>
+      <figure>
+        <svg class="ph" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="رسم توضيحي لبروتين">
+          <defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C5B44"/><stop offset="1" stop-color="#311B16"/></linearGradient></defs>
+          <rect width="200" height="200" fill="url(#g4)"/>
+          <g fill="none" stroke="#F2DCC8" stroke-width="1.2" opacity=".9">
+            <path d="M52 20c30 30 30 70 0 100s-30 70 0 100"/>
+            <path d="M84 20c30 30 30 70 0 100s-30 70 0 100"/>
+            <path d="M116 20c30 30 30 70 0 100s-30 70 0 100"/>
+            <path d="M148 20c30 30 30 70 0 100s-30 70 0 100"/>
+          </g>
+        </svg>
+        <figcaption>بروتين</figcaption>
+      </figure>
+      <figure>
+        <svg class="ph" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="رسم توضيحي لتسريحة رفع">
+          <defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C3A34"/><stop offset="1" stop-color="#1E1210"/></linearGradient></defs>
+          <rect width="200" height="200" fill="url(#g5)"/>
+          <g fill="none" stroke="#EFD8C4" stroke-width="1.3" opacity=".9">
+            <circle cx="100" cy="82" r="34"/>
+            <path d="M70 106c-8 26-6 52 4 74M130 106c8 26 6 52-4 74"/>
+            <path d="M100 48v68M84 62c14 10 18 26 16 44"/>
+          </g>
+          <path d="M100 24l6 12-6 12-6-12z" fill="#D8A46F" opacity=".9"/>
+        </svg>
+        <figcaption>تسريحة رفع</figcaption>
+      </figure>
+      <figure>
+        <svg class="ph" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="رسم توضيحي لحمام كريم">
+          <defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9A7355"/><stop offset="1" stop-color="#2F1D17"/></linearGradient></defs>
+          <rect width="200" height="200" fill="url(#g6)"/>
+          <path d="M100 34c22 30 34 50 34 68a34 34 0 0 1-68 0c0-18 12-38 34-68z" fill="none" stroke="#F3E1CE" stroke-width="1.4"/>
+          <g fill="none" stroke="#F3E1CE" stroke-width="1" opacity=".55">
+            <path d="M26 148c14-10 28-10 42 0s28 10 42 0 28-10 42 0 28 10 42 0"/>
+            <path d="M26 166c14-10 28-10 42 0s28 10 42 0 28-10 42 0 28 10 42 0"/>
+          </g>
+        </svg>
+        <figcaption>حمام كريم</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<section id="staff">
+  <div class="wrap">
+    <div class="sect-head">
+      <span class="sect-num">٠٣ — الفريق</span>
+      <h2>اللي هتتعامل معاهم</h2>
+      <p>كل واحدة متخصصة في حاجة، وبتفضل معاك من أول الموعد لآخره.</p>
+    </div>
+    <div class="staff">
+      <div class="person"><div class="avatar">م</div><div><b>منى</b><span>قص وصبغة وبروتين</span></div></div>
+      <div class="person"><div class="avatar">ه</div><div><b>هبة</b><span>أظافر ومانيكير وجل</span></div></div>
+      <div class="person"><div class="avatar">س</div><div><b>سارة</b><span>ميك أب وتسريحات المناسبات</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<section id="book">
+  <div class="wrap">
+    <div class="sect-head">
+      <span class="sect-num">٠٤ — الحجز</span>
+      <h2>احجزي في ٣ خطوات</h2>
+      <p>النموذج للعرض: اختاري الخدمة والميعاد وسيبي اسمك، هيطلعلك كود تأكيد على الصفحة. مفيش حجز بيتبعت ولا بيتسجل عند المركز.</p>
+    </div>
+
+    <div class="book">
+      <p class="demolabel"><b>حجز تجريبي.</b> الكود بيظهر على الصفحة بس — الحجز مش بيتبعت ولا بيتسجل عند المركز، ومحدش هيستلمه.</p>
+      <div class="steps">
+        <div class="step-dot on" id="d1">الخدمة</div>
+        <div class="step-dot" id="d2">الميعاد</div>
+        <div class="step-dot" id="d3">بياناتك</div>
+      </div>
+
+      <div class="panel on" id="p1">
+        <h4>هتعملي إيه النهاردة؟</h4>
+        <div class="chips" id="svcChips"></div>
+        <div class="err" id="e1">اختاري خدمة الأول.</div>
+        <div class="wiz-nav"><button class="btn btn-primary" id="next1" type="button">التالي</button></div>
+      </div>
+
+      <div class="panel" id="p2">
+        <h4>اختاري اليوم</h4>
+        <div class="days" id="days"></div>
+        <h4 style="margin-top:20px">اختاري الوقت</h4>
+        <div class="slots" id="slots"></div>
+        <div class="err" id="e2">اختاري يوم ووقت متاحين.</div>
+        <div class="wiz-nav">
+          <button class="btn btn-soft" id="back2" type="button">رجوع</button>
+          <button class="btn btn-primary" id="next2" type="button">التالي</button>
+        </div>
+      </div>
+
+      <div class="panel" id="p3">
+        <h4>بياناتك</h4>
+        <div class="field">
+          <label for="nm">الاسم</label>
+          <input id="nm" type="text" placeholder="اسمك زي ما تحبي نناديك" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="ph">رقم الموبايل</label>
+          <input id="ph" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="tel">
+        </div>
+        <div class="err" id="e3">اكتبي اسمك ورقم موبايل صح: ١١ رقم يبدأ بـ 01.</div>
+        <div class="wiz-nav">
+          <button class="btn btn-soft" id="back3" type="button">رجوع</button>
+          <button class="btn btn-primary" id="confirm" type="button">أكّدي الحجز</button>
+        </div>
+      </div>
+
+      <div class="panel" id="p4">
+        <h4>الحجز محفوظ</h4>
+        <div class="done-code">
+          <small>كود التأكيد</small>
+          <b id="code">LMS-0000</b>
+        </div>
+        <div class="sum" id="sum"></div>
+        <p style="font-size:12.5px;color:#7B6659;margin-top:14px">الكود ده للعرض على الصفحة بس. مفيش حجز حقيقي وراه ومفيش بيانات اتبعتت — المركز نفسه هو اللي بيحجز على واتساب أو بالتليفون.</p>
+        <div class="wiz-nav">
+          <a class="btn btn-soft" id="again" href="#book">حجز تاني</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<section id="location">
+  <div class="wrap">
+    <div class="sect-head">
+      <span class="sect-num">٠٥ — المكان</span>
+      <h2>فين تلاقينا</h2>
+    </div>
+    <div class="loc-card">
+      <svg class="map" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="رسم توضيحي لموقع المركز">
+        <rect width="400" height="200" fill="#EFE5D8"/>
+        <g stroke="#DCCDBB" stroke-width="10" fill="none">
+          <path d="M-10 60h420M-10 150h420M110 -10v220M280 -10v220"/>
+        </g>
+        <g stroke="#F7EFE4" stroke-width="3" fill="none">
+          <path d="M-10 60h420M-10 150h420M110 -10v220M280 -10v220"/>
+        </g>
+        <rect x="130" y="70" width="60" height="34" fill="#E3D6C4"/>
+        <rect x="300" y="80" width="70" height="50" fill="#E3D6C4"/>
+        <rect x="20" y="168" width="70" height="26" fill="#E3D6C4"/>
+        <g>
+          <circle cx="200" cy="96" r="26" fill="#B4703C" opacity=".14"/>
+          <path d="M200 68c-9 0-16 7-16 16 0 12 16 28 16 28s16-16 16-28c0-9-7-16-16-16z" fill="#B4703C"/>
+          <circle cx="200" cy="84" r="5.5" fill="#FFF6EC"/>
+        </g>
+      </svg>
+      <div class="loc-body">
+        <div class="loc-row"><span>العنوان</span><b>التجمع الخامس — الحي الأول</b></div>
+        <div class="loc-row"><span>المواعيد</span><b>من السبت لـ الخميس، 11 ص لـ 9 م</b></div>
+        <div class="loc-row"><span>الجمعة</span><b>مقفول</b></div>
+        <div class="loc-row"><span>الحجز</span><b>مسبق، على الواتساب أو من هنا</b></div>
+        <div class="loc-actions">
+          <a class="btn-line" href="https://maps.google.com/?q=%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9%20%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9" target="_blank" rel="noopener">افتحي الخريطة</a>
+          <a class="btn-wa" href="https://wa.me/201204696965?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%B9%D8%B1%D9%81%20%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D9%84%D9%85%D8%B3%D8%A9" target="_blank" rel="noopener">واتساب</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand" style="align-items:flex-start"><b>لمسة</b><i>مركز تجميل وكوافير · القاهرة الجديدة</i></div>
+    <p>للاستفسار أو الحجز: واتساب <a href="https://wa.me/201204696965" target="_blank" rel="noopener">01204696965</a> — بنرد من 11 ص لـ 9 م.</p>
+    <p class="fine">نسخة تجريبية (Demo) معمولة كنموذج عرض لصاحب المركز. الأسعار والمواعيد وأسماء الفريق والصور كلها قيم توضيحية، مش بيانات حقيقية. الحجز هنا بيتسجّل على المتصفح بس، وكود التأكيد بيتأكد على واتساب — مفيش نظام حجز حقيقي وراه.</p>
+  </div>
+</footer>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="btn btn-wa" href="https://wa.me/201204696965" target="_blank" rel="noopener">واتساب</a>
+    <a class="btn btn-solid" href="#book">احجزي موعد</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var WA = '201204696965';
+  var SERVICES = [
+    {n:'قص وتصفيف', p:150}, {n:'سشوار وتصفيف', p:120}, {n:'صبغة كاملة', p:450},
+    {n:'بروتين', p:900}, {n:'حمام كريم', p:200}, {n:'تنظيف بشرة', p:250},
+    {n:'ماسك مرطب', p:180}, {n:'إزالة شعر بالشمع', p:130}, {n:'مانيكير', p:120},
+    {n:'بديكير', p:150}, {n:'جل أظافر', p:250}, {n:'ميك أب عروسة', p:1200},
+    {n:'تسريحة عروسة', p:600}, {n:'ميك أب سواريه', p:500}
+  ];
+  var DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var SLOTS = ['11:00','12:00','13:00','14:00','16:00','17:00','18:00','19:00','20:00'];
+  var KEY = 'lamsa_bookings_v1';
+  var state = {svc:null, day:null, time:null};
+
+  function $(id){ return document.getElementById(id); }
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function dayKey(d){ return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
+  function readBooked(){
+    try { var raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : []; }
+    catch(e){ return []; }
+  }
+  function saveBooked(list){
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch(e){}
+  }
+  function findSvc(name){
+    for (var i=0;i<SERVICES.length;i++){ if (SERVICES[i].n === name) return SERVICES[i]; }
+    return null;
+  }
+
+  // ----- service chips -----
+  var chips = $('svcChips');
+  for (var i=0;i<SERVICES.length;i++){
+    (function(s){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.innerHTML = '<b>' + s.n + '</b><small>' + s.p + ' ج</small>';
+      b.setAttribute('data-n', s.n);
+      b.onclick = function(){ pickService(s.n); };
+      chips.appendChild(b);
+    })(SERVICES[i]);
+  }
+
+  function pickService(name){
+    state.svc = name;
+    var all = chips.getElementsByTagName('button');
+    for (var j=0;j<all.length;j++){
+      if (all[j].getAttribute('data-n') === name) all[j].className = 'chip sel';
+      else all[j].className = 'chip';
+    }
+    $('e1').className = 'err';
+  }
+
+  // ----- days -----
+  var daysBox = $('days');
+  var dayList = [];
+  function renderDays(){
+    daysBox.innerHTML = '';
+    dayList = [];
+    for (var k=0;k<7;k++){
+      var d = new Date();
+      d.setDate(d.getDate() + k);
+      dayList.push(d);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'day';
+      var closed = d.getDay() === 5;
+      var label = k === 0 ? 'النهاردة' : (k === 1 ? 'بكرة' : DAYS[d.getDay()]);
+      b.innerHTML = '<b>' + label + '</b>' + d.getDate() + ' ' + MONTHS[d.getMonth()];
+      if (closed){
+        b.setAttribute('disabled','disabled');
+        b.innerHTML = '<b>' + DAYS[d.getDay()] + '</b>مقفول';
+      } else {
+        (function(day, el){
+          el.onclick = function(){ pickDay(day, el); };
+        })(d, b);
+      }
+      daysBox.appendChild(b);
+    }
+  }
+
+  function pickDay(d, el){
+    state.day = d;
+    state.time = null;
+    var all = daysBox.getElementsByTagName('button');
+    for (var j=0;j<all.length;j++){ all[j].className = 'day'; }
+    el.className = 'day sel';
+    $('e2').className = 'err';
+    renderSlots();
+  }
+
+  function renderSlots(){
+    var box = $('slots');
+    box.innerHTML = '';
+    if (!state.day) return;
+    var booked = readBooked();
+    var key = dayKey(state.day);
+    for (var s=0;s<SLOTS.length;s++){
+      (function(t){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'slot';
+        b.innerHTML = t;
+        var taken = false;
+        for (var q=0;q<booked.length;q++){ if (booked[q] === key + '|' + t) taken = true; }
+        if (taken){ b.setAttribute('disabled','disabled'); b.setAttribute('title','محجوز'); }
+        else {
+          b.onclick = function(){
+            state.time = t;
+            var all = box.getElementsByTagName('button');
+            for (var j=0;j<all.length;j++){ if (all[j].className.indexOf('sel') === -1) all[j].className = 'slot'; }
+            b.className = 'slot sel';
+            $('e2').className = 'err';
+          };
+        }
+        box.appendChild(b);
+      })(SLOTS[s]);
+    }
+  }
+
+  // ----- steps -----
+  function show(n){
+    var ps = ['p1','p2','p3','p4'];
+    for (var i=0;i<ps.length;i++){ $(ps[i]).className = 'panel' + (i === n-1 ? ' on' : ''); }
+    var dots = ['d1','d2','d3'];
+    for (var j=0;j<dots.length;j++){
+      var cls = 'step-dot';
+      if (j === n-1) cls += ' on';
+      else if (j < n-1) cls += ' done';
+      $(dots[j]).className = cls;
+    }
+    var target = $('book');
+    if (target && target.scrollIntoView) target.scrollIntoView({block:'start'});
+  }
+
+  $('next1').onclick = function(){
+    if (!state.svc){ $('e1').className = 'err on'; return; }
+    show(2);
+  };
+  $('back2').onclick = function(){ show(1); };
+  $('next2').onclick = function(){
+    if (!state.day || !state.time){ $('e2').className = 'err on'; return; }
+    show(3);
+  };
+  $('back3').onclick = function(){ show(2); };
+  $('again').onclick = function(){ reset(); };
+
+  function reset(){
+    state = {svc:null, day:null, time:null};
+    var all = chips.getElementsByTagName('button');
+    for (var j=0;j<all.length;j++){ all[j].className = 'chip'; }
+    renderDays();
+    $('slots').innerHTML = '';
+    $('nm').value = '';
+    $('ph').value = '';
+    show(1);
+  }
+
+  $('confirm').onclick = function(){
+    var name = $('nm').value.replace(/^\s+|\s+$/g,'');
+    var phone = $('ph').value.replace(/[^0-9]/g,'');
+    if (name.length < 2 || !/^01[0-9]{9}$/.test(phone)){
+      $('e3').className = 'err on';
+      return;
+    }
+    $('e3').className = 'err';
+    var svc = findSvc(state.svc);
+    var key = dayKey(state.day);
+    var code = 'LMS-' + (function(){
+      var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '';
+      for (var i=0;i<4;i++){ out += abc.charAt(Math.floor(Math.random()*abc.length)); }
+      return out;
+    })();
+    var booked = readBooked();
+    booked.push(key + '|' + state.time);
+    saveBooked(booked);
+
+    var dayLabel = (state.day.getDate()) + ' ' + MONTHS[state.day.getMonth()] + ' — ' + DAYS[state.day.getDay()];
+    $('code').innerHTML = code;
+    $('sum').innerHTML =
+      '<div><span>الخدمة</span><b>' + svc.n + '</b></div>' +
+      '<div><span>السعر</span><b>' + svc.p + ' ج</b></div>' +
+      '<div><span>اليوم</span><b>' + dayLabel + '</b></div>' +
+      '<div><span>الوقت</span><b>' + state.time + '</b></div>' +
+      '<div><span>الاسم</span><b>' + name + '</b></div>' +
+      '<div><span>الموبايل</span><b>' + phone + '</b></div>';
+
+    show(4);
+  };
+
+  // price rows jump into the booking flow
+  var rows = document.getElementsByClassName('svc');
+  for (var r=0;r<rows.length;r++){
+    (function(row){
+      row.onclick = function(){
+        var name = row.getAttribute('data-svc');
+        if (!name) return;
+        pickService(name);
+        renderDays();
+        show(2);
+      };
+    })(rows[r]);
+  }
+
+  renderDays();
+})();
+</script>
+</body>
+</html>

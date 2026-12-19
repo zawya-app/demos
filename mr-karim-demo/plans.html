@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081B31">
+<title>الاشتراك | مستر كريم</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="plans">
+<div class="demo-bar"><span class="demo-dot"></span><span><b>نسخة تجريبية</b> — الأسعار للعرض فقط</span></div>
+<div data-header></div>
+<main class="wrap mt-16">
+  <div class="sec-head"><div><h2>خطط الاشتراك</h2><p>اشتراك واحد يفتح كل الكورسات والواجبات</p></div></div>
+  <div class="stack gap-16 plans-grid" id="plan-grid"></div>
+
+  <section class="section">
+    <div class="sec-head"><div><h2>عندك كود اشتراك؟</h2><p>الكود بيجيب من المستر أو من السنتر وبيفتح فوراً</p></div></div>
+    <div class="panel">
+      <div class="code-box">
+        <input id="code-input" placeholder="KARIM-XXXX" aria-label="كود الاشتراك">
+        <button class="btn btn-dark" id="code-btn">تفعيل</button>
+      </div>
+      <div id="code-out"></div>
+      <p style="font-size:11.5px;color:var(--muted);margin-top:10px">في النسخة التجريبية جرّب الكود <b>KARIM2026</b>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><div><h2>أسئلة متكررة</h2></div></div>
+    <div class="acc open"><button class="acc-head"><svg class="ic chev" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></svg><b>الكورس متاح لمدة قد إيه؟</b></button>
+      <div class="acc-body"><div style="padding:12px 14px;font-size:12.5px;color:var(--ink-2);line-height:1.8">طول مدة اشتراكك، وتقدر ترجع لأي درس في أي وقت من غير حد.</div></div></div>
+    <div class="acc"><button class="acc-head"><svg class="ic chev" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></svg><b>الواجب بيتصحح إمتى؟</b></button>
+      <div class="acc-body"><div style="padding:12px 14px;font-size:12.5px;color:var(--ink-2);line-height:1.8">خلال ٢٤ ساعة من التسليم، وبتشوف الدرجة وملاحظة المستر على كل واجب.</div></div></div>
+    <div class="acc"><button class="acc-head"><svg class="ic chev" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></svg><b>في حصص لايف؟</b></button>
+      <div class="acc-body"><div style="padding:12px 14px;font-size:12.5px;color:var(--ink-2);line-height:1.8">المنصة للشرح المسجل والواجبات. الحصص اللايف بتتظبط لوحدها مع المستر في النسخة الكاملة.</div></div></div>
+    <div class="acc"><button class="acc-head"><svg class="ic chev" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></svg><b>ولي الأمر يقدر يتابع؟</b></button>
+      <div class="acc-body"><div style="padding:12px 14px;font-size:12.5px;color:var(--ink-2);line-height:1.8">أيوه، تقرير شهري بيتقله درجات الواجبات والكويزات ونسبة المشاهدة.</div></div></div>
+  </section>
+</main>
+<div data-footer></div>
+<div data-nav></div>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/pages.js"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.acc-head').forEach(function(b){b.addEventListener('click',function(){b.parentElement.classList.toggle('open')})})});</script>
+</body>
+</html>

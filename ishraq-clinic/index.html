@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5b53">
+<meta name="description" content="عيادة إشراق — عيادة أسنان وجلدية في طنطا. الخدمات والمواعيد والحجز على واتساب.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230b5b53'/%3E%3Cpath d='M24 12c-3.2 0-4.6 1.6-7.2 1.6-4.2 0-7.6 3.6-7.6 8.8 0 4 1.2 6.6 2 10.4.8 3.8 1 13.2 4.4 13.2 3.2 0 2.8-9.2 5.2-9.2s2 9.2 5.2 9.2c3.4 0 3.6-9.4 4.4-13.2.8-3.8 2-6.4 2-10.4 0-5.2-3.4-8.8-7.6-8.8-2.6 0-4-1.6-7.2-1.6Z' fill='%23e8f3f0'/%3E%3C/svg%3E">
+<title>عيادة إشراق · طنطا</title>
+<style>
+:root{
+  --brand:#0b5b53; --brand-2:#0f7568; --brand-soft:#e8f3f0;
+  --wa:#1fa855; --wa-2:#178c46;
+  --bg:#f5f7f6; --surface:#ffffff; --ink:#14201d; --ink-2:#56655f; --ink-3:#8a9792;
+  --line:#e5eae8; --shadow:0 1px 2px rgba(16,32,26,.05),0 10px 26px rgba(16,32,26,.07);
+  --radius:22px; --pad:20px;
+}
+html[data-theme="dark"]{
+  --brand:#2fa892; --brand-2:#3cbfa6; --brand-soft:#16241f;
+  --wa:#25c264; --wa-2:#1ea852;
+  --bg:#0c1210; --surface:#141d19; --ink:#eef4f1; --ink-2:#a2b2ab; --ink-3:#78867f;
+  --line:#212d27; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.34);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+#services{scroll-margin-top:74px}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  transition:background .25s ease,color .25s ease; overscroll-behavior-y:contain;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{max-width:560px;margin:0 auto;padding:0 var(--pad)}
+
+/* ---------- splash ---------- */
+#splash{
+  position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  background:linear-gradient(160deg,#0b5b53 0%,#084a43 55%,#05332e 100%);color:#f2faf7;
+  transition:opacity .45s ease,transform .45s ease;
+}
+#splash.out{opacity:0;pointer-events:none;transform:scale(1.03)}
+#splash .glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(120,220,196,.20),transparent 65%);top:-150px;inset-inline-start:-120px;filter:blur(6px)}
+.logo-lockup{display:flex;flex-direction:column;align-items:center;gap:16px;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.mark{width:84px;height:84px;border-radius:26px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;color:#e6f6f0;backdrop-filter:blur(6px)}
+.mark svg{width:44px;height:44px}
+.wordmark{font-size:30px;font-weight:700;letter-spacing:.01em}
+.wordmark small{display:block;font-size:11px;letter-spacing:.3em;font-weight:500;opacity:.7;margin-top:6px;text-align:center}
+.splash-line{width:44px;height:2px;background:#7fd8c4;border-radius:2px;opacity:.9;animation:grow .8s .25s cubic-bezier(.2,.8,.2,1) both}
+.splash-note{position:absolute;bottom:32px;font-size:11px;letter-spacing:.2em;opacity:.55}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ---------- topbar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(10px + env(safe-area-inset-top)) var(--pad) 10px;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand .mark{width:40px;height:40px;border-radius:13px;background:var(--brand);border:0;color:#fff}
+.brand .mark svg{width:23px;height:23px}
+.brand-name{font-size:16.5px;font-weight:700;line-height:1.15}
+.brand-sub{font-size:9.5px;letter-spacing:.24em;color:var(--ink-3);font-weight:500;margin-top:2px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  width:38px;height:38px;border-radius:13px;border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;color:var(--ink-2);transition:transform .14s ease;
+}
+.icon-btn:active{transform:scale(.95)}
+.icon-btn svg{width:19px;height:19px}
+.top-cta{
+  height:38px;padding:0 15px;border-radius:13px;background:var(--brand);color:#fff;font-size:13.5px;font-weight:700;
+  display:flex;align-items:center;gap:7px;box-shadow:0 6px 16px rgba(11,91,83,.24);transition:transform .14s ease;
+}
+html[data-theme="dark"] .top-cta{color:#06211c;box-shadow:none}
+.top-cta:active{transform:scale(.97)}
+.top-cta svg{width:16px;height:16px}
+
+/* ---------- hero ---------- */
+.hero{margin-top:16px;position:relative;overflow:hidden;border-radius:var(--radius);padding:26px 22px 22px;
+  background:linear-gradient(155deg,#0b5b53 0%,#0a4f49 58%,#073c37 100%);color:#f2faf7;box-shadow:0 14px 34px rgba(8,60,54,.22)}
+.hero::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(127,216,196,.18),transparent 62%);top:-120px;inset-inline-start:-70px}
+.hero > *{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:.06em;color:#b9e7db;font-weight:600}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#7fd8c4}
+.hero h1{margin:12px 0 8px;font-size:27px;line-height:1.35;font-weight:700;letter-spacing:-.01em}
+.hero p{margin:0;font-size:13.5px;line-height:1.75;color:rgba(242,250,247,.82)}
+.status{
+  display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 13px;border-radius:999px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);font-size:12.5px;font-weight:600;
+}
+.status .pulse{width:7px;height:7px;border-radius:50%;background:#5ce0a8;box-shadow:0 0 0 0 rgba(92,224,168,.6);animation:pulse 2.2s infinite}
+.status.closed .pulse{background:#ffb4a2;animation:none;box-shadow:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(92,224,168,.55)}70%{box-shadow:0 0 0 9px rgba(92,224,168,0)}100%{box-shadow:0 0 0 0 rgba(92,224,168,0)}}
+.hero-actions{display:flex;gap:10px;margin-top:18px}
+.btn-wa{
+  flex:1;height:50px;border-radius:15px;background:#fff;color:#0b5b53;font-size:14.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .14s ease;
+}
+.btn-wa:active{transform:scale(.98)}
+.btn-wa svg{width:19px;height:19px}
+.btn-ghost{
+  height:50px;padding:0 18px;border-radius:15px;border:1px solid rgba(255,255,255,.28);color:#eaf7f3;
+  font-size:13.5px;font-weight:600;display:flex;align-items:center;
+}
+
+/* ---------- sections ---------- */
+main.wrap{padding-bottom:150px}
+.sec{margin-top:30px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.sec-head h2{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.sec-head span{font-size:11.5px;color:var(--ink-3);font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;margin-bottom:14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;height:36px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+  font-size:13px;font-weight:600;color:var(--ink-2);transition:transform .14s ease;
+}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+html[data-theme="dark"] .chip[aria-pressed="true"]{color:#06211c}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.svc{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:9px;text-align:start;transition:transform .14s ease,border-color .2s ease;
+}
+.svc:active{transform:scale(.985)}
+.svc .ico{width:38px;height:38px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
+.svc .ico svg{width:20px;height:20px}
+.svc strong{font-size:14.5px;font-weight:700;line-height:1.3}
+.svc span{font-size:11.8px;color:var(--ink-2);line-height:1.6}
+.svc .tag{font-size:10px;letter-spacing:.12em;color:var(--ink-3);font-weight:600}
+
+/* ---------- cards ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.doctor{display:flex;align-items:center;gap:14px}
+.avatar{width:58px;height:58px;border-radius:19px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}
+.avatar svg{width:28px;height:28px}
+.doctor .who{min-width:0;flex:1;text-align:start}
+.doctor .name{font-size:16px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ph{color:var(--ink-2);border-bottom:1px dashed var(--ink-3);padding-bottom:1px}
+.doctor .role{font-size:12.5px;color:var(--ink-2);margin-top:3px}
+.doctor .note{font-size:11.5px;color:var(--ink-3);margin-top:7px;line-height:1.6}
+.mini{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:3px 9px}
+
+.hours{display:grid;gap:2px;margin-top:6px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:13px;font-size:13.5px}
+.row .d{color:var(--ink-2);font-weight:600}
+.row .h{font-variant-numeric:tabular-nums;font-weight:600}
+.row.today{background:var(--brand-soft);color:var(--ink)}
+.row.today .d{color:var(--brand);font-weight:700}
+.row.today .h{color:var(--brand);font-weight:700}
+.row.today .h::after{content:"· النهاردة";font-size:10.5px;margin-inline-start:6px;opacity:.75}
+
+.loc-title{font-size:15px;font-weight:700;margin:0 0 4px}
+.loc-line{font-size:13px;color:var(--ink-2);margin:0}
+.loc-note{font-size:11.5px;color:var(--ink-3);margin:10px 0 0;line-height:1.65}
+.loc-actions{display:flex;gap:9px;margin-top:14px}
+.btn-out{
+  flex:1;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-out svg{width:17px;height:17px}
+
+/* ---------- booking band ---------- */
+.book{margin-top:30px;border-radius:var(--radius);padding:22px;background:var(--brand-soft);border:1px solid var(--line);text-align:center}
+.book h2{margin:0 0 6px;font-size:18px;font-weight:700}
+.book p{margin:0 auto;font-size:12.5px;color:var(--ink-2);max-width:34ch;line-height:1.7}
+.btn-book{
+  margin-top:16px;width:100%;height:54px;border-radius:16px;background:var(--wa);color:#fff;font-size:15px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 22px rgba(31,168,85,.28);
+  transition:transform .14s ease;
+}
+.btn-book:active{transform:scale(.985)}
+.btn-book svg{width:20px;height:20px}
+
+/* ---------- footer ---------- */
+.foot{margin-top:26px;padding:18px 0 8px;border-top:1px solid var(--line);display:grid;gap:6px}
+.foot p{margin:0;font-size:11.3px;color:var(--ink-3);line-height:1.75}
+
+/* ---------- sticky bar ---------- */
+.bar{
+  position:fixed;inset-inline:0;bottom:0;z-index:45;display:flex;align-items:center;gap:12px;
+  padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  transform:translateY(120%);transition:transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.bar.on{transform:none}
+.bar .txt{min-width:0;flex:1}
+.bar .txt b{display:block;font-size:13.5px;font-weight:700;line-height:1.25}
+.bar .txt span{font-size:11px;color:var(--ink-3)}
+.bar .go{
+  flex:none;height:48px;padding:0 20px;border-radius:14px;background:var(--wa);color:#fff;font-size:14px;font-weight:700;
+  display:flex;align-items:center;gap:8px;box-shadow:0 8px 18px rgba(31,168,85,.26);
+}
+.bar .go svg{width:17px;height:17px}
+
+/* ---------- sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.sheet[aria-hidden="false"]{pointer-events:auto}
+.scrim{position:absolute;inset:0;background:rgba(6,20,17,.42);opacity:0;transition:opacity .26s ease}
+.sheet[aria-hidden="false"] .scrim{opacity:1}
+.panel{
+  position:relative;width:100%;max-width:560px;background:var(--surface);border-radius:26px 26px 0 0;
+  padding:8px var(--pad) calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow-y:auto;
+  transform:translateY(102%);transition:transform .32s cubic-bezier(.2,.8,.2,1);box-shadow:0 -12px 40px rgba(6,20,17,.22);
+}
+.sheet[aria-hidden="false"] .panel{transform:none}
+.grab{width:40px;height:4px;border-radius:99px;background:var(--line);margin:8px auto 12px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.panel-head h2{margin:0;font-size:18px;font-weight:700}
+.panel-sub{margin:2px 0 16px;font-size:12.5px;color:var(--ink-2)}
+.field{margin-bottom:16px}
+.field > label{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:8px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pick{
+  height:38px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);
+  font-size:13px;font-weight:600;color:var(--ink-2);transition:transform .14s ease;
+}
+.pick:active{transform:scale(.97)}
+.pick[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+html[data-theme="dark"] .pick[aria-pressed="true"]{color:#06211c}
+.name-in{
+  width:100%;height:46px;border-radius:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  padding:0 14px;font:inherit;font-size:14px;outline:none;
+}
+.name-in:focus{border-color:var(--brand)}
+.panel-foot{padding-top:4px}
+.hint{margin:10px 0 0;font-size:11px;color:var(--ink-3);text-align:center;line-height:1.7}
+.toast{
+  position:fixed;inset-inline:0;bottom:96px;margin:auto;width:max-content;max-width:82%;
+  background:#14201d;color:#fff;padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:600;
+  opacity:0;transform:translateY(10px);transition:opacity .22s ease,transform .22s ease;z-index:80;pointer-events:none;
+}
+.toast.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:359px){.hero h1{font-size:24px}.svc strong{font-size:13.5px}}
+@media (min-width:520px){:root{--pad:26px}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-tooth" viewBox="0 0 24 24"><path d="M12 3.4c-1.6 0-2.3.8-3.6.8-2.1 0-3.8 1.8-3.8 4.4 0 2 .6 3.3 1 5.2.4 1.9.5 6.4 2.2 6.4 1.6 0 1.4-4.5 2.6-4.5s1 4.5 2.6 4.5c1.7 0 1.8-4.5 2.2-6.4.4-1.9 1-3.2 1-5.2 0-2.6-1.7-4.4-3.8-4.4-1.3 0-2-.8-3.6-.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.02c-.24.68-1.42 1.3-1.96 1.35-.5.05-.97.23-3.33-.73-2.83-1.15-4.6-4.07-4.74-4.26-.14-.19-1.13-1.5-1.13-2.87 0-1.36.72-2.03.97-2.31.26-.28.55-.35.74-.35.19 0 .38 0 .54.01.18.01.41-.07.64.49.24.57.81 1.97.88 2.11.07.14.12.31.02.5-.09.19-.19.31-.38.53-.19.21-.29.35-.41.56-.13.21-.27.44-.12.68.14.24.63 1.04 1.36 1.69.93.83 1.71 1.09 1.95 1.21.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.58-.18 1.26Z" fill="currentColor"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6v6c0 4.2 3 7.4 7 8.5 4-1.1 7-4.3 7-8.5V6l-7-2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5c3.2 4 5.5 6.7 5.5 9.8a5.5 5.5 0 0 1-11 0c0-3.1 2.3-5.8 5.5-9.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.6V12l3 1.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div id="splash">
+  <div class="glow"></div>
+  <div class="logo-lockup">
+    <div class="mark"><svg><use href="#i-tooth"/></svg></div>
+    <div class="wordmark">عيادة إشراق<small>ISHRAQ · CLINIC</small></div>
+    <div class="splash-line"></div>
+  </div>
+  <div class="splash-note">Demo · نموذج</div>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="mark"><svg><use href="#i-tooth"/></svg></div>
+    <div>
+      <div class="brand-name">عيادة إشراق</div>
+      <div class="brand-sub">أسنان · جلدية · طنطا</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="themeBtn" aria-label="الوضع الليلي"><svg id="themeIcon"><use href="#i-moon"/></svg></button>
+    <button class="top-cta" data-book><svg><use href="#i-wa"/></svg>احجز</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><span class="dot"></span>عيادة أسنان وجلدية · وسط طنطا</span>
+    <h1>ابتسامة نضيفة<br>وبشرة مرتاحة</h1>
+    <p>خدمات أسنان وجلدية في مكان واحد، كشف وشرح واضح، وحجز على واتساب من غير مكالمات ولا انتظار.</p>
+    <div class="status" id="status"><span class="pulse"></span><span id="statusText">جاري التحقق من المواعيد</span></div>
+    <div class="hero-actions">
+      <button class="btn-wa" data-book><svg><use href="#i-wa"/></svg>احجز على واتساب</button>
+      <a class="btn-ghost" href="#services">الخدمات</a>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <div class="sec-head">
+      <h2>الخدمات</h2>
+      <span id="svcCount"></span>
+    </div>
+    <nav class="chips" id="chips" role="tablist" aria-label="أقسام الخدمات">
+      <button class="chip" role="tab" data-filter="all" aria-pressed="true">الكل</button>
+      <button class="chip" role="tab" data-filter="dental" aria-pressed="false">أسنان</button>
+      <button class="chip" role="tab" data-filter="skin" aria-pressed="false">جلدية</button>
+    </nav>
+    <div class="services" id="services-grid"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>الطبيب</h2>
+      <span class="mini">بيانات نموذج</span>
+    </div>
+    <div class="card doctor">
+      <div class="avatar"><svg><use href="#i-shield"/></svg></div>
+      <div class="who">
+        <div class="name">د. <span class="ph">اسم الطبيب</span></div>
+        <div class="role">الطبيب المسؤول عن العيادة</div>
+        <div class="note">بيتابع الحالة من الكشف لحد آخر جلسة، ويشرح الخطة والخطوات قبل ما تبدأ.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>المواعيد</h2>
+      <span>بتوقيت طنطا</span>
+    </div>
+    <div class="card">
+      <div class="hours" id="hours"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>المكان</h2>
+      <span>طنطا · الغربية</span>
+    </div>
+    <div class="card">
+      <p class="loc-title">عيادة إشراق</p>
+      <p class="loc-line">وسط طنطا، محافظة الغربية</p>
+      <p class="loc-note">العنوان التفصيلي والدور بيتحددوا في النسخة النهائية، وبيتبعتوا مع رسالة تأكيد الحجز على واتساب.</p>
+      <div class="loc-actions">
+        <a class="btn-out" href="https://www.google.com/maps/search/?api=1&query=Tanta%2C+Egypt" target="_blank" rel="noopener">
+          <svg><use href="#i-pin"/></svg>افتح على الخريطة
+        </a>
+        <button class="btn-out" data-book><svg><use href="#i-clock"/></svg>اختار ميعاد</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="book">
+    <h2>احجز في دقيقة</h2>
+    <p>اختار الخدمة والوقت اللي يناسبك، والرسالة بتتجهز لوحدها وتتبعت على واتساب العيادة.</p>
+    <button class="btn-book" data-book><svg><use href="#i-wa"/></svg>احجز على واتساب</button>
+  </section>
+
+  <div class="foot">
+    <p>نموذج تجريبي (Demo). اسم العيادة والطبيب والمواعيد والعنوان أمثلة للتوضيح، وبتتبدل ببيانات العيادة الحقيقية.</p>
+    <p>زرار الحجز بيفتح واتساب برسالة فيها الخدمة والوقت. في النسخة النهائية بيتوصل برقم واتساب العيادة.</p>
+  </div>
+</main>
+
+<div class="bar" id="bar">
+  <div class="txt">
+    <b>موعد على واتساب</b>
+    <span id="barSub">من غير مكالمات</span>
+  </div>
+  <button class="go" data-book><svg><use href="#i-wa"/></svg>احجز دلوقتي</button>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grab"></div>
+    <div class="panel-head">
+      <h2 id="sheetTitle">حجز موعد</h2>
+      <button class="icon-btn" data-close aria-label="إغلاق">✕</button>
+    </div>
+    <p class="panel-sub">اختار الخدمة والوقت، وهنرد عليك على واتساب لتأكيد الميعاد.</p>
+
+    <div class="field">
+      <label>الخدمة</label>
+      <div class="picks" id="svcPicks"></div>
+    </div>
+
+    <div class="field">
+      <label>اليوم</label>
+      <div class="picks" id="dayPicks">
+        <button class="pick" data-day="النهاردة" aria-pressed="true">النهاردة</button>
+        <button class="pick" data-day="بكرة" aria-pressed="false">بكرة</button>
+        <button class="pick" data-day="أي يوم يناسب العيادة" aria-pressed="false">أي يوم</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>الوقت</label>
+      <div class="picks" id="timePicks">
+        <button class="pick" data-time="الصبح (10 لـ 1)" aria-pressed="false">الصبح</button>
+        <button class="pick" data-time="بعد الضهر (1 لـ 5)" aria-pressed="false">بعد الضهر</button>
+        <button class="pick" data-time="بالليل (5 لـ 9)" aria-pressed="true">بالليل</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="nameIn">اسمك (اختياري)</label>
+      <input class="name-in" id="nameIn" type="text" inputmode="text" placeholder="اكتب اسمك" autocomplete="name">
+    </div>
+
+    <div class="panel-foot">
+      <button class="btn-book" id="sendBtn"><svg><use href="#i-wa"/></svg>ابعت الحجز على واتساب</button>
+      <p class="hint">الرسالة بتتجهز من اختياراتك وتفتح في واتساب.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var LS = {
+    get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set:function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  };
+
+  /* ---------- theme ---------- */
+  var theme = LS.get("clinic.theme") || "light";
+  function applyTheme(next){
+    theme = next;
+    document.documentElement.setAttribute("data-theme", next);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute("content", next === "dark" ? "#0c1210" : "#0b5b53");
+    var icon = $("themeIcon");
+    if(icon) icon.innerHTML = '<use href="#' + (next === "dark" ? "i-sun" : "i-moon") + '"/>';
+    $("themeBtn").setAttribute("aria-label", next === "dark" ? "الوضع النهاري" : "الوضع الليلي");
+    LS.set("clinic.theme", next);
+  }
+  applyTheme(theme);
+  $("themeBtn").addEventListener("click", function(){ applyTheme(theme === "dark" ? "light" : "dark"); });
+
+  /* ---------- splash ---------- */
+  var splash = $("splash");
+  function hideSplash(){ splash.classList.add("out"); setTimeout(function(){ splash.style.display = "none"; }, 480); }
+  setTimeout(hideSplash, 1250);
+  splash.addEventListener("click", hideSplash);
+
+  /* ---------- services ---------- */
+  var SERVICES = [
+    { id:"clean", group:"dental", title:"تنظيف وتلميع", desc:"جلسة بتشيل الجير والتصبغات وترجّع لون السنة.", icon:"i-spark" },
+    { id:"filling", group:"dental", title:"حشو وعلاج عصب", desc:"حشو تجميلي وعلاج عصب بخطوات مريحة.", icon:"i-tooth" },
+    { id:"ortho", group:"dental", title:"تقويم الأسنان", desc:"تقويم ثابت أو متحرك مع متابعة كل شهر.", icon:"i-shield" },
+    { id:"implant", group:"dental", title:"زراعة الأسنان", desc:"تعويض السنة المفقودة بزرعة ثابتة.", icon:"i-tooth" },
+    { id:"laser", group:"skin", title:"جلسات ليزر", desc:"إزالة الشعر بجلسات على حسب نوع البشرة.", icon:"i-drop" },
+    { id:"facial", group:"skin", title:"تنظيف وتفتيح", desc:"تنظيف عميق وتفتيح لجلسات البشرة.", icon:"i-spark" },
+    { id:"acne", group:"skin", title:"علاج حب الشباب", desc:"خطة علاج لحب الشباب وآثاره.", icon:"i-drop" },
+    { id:"hair", group:"skin", title:"تساقط الشعر", desc:"تشخيص وعلاج تساقط الشعر للرجال والستات.", icon:"i-shield" }
+  ];
+
+  function renderServices(filter){
+    var grid = $("services-grid");
+    var list = SERVICES.filter(function(s){ return filter === "all" || s.group === filter; });
+    grid.innerHTML = list.map(function(s){
+      return '<button class="svc" data-svc="' + s.title + '">' +
+        '<span class="ico"><svg><use href="#' + s.icon + '"/></svg></span>' +
+        '<strong>' + s.title + '</strong>' +
+        '<span>' + s.desc + '</span>' +
+        '<span class="tag">' + (s.group === "dental" ? "أسنان" : "جلدية") + '</span>' +
+      '</button>';
+    }).join("");
+    $("svcCount").textContent = list.length + " خدمة";
+  }
+  renderServices("all");
+
+  $("chips").addEventListener("click", function(e){
+    var b = e.target.closest(".chip"); if(!b) return;
+    [].forEach.call($("chips").children, function(c){ c.setAttribute("aria-pressed", String(c === b)); });
+    renderServices(b.getAttribute("data-filter"));
+  });
+
+  /* ---------- hours + open now ---------- */
+  var HOURS = [
+    { key:"sat", label:"السبت", open:10, close:21 },
+    { key:"sun", label:"الأحد", open:10, close:21 },
+    { key:"mon", label:"الاتنين", open:10, close:21 },
+    { key:"tue", label:"التلات", open:10, close:21 },
+    { key:"wed", label:"الأربع", open:10, close:21 },
+    { key:"thu", label:"الخميس", open:10, close:21 },
+    { key:"fri", label:"الجمعة", open:14, close:21 }
+  ];
+  var DAY_KEYS = ["sun","mon","tue","wed","thu","fri","sat"];
+
+  function fmtHour(h){
+    var suffix = h < 12 ? "ص" : "م";
+    var hh = h % 12; if(hh === 0) hh = 12;
+    return hh + " " + suffix;
+  }
+  function nowInCairo(){
+    try{
+      var parts = new Intl.DateTimeFormat("en-GB", { timeZone:"Africa/Cairo", weekday:"short", hour:"2-digit", minute:"2-digit", hour12:false }).formatToParts(new Date());
+      var o = {}; parts.forEach(function(p){ o[p.type] = p.value; });
+      var map = { Sun:"sun", Mon:"mon", Tue:"tue", Wed:"wed", Thu:"thu", Fri:"fri", Sat:"sat" };
+      return { day: map[o.weekday] || DAY_KEYS[new Date().getDay()], hour: parseInt(o.hour,10) + parseInt(o.minute,10)/60 };
+    }catch(e){
+      return { day: DAY_KEYS[new Date().getDay()], hour: new Date().getHours() + new Date().getMinutes()/60 };
+    }
+  }
+
+  function renderHours(){
+    var now = nowInCairo();
+    var today = HOURS.filter(function(d){ return d.key === now.day; })[0];
+    $("hours").innerHTML = HOURS.map(function(d){
+      var open = d.key === now.day;
+      return '<div class="row' + (open ? " today" : "") + '">' +
+        '<span class="d">' + d.label + '</span>' +
+        '<span class="h">' + fmtHour(d.open) + " لـ " + fmtHour(d.close) + '</span>' +
+      '</div>';
+    }).join("");
+
+    var st = $("status"), txt = $("statusText");
+    var isOpen = today && now.hour >= today.open && now.hour < today.close;
+    if(isOpen){
+      st.classList.remove("closed");
+      txt.textContent = "مفتوح دلوقتي · لحد " + fmtHour(today.close);
+    } else if(today && now.hour < today.open){
+      st.classList.add("closed");
+      txt.textContent = "مقفول دلوقتي · بيفتح " + fmtHour(today.open);
+    } else {
+      var tomorrow = HOURS[(HOURS.indexOf(today) + 1) % HOURS.length];
+      st.classList.add("closed");
+      txt.textContent = "مقفول دلوقتي · بيفتح بكرة " + fmtHour(tomorrow.open);
+    }
+  }
+  renderHours();
+
+  /* ---------- sticky bar ---------- */
+  var bar = $("bar");
+  function checkBar(){
+    bar.classList.toggle("on", window.scrollY > 260);
+  }
+  window.addEventListener("scroll", checkBar, { passive:true });
+  checkBar();
+
+  /* ---------- booking sheet ---------- */
+  var sheet = $("sheet");
+  var picks = { svc:"تنظيف وتلميع", day:"النهاردة", time:"بالليل (5 لـ 9)" };
+
+  $("svcPicks").innerHTML = SERVICES.map(function(s){
+    return '<button class="pick" data-svc-pick="' + s.title + '" aria-pressed="' + (s.title === picks.svc) + '">' + s.title + '</button>';
+  }).join("");
+
+  function openSheet(presetSvc){
+    if(presetSvc){
+      picks.svc = presetSvc;
+      [].forEach.call($("svcPicks").children, function(b){
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-svc-pick") === presetSvc));
+      });
+    }
+    sheet.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function closeSheet(){
+    sheet.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  document.addEventListener("click", function(e){
+    var bookBtn = e.target.closest("[data-book]");
+    if(bookBtn){ openSheet(); return; }
+    var svcBtn = e.target.closest("[data-svc]");
+    if(svcBtn){ openSheet(svcBtn.getAttribute("data-svc")); return; }
+    if(e.target.closest("[data-close]")){ closeSheet(); return; }
+    var pick = e.target.closest(".pick");
+    if(pick){
+      var group = pick.parentElement;
+      [].forEach.call(group.children, function(c){ c.setAttribute("aria-pressed", "false"); });
+      pick.setAttribute("aria-pressed", "true");
+      if(group.id === "svcPicks") picks.svc = pick.getAttribute("data-svc-pick");
+      if(group.id === "dayPicks") picks.day = pick.getAttribute("data-day");
+      if(group.id === "timePicks") picks.time = pick.getAttribute("data-time");
+    }
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && sheet.getAttribute("aria-hidden") === "false") closeSheet();
+  });
+
+  /* ---------- send to WhatsApp ---------- */
+  $("sendBtn").addEventListener("click", function(){
+    var name = ($("nameIn").value || "").trim();
+    var msg = "أهلاً، عايز أحجز موعد في عيادة إشراق.\n" +
+      "الخدمة: " + picks.svc + "\n" +
+      "اليوم: " + picks.day + "\n" +
+      "الوقت: " + picks.time;
+    if(name) msg += "\nالاسم: " + name;
+    window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    closeSheet();
+    toast("الرسالة اتجهزت في واتساب");
+  });
+
+  var toastEl = $("toast"), toastTimer;
+  function toast(text){
+    toastEl.textContent = text;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 2200);
+  }
+})();
+</script>
+</body>
+</html>

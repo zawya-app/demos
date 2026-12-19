@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFFDF8'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23F4B33C'/%3E%3Cg stroke='%23F4B33C' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M32 10v6M32 48v6M10 32h6M48 32h6'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFFDF8">
+<title>سمارت كيدز — حضانة وتمهيدي في القاهرة الجديدة</title>
+<meta name="description" content="سمارت كيدز: حضانة وتمهيدي للأطفال من 2 لـ 6 سنين، مجموعات صغيرة، جدول يومي واضح، وتسجيل أونلاين على واتساب.">
+<style>
+:root{
+  --cream:#FFFDF8;
+  --ink:#22323F;
+  --sky:#3E90BE;
+  --sky-soft:#E4F1F7;
+  --sun:#F4B33C;
+  --sun-soft:#FDF1D8;
+  --coral:#EE7B62;
+  --coral-soft:#FCE6E1;
+  --leaf:#78B36A;
+  --leaf-soft:#E8F2E4;
+  --muted:#6B7C88;
+  --line:#EDE6D9;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--cream);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+  font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%;overflow-x:hidden;
+}
+h1,h2,h3,h4,p,ul{margin:0}
+h1,h2,h3,h4{line-height:1.35;font-weight:800}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{max-width:100%}
+.wrap{max-width:660px;margin:0 auto;padding:0 18px}
+@media(max-width:359px){.wrap{padding:0 13px}}
+
+/* header */
+.hd{padding:14px 0 10px}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center}
+.logo .sunmark{width:38px;height:38px;margin-left:10px;flex:0 0 38px}
+.logo b{display:block;font-size:18px;line-height:1.1;color:var(--ink)}
+.logo span{display:block;font-size:11px;color:var(--sky);margin-top:2px;font-weight:600}
+.hd-btn{background:var(--sun);color:#3B2A08;font-size:13px;font-weight:800;padding:10px 14px;border-radius:999px;white-space:nowrap}
+
+/* hero */
+.hero{padding:6px 0 26px}
+.hero-card{
+  background:linear-gradient(180deg,#EAF5FA 0%,#F7FBFD 100%);
+  border-radius:26px;padding:22px 18px 18px;position:relative;overflow:hidden;
+}
+.hero-card .blob{position:absolute;border-radius:50%;opacity:.55}
+.hero-card .b1{width:150px;height:150px;background:var(--sun-soft);left:-50px;top:-40px}
+.hero-card .b2{width:110px;height:110px;background:var(--coral-soft);left:40px;bottom:-50px}
+.hero-card .inner{position:relative;z-index:2}
+.pill{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:700;color:var(--sky)}
+.hero h1{font-size:28px;margin:12px 0 10px;line-height:1.4}
+.hero h1 mark{background:linear-gradient(180deg,transparent 62%,#FBE3AE 62%);color:inherit;padding:0 2px}
+.hero p{font-size:14.5px;color:#4E6472;max-width:30em}
+@media(max-width:359px){.hero h1{font-size:24px}.hero p{font-size:13.5px}.hero-card{padding:18px 14px 16px}}
+.hero-scene{margin:14px 0 4px;border-radius:18px;overflow:hidden}
+.hero-cta{display:flex;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border-radius:999px;font-size:14.5px;font-weight:800;margin:0 0 8px 8px}
+.btn-sun{background:var(--sun);color:#3B2A08;box-shadow:0 6px 0 #DFA02C}
+.btn-sky{background:var(--sky);color:#fff;box-shadow:0 6px 0 #2C7398}
+.btn-ghost{background:#fff;border:2px solid var(--ink);color:var(--ink)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.quickfacts{display:flex;flex-wrap:wrap;margin-top:16px}
+.qf{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin:0 0 8px 8px;font-size:12px;color:var(--muted)}
+.qf b{display:block;font-size:14px;color:var(--ink)}
+
+/* section shells */
+section{padding:30px 0}
+.sec-head{margin-bottom:18px}
+.sec-tag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;color:var(--sky);background:var(--sky-soft);padding:4px 11px;border-radius:999px;margin-bottom:9px}
+.sec-head h2{font-size:23px}
+.sec-head p{font-size:14px;color:var(--muted);margin-top:7px}
+@media(max-width:359px){.sec-head h2{font-size:20px}}
+
+/* programs */
+.progs{display:grid;grid-template-columns:1fr;grid-gap:11px}
+.prog{
+  text-align:right;border-radius:20px;padding:16px;border:2px solid transparent;background:#fff;
+  box-shadow:0 2px 0 #EFE7DA;display:flex;align-items:flex-start;width:100%;
+}
+.prog .ico{width:44px;height:44px;border-radius:14px;flex:0 0 44px;margin-left:12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+.prog h3{font-size:16px}
+.prog .age{font-size:11.5px;color:var(--muted);margin-bottom:4px;display:block}
+.prog p{font-size:12.5px;color:var(--muted);line-height:1.7}
+.prog.on{border-color:var(--sky);box-shadow:0 4px 0 #CDE5EF}
+.prog .tail{font-size:11px;color:var(--sky);font-weight:800;margin-top:6px;display:block}
+.p1 .ico{background:var(--coral-soft);color:#B8503C}
+.p2 .ico{background:var(--sun-soft);color:#9A6A10}
+.p3 .ico{background:var(--leaf-soft);color:#4B7C3F}
+
+/* schedule */
+.sched{background:#fff;border:2px solid var(--line);border-radius:22px;padding:14px;margin-top:16px}
+.sched h3{font-size:15px;margin-bottom:10px;display:flex;align-items:center}
+.sched h3 span{font-size:11.5px;font-weight:600;color:var(--muted);margin-right:auto}
+.tline{position:relative;padding:0 26px 0 0}
+.tline:before{content:"";position:absolute;right:8px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.trow{position:relative;padding:7px 0}
+.trow:before{content:"";position:absolute;right:-22px;top:15px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--sky)}
+.trow b{display:block;font-size:13.5px;font-weight:700}
+.trow span{font-size:11.5px;color:var(--muted)}
+
+/* fees */
+.fees{background:#fff;border-radius:22px;border:2px solid var(--line);overflow:hidden}
+.fee-row{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-bottom:1px dashed var(--line);font-size:13.5px}
+.fee-row:last-child{border-bottom:0}
+.fee-row b{font-size:15px;white-space:nowrap}
+.fee-row small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.fee-row.total{background:var(--sun-soft)}
+.fee-row.total b{font-size:17px}
+
+/* photos */
+.photos{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px}
+.ph{border-radius:18px;overflow:hidden;position:relative;height:118px;background:#EFF4F6}
+.ph svg{display:block;width:100%;height:100%}
+.ph i{position:absolute;bottom:0;right:0;left:0;font-style:normal;font-size:10.5px;font-weight:700;color:#22323F;background:rgba(255,253,248,.92);padding:5px 8px}
+@media(max-width:359px){.ph{height:104px}}
+
+/* staff */
+.staff{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px}
+.teach{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 12px;text-align:center}
+.teach .face{width:52px;height:52px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#fff}
+.teach b{display:block;font-size:14px}
+.teach span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+
+/* enrolment */
+.enrol{background:linear-gradient(180deg,#F1F8FB,#FFFDF8);border-radius:24px;padding:18px 15px 20px;border:2px solid #D9EDF5}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:700;color:#4E6472;margin-bottom:5px}
+.field input,.field select,.field textarea{
+  width:100%;background:#fff;border:2px solid #DDE9EF;border-radius:14px;padding:11px 12px;
+  font:inherit;font-size:14.5px;color:var(--ink);
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--sky)}
+.field textarea{min-height:64px;resize:vertical}
+.two{display:flex;flex-wrap:wrap;margin:0 -5px}
+.two > div{flex:1 1 46%;padding:0 5px}
+.err{background:#FCE6E1;color:#A93C29;font-size:12px;border-radius:12px;padding:9px 12px;display:none;margin-bottom:10px}
+.err.on{display:block}
+.demolabel{background:#FFF6E3;border:1px dashed #E2B44B;border-radius:12px;padding:9px 12px;font-size:11.5px;line-height:1.65;color:#7E6118;margin-bottom:13px}
+.demolabel b{color:#6B5213}
+.done{display:none;background:#fff;border:2px solid var(--leaf);border-radius:18px;padding:16px;margin-top:12px}
+.done.on{display:block}
+.done b{display:block;font-size:15px;margin-bottom:6px;color:#3F6B35}
+.done p{font-size:12.5px;color:var(--muted)}
+.done a{display:inline-flex;margin-top:10px;background:#1F6B4A;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700}
+
+/* parents */
+.par{display:grid;grid-template-columns:1fr;grid-gap:9px}
+.parc{background:#fff;border-radius:16px;padding:13px 14px;border-right:4px solid var(--leaf);font-size:13px;box-shadow:0 2px 0 #F0EADD}
+.parc b{display:block;font-size:14px;margin-bottom:2px}
+.parc:nth-child(2){border-right-color:var(--sun)}
+.parc:nth-child(3){border-right-color:var(--sky)}
+.parc:nth-child(4){border-right-color:var(--coral)}
+
+/* location */
+.loc{background:#fff;border-radius:22px;border:2px solid var(--line);overflow:hidden}
+.loc svg{display:block;width:100%;height:150px}
+.loc-body{padding:14px 15px}
+.lrow{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.lrow:last-child{border-bottom:0}
+.lrow span{color:var(--muted)}
+.lrow b{font-weight:700}
+
+footer{background:#22323F;color:#C9D6DF;padding:28px 0 30px;margin-top:26px}
+footer b{color:#fff;font-size:15px;display:block;margin-bottom:6px}
+footer p{font-size:12px;line-height:1.9;color:#A9BAC6}
+footer a{color:#F4B33C;text-decoration:underline}
+footer .fine{margin-top:12px;padding-top:12px;border-top:1px solid #354856;font-size:11px;color:#8B9DAA}
+
+.fab{position:fixed;bottom:14px;right:14px;left:14px;z-index:40;display:flex}
+.fab a{flex:1;height:50px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;box-shadow:0 8px 20px rgba(34,50,63,.22)}
+.fab .wa{background:#1F6B4A;color:#fff;margin-right:9px;flex:0 0 42%}
+.fab .go{background:var(--sun);color:#3B2A08}
+body{padding-bottom:76px}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <div class="wrap">
+    <div class="logo">
+      <svg class="sunmark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="9" fill="#F4B33C"/>
+        <g stroke="#F4B33C" stroke-width="2.4" stroke-linecap="round">
+          <path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M32 8l-3.5 3.5M11.5 28.5L8 32"/>
+        </g>
+      </svg>
+      <div><b>سمارت كيدز</b><span>حضانة وتمهيدي · القاهرة الجديدة</span></div>
+    </div>
+    <a class="hd-btn" href="#enrol">سجّل ابنك</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-card">
+      <span class="blob b1"></span><span class="blob b2"></span>
+      <div class="inner">
+        <span class="pill">للأطفال من 2 لـ 6 سنين</span>
+        <h1>يوم ابنك معانا<br><mark>لعب كتير، وتعلّم أكتر</mark></h1>
+        <p>مجموعات صغيرة، مدرّسات بيفهموا الأطفال، وجدول واضح تعرف منه ابنك بيعمل إيه كل ساعة. من غير صراخ ومن غير زحمة.</p>
+        <div class="hero-scene">
+          <svg viewBox="0 0 320 130" preserveAspectRatio="none" role="img" aria-label="رسم توضيحي للحضانة">
+            <rect width="320" height="130" fill="#EAF5FA"/>
+            <circle cx="256" cy="34" r="20" fill="#F4B33C"/>
+            <path d="M0 96c40-26 70-26 110 0s70 26 110 0 70-26 110 0v34H0z" fill="#CDE5EF"/>
+            <path d="M0 112c46-20 78-20 120 0s72 20 120 0 60-20 80-8v26H0z" fill="#A9D3E4"/>
+            <g>
+              <rect x="30" y="52" width="70" height="52" rx="6" fill="#FFF3D6" stroke="#E7B84F" stroke-width="2"/>
+              <path d="M24 54l41-24 41 24" fill="#EE7B62"/>
+              <rect x="56" y="74" width="20" height="30" rx="2" fill="#78B36A"/>
+              <rect x="34" y="62" width="16" height="14" rx="2" fill="#fff" stroke="#E7B84F"/>
+              <rect x="82" y="62" width="16" height="14" rx="2" fill="#fff" stroke="#E7B84F"/>
+            </g>
+            <g>
+              <circle cx="150" cy="84" r="9" fill="#F4B33C"/>
+              <rect x="141" y="94" width="18" height="14" rx="4" fill="#3E90BE"/>
+              <circle cx="178" cy="88" r="7" fill="#EE7B62"/>
+              <rect x="171" y="96" width="14" height="12" rx="4" fill="#78B36A"/>
+              <rect x="196" y="98" width="16" height="16" rx="3" fill="#F4B33C"/>
+              <rect x="196" y="82" width="16" height="14" rx="3" fill="#3E90BE"/>
+              <path d="M212 90h18v8h-18z" fill="#EE7B62"/>
+            </g>
+          </svg>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-sun" href="#enrol">سجّل ابنك</a>
+          <a class="btn btn-ghost" href="#schedule">شوف اليوم بيمشي إزاي</a>
+        </div>
+        <div class="quickfacts">
+          <div class="qf"><b>من 7:30 لـ 3:30</b>السبت للخميس</div>
+          <div class="qf"><b>12 طفل</b>أكبر مجموعة عندنا</div>
+          <div class="qf"><b>وجبة + سناك</b>في اليوم</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="programs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">المجموعات</span>
+      <h2>كل سن وله برنامجه</h2>
+      <p>دوس على أي مجموعة تشوف جدول يومها كامل تحت.</p>
+    </div>
+    <div class="progs">
+      <button type="button" class="prog p1 on" data-g="a">
+        <span class="ico">١</span>
+        <span>
+          <span class="age">من 2 لـ 3 سنين · 8 أطفال</span>
+          <h3>حضانة الصغار</h3>
+          <p>أول مرة تسيب ابنك مكان. هنا بنبدأ بالاطمئنان: ناكل لوحدنا، نلمّ اللعب، ونعبّر بالكلام بدل العياط.</p>
+          <span class="tail">شوف جدول اليوم ←</span>
+        </span>
+      </button>
+      <button type="button" class="prog p2" data-g="b">
+        <span class="ico">٢</span>
+        <span>
+          <span class="age">من 3 لـ 4 سنين · 10 أطفال</span>
+          <h3>تمهيدي</h3>
+          <p>حروف وأرقام بالأغاني واللعب. بنمسك القلم صح، بنعدّ لحد 20، وبنعرف أيام الأسبوع وأسماء الحيوانات.</p>
+          <span class="tail">شوف جدول اليوم ←</span>
+        </span>
+      </button>
+      <button type="button" class="prog p3" data-g="c">
+        <span class="ico">٣</span>
+        <span>
+          <span class="age">من 4 لـ 6 سنين · 12 طفل</span>
+          <h3>كي جي</h3>
+          <p>تجهيز حقيقي للمدرسة: قراءة كلمات، كتابة الاسم، جمع وطرح بالأشياء، وإنجليزي بسيط بالأغاني.</p>
+          <span class="tail">شوف جدول اليوم ←</span>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="schedule" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">اليوم عندنا</span>
+      <h2>اليوم بيمشي إزاي</h2>
+      <p>نفس الترتيب كل يوم — الطفل لما يعرف اللي جاي بيبقى أهدى.</p>
+    </div>
+    <div class="sched">
+      <h3 id="schedTitle">حضانة الصغار<span>من 7:30 ص لـ 1:30 م</span></h3>
+      <div class="tline" id="schedBody"></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">المصاريف</span>
+      <h2>المصاريف واضحة من الأول</h2>
+      <p>من غير رسوم مخفية. الأسعار تحت شهريًا، واللي مش هتحتاجه مش هتدفعه.</p>
+    </div>
+    <div class="fees">
+      <div class="fee-row"><span>رسوم تسجيل <small>مرة واحدة عند أول التحاق</small></span><b>800 ج</b></div>
+      <div class="fee-row"><span>حضانة الصغار <small>شهريًا</small></span><b>1,900 ج</b></div>
+      <div class="fee-row"><span>تمهيدي <small>شهريًا</small></span><b>2,100 ج</b></div>
+      <div class="fee-row"><span>كي جي <small>شهريًا</small></span><b>2,300 ج</b></div>
+      <div class="fee-row"><span>الوجبة + السناك <small>شهريًا · اختياري</small></span><b>350 ج</b></div>
+      <div class="fee-row"><span>الزي <small>طقمين · مرة واحدة</small></span><b>600 ج</b></div>
+      <div class="fee-row"><span>مواصلات داخل القاهرة الجديدة <small>شهريًا · حسب المنطقة</small></span><b>500 ج</b></div>
+      <div class="fee-row total"><span>الشهر الأول لطفل في كي جي <small>تسجيل + شهر + وجبة + زي</small></span><b>4,050 ج</b></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">صور</span>
+      <h2>من يومنا</h2>
+      <p>رسومات توضيحية للأركان اللي الطفل بيعيش فيها يومه.</p>
+    </div>
+    <div class="photos">
+      <div class="ph">
+        <svg viewBox="0 0 200 130" preserveAspectRatio="none" role="img" aria-label="ركن اللعب">
+          <rect width="200" height="130" fill="#FFF3D6"/>
+          <rect x="24" y="70" width="34" height="34" rx="4" fill="#EE7B62"/>
+          <rect x="62" y="70" width="34" height="34" rx="4" fill="#3E90BE"/>
+          <rect x="43" y="34" width="34" height="34" rx="4" fill="#78B36A"/>
+          <circle cx="150" cy="50" r="22" fill="#F4B33C"/>
+          <path d="M150 72v34" stroke="#B98A2C" stroke-width="3"/>
+          <path d="M0 104h200v26H0z" fill="#EFD9AE"/>
+        </svg>
+        <i>ركن اللعب</i>
+      </div>
+      <div class="ph">
+        <svg viewBox="0 0 200 130" preserveAspectRatio="none" role="img" aria-label="الورشة">
+          <rect width="200" height="130" fill="#FCE6E1"/>
+          <rect x="26" y="76" width="148" height="30" rx="6" fill="#fff"/>
+          <rect x="26" y="76" width="148" height="30" rx="6" fill="none" stroke="#E3C3BB" stroke-width="2"/>
+          <circle cx="58" cy="60" r="12" fill="#3E90BE"/>
+          <circle cx="92" cy="58" r="12" fill="#F4B33C"/>
+          <circle cx="126" cy="60" r="12" fill="#78B36A"/>
+          <path d="M150 40l14 26h-28z" fill="#EE7B62"/>
+        </svg>
+        <i>ورشة الألوان</i>
+      </div>
+      <div class="ph">
+        <svg viewBox="0 0 200 130" preserveAspectRatio="none" role="img" aria-label="الفناء">
+          <rect width="200" height="130" fill="#E8F2E4"/>
+          <circle cx="46" cy="34" r="16" fill="#F4B33C"/>
+          <path d="M0 84c40-18 70-18 110 0s60 18 90 6v40H0z" fill="#B9D9A9"/>
+          <rect x="120" y="56" width="46" height="8" rx="4" fill="#EE7B62"/>
+          <path d="M126 64v26M160 64v26" stroke="#C1553F" stroke-width="4"/>
+          <circle cx="76" cy="88" r="8" fill="#3E90BE"/>
+        </svg>
+        <i>الفناء</i>
+      </div>
+      <div class="ph">
+        <svg viewBox="0 0 200 130" preserveAspectRatio="none" role="img" aria-label="ركن القراءة">
+          <rect width="200" height="130" fill="#E4F1F7"/>
+          <path d="M40 92c20-10 40-10 60 0 20-10 40-10 60 0v22c-20-10-40-10-60 0-20-10-40-10-60 0z" fill="#fff" stroke="#B9D7E4" stroke-width="2"/>
+          <path d="M100 92v22" stroke="#B9D7E4" stroke-width="2"/>
+          <circle cx="100" cy="52" r="20" fill="#F4B33C"/>
+          <path d="M78 66c8-10 36-10 44 0" fill="none" stroke="#3E90BE" stroke-width="3"/>
+        </svg>
+        <i>حكاية قبل الغدا</i>
+      </div>
+      <div class="ph">
+        <svg viewBox="0 0 200 130" preserveAspectRatio="none" role="img" aria-label="وقت الغدا">
+          <rect width="200" height="130" fill="#FDF1D8"/>
+          <rect x="18" y="88" width="164" height="12" rx="6" fill="#E3C88A"/>
+          <circle cx="60" cy="70" r="18" fill="#fff" stroke="#E3C88A" stroke-width="3"/>
+          <circle cx="60" cy="70" r="8" fill="#78B36A"/>
+          <rect x="102" y="56" width="30" height="32" rx="6" fill="#3E90BE"/>
+          <rect x="140" y="64" width="22" height="24" rx="4" fill="#EE7B62"/>
+        </svg>
+        <i>وقت الغدا</i>
+      </div>
+      <div class="ph">
+        <svg viewBox="0 0 200 130" preserveAspectRatio="none" role="img" aria-label="الحركة والأغاني">
+          <rect width="200" height="130" fill="#EAF5FA"/>
+          <circle cx="60" cy="46" r="9" fill="#EE7B62"/>
+          <path d="M60 55v22M48 62h24M60 77l-10 18M60 77l10 18" stroke="#C1553F" stroke-width="3.5" fill="none"/>
+          <circle cx="132" cy="46" r="9" fill="#3E90BE"/>
+          <path d="M132 55v22M120 62h24M132 77l-10 18M132 77l10 18" stroke="#2C7398" stroke-width="3.5" fill="none"/>
+          <path d="M20 26c14 8 14 8 28 0M100 22c14 8 14 8 28 0" stroke="#F4B33C" stroke-width="3" fill="none"/>
+          <path d="M0 110h200v20H0z" fill="#CDE5EF"/>
+        </svg>
+        <i>أغاني وحركة</i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">الفريق</span>
+      <h2>اللي هتقابلهم كل يوم</h2>
+    </div>
+    <div class="staff">
+      <div class="teach"><div class="face" style="background:#3E90BE">ه</div><b>أ. هدى</b><span>مديرة الحضانة وكي جي</span></div>
+      <div class="teach"><div class="face" style="background:#EE7B62">ن</div><b>أ. نهى</b><span>تمهيدي</span></div>
+      <div class="teach"><div class="face" style="background:#78B36A">س</div><b>أ. سلمى</b><span>حضانة الصغار</span></div>
+      <div class="teach"><div class="face" style="background:#F4B33C">م</div><b>أ. منال</b><span>الأنشطة والفناء</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">لأولياء الأمور</span>
+      <h2>إيه اللي بيوصلك مننا</h2>
+      <p>عشان تعرف ابنك بيعمل إيه وهو مش معاك.</p>
+    </div>
+    <div class="par">
+      <div class="parc"><b>تقرير كل خميس</b>رسالة على واتساب فيها اللي عمله الأسبوع ده: نشاط، سلوك، وحاجة اتحسن فيها.</div>
+      <div class="parc"><b>مقابلة قبل التسجيل</b>تقعد مع مدرّسة المجموعة، تشوف المكان والأطفال، وتسأل على أي حاجة قبل ما تدفع.</div>
+      <div class="parc"><b>جروب المجموعة</b>صور وتنبيهات خاصة بأطفال المجموعة، من غير أرقام حد تاني.</div>
+      <div class="parc"><b>لو ابنك تعب</b>بنكلمك على طول، ومش بنسيب طفل من غير متابعة لحد ما حد منكم يوصل.</div>
+    </div>
+  </div>
+</section>
+
+<section id="enrol" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">التسجيل</span>
+      <h2>سجّل ابنك في دقيقة</h2>
+      <p>النموذج ده للعرض: املأه وشوف شكل التأكيد. مفيش رسالة بتتبعت ومفيش بيانات بتتسجل، والتسجيل الحقيقي بيتعمل مع الحضانة على واتساب أو في الزيارة.</p>
+    </div>
+    <div class="enrol">
+      <p class="demolabel"><b>نموذج تجريبي.</b> اللي بيتكتب هنا مش بيتبعت ولا بيتسجل في أي مكان، ومفيش حد بيستلم التسجيل. الشكل بس هو اللي بيتباع.</p>
+      <div class="field">
+        <label for="kid">اسم الطفل</label>
+        <input id="kid" type="text" placeholder="اسم الطفل بالكامل">
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="birth">سنة الميلاد</label>
+          <select id="birth">
+            <option value="">اختار</option>
+            <option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="grp">المجموعة</label>
+          <select id="grp">
+            <option value="حضانة الصغار">حضانة الصغار — من 2 لـ 3</option>
+            <option value="تمهيدي">تمهيدي — من 3 لـ 4</option>
+            <option value="كي جي">كي جي — من 4 لـ 6</option>
+          </select>
+        </div>
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="par">اسم ولي الأمر</label>
+          <input id="par" type="text" placeholder="الاسم">
+        </div>
+        <div class="field">
+          <label for="tel">الموبايل</label>
+          <input id="tel" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx">
+        </div>
+      </div>
+      <div class="field">
+        <label for="start">تحب يبدأ امتى؟</label>
+        <select id="start">
+          <option>الأسبوع الجاي</option>
+          <option>الشهر الجاي</option>
+          <option>من أول الترم</option>
+          <option>محتاج أعرف المتاح الأول</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="notes">حاجة تحب تقولها عن ابنك؟</label>
+        <textarea id="notes" placeholder="أكل معين، حساسية، بيخاف من إيه، أو أي حاجة تساعدنا"></textarea>
+      </div>
+      <div class="err" id="err">محتاجين اسم الطفل واسم ولي الأمر ورقم موبايل صح (11 رقم يبدأ بـ 01).</div>
+      <button class="btn btn-sky" id="send" type="button" style="width:100%;margin:0">اعرض التأكيد</button>
+      <div class="done" id="done">
+        <b id="doneTitle">ده شكل التأكيد بس</b>
+        <p id="doneTxt">البيانات متسجلتش ومتبعتتش لحد. الصفحة دي نموذج عرض، والتسجيل الحقيقي بيتعمل مع الحضانة نفسها.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">المكان</span>
+      <h2>فين احنا</h2>
+    </div>
+    <div class="loc">
+      <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="رسم توضيحي لموقع الحضانة">
+        <rect width="400" height="150" fill="#EAF5FA"/>
+        <g stroke="#D6E9F1" stroke-width="12" fill="none"><path d="M-10 46h420M-10 112h420M90 -10v170M300 -10v170"/></g>
+        <g stroke="#FBFEFF" stroke-width="3" fill="none"><path d="M-10 46h420M-10 112h420M90 -10v170M300 -10v170"/></g>
+        <rect x="112" y="56" width="58" height="42" fill="#FFF3D6" stroke="#E7B84F"/>
+        <rect x="322" y="60" width="60" height="40" fill="#E8F2E4" stroke="#A9CF9C"/>
+        <rect x="20" y="122" width="52" height="20" fill="#FCE6E1"/>
+        <circle cx="200" cy="70" r="24" fill="#F4B33C" opacity=".18"/>
+        <path d="M200 44c-9 0-16 7-16 16 0 12 16 30 16 30s16-18 16-30c0-9-7-16-16-16z" fill="#EE7B62"/>
+        <circle cx="200" cy="60" r="5.5" fill="#FFFDF8"/>
+      </svg>
+      <div class="loc-body">
+        <div class="lrow"><span>العنوان</span><b>التجمع الخامس — الحي الأول، الدور الأرضي</b></div>
+        <div class="lrow"><span>المواعيد</span><b>من 7:30 ص لـ 3:30 م</b></div>
+        <div class="lrow"><span>أيام العمل</span><b>السبت – الخميس</b></div>
+        <div class="lrow"><span>الجمعة</span><b>مقفول</b></div>
+        <div class="lrow"><span>الاستقبال</span><b>من 7:30 لـ 8:30 ص</b></div>
+        <div class="hero-cta" style="margin-top:12px">
+          <a class="btn btn-ghost" style="height:44px;font-size:13.5px" href="https://maps.google.com/?q=%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9%20%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9" target="_blank" rel="noopener">افتح الخريطة</a>
+          <a class="btn btn-sun" style="height:44px;font-size:13.5px" href="https://wa.me/201204696965?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%20%D9%81%D9%8A%20%D8%B3%D9%85%D8%A7%D8%B1%D8%AA%20%D9%83%D9%8A%D8%AF%D8%B2" target="_blank" rel="noopener">اسأل على المتاح</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>سمارت كيدز</b>
+    <p>حضانة وتمهيدي — القاهرة الجديدة. واتساب <a href="https://wa.me/201204696965" target="_blank" rel="noopener">01204696965</a> · من 7:30 ص لـ 3:30 م</p>
+    <p class="fine">نسخة تجريبية (Demo) معمولة كنموذج عرض لحضانة. المجموعات والأسعار والمواعيد وأسماء الفريق والصور كلها بيانات توضيحية، مش بيانات حضانة حقيقية. التسجيل هنا بيفتح رسالة واتساب بس — مفيش دفع ولا حجز مقعد على الموقع.</p>
+  </div>
+</footer>
+
+<div class="fab">
+  <a class="wa" href="https://wa.me/201204696965" target="_blank" rel="noopener">واتساب</a>
+  <a class="go" href="#enrol">سجّل ابنك</a>
+</div>
+
+<script>
+(function(){
+  var WA = '201204696965';
+  var SCHED = {
+    a: {title:'حضانة الصغار', time:'من 7:30 ص لـ 1:30 م', rows:[
+      ['7:30', 'استقبال وفطار خفيف', 'بنستقبل الطفل بهدوء ونسأل ولي الأمر عن ليلته'],
+      ['8:30', 'حلقة الصبح', 'أغاني وأسماء وأيام الأسبوع'],
+      ['9:15', 'لعب حر في الفناء', 'حركة وطلع نَفَس قبل الحصة'],
+      ['10:30', 'سناك ونوم قصير', 'أكل خفيف وبعدها راحة على مرتبة'],
+      ['12:00', 'نشاط حسّي', 'عجين وألوان ومكعبات — إيد الطفل بتشتغل'],
+      ['1:30', 'غدا وتجهيز للرجوع', 'غدا وبعدها شنطة الطفل جاهزة']
+    ]},
+    b: {title:'تمهيدي', time:'من 7:30 ص لـ 2:00 م', rows:[
+      ['7:30', 'استقبال ولعب هادي', 'مكعبات وكتب لحد ما اليوم يبدأ'],
+      ['8:15', 'حلقة الحروف والأرقام', 'حرف الأسبوع وعدّ لحد 20'],
+      ['9:30', 'نشاط كتابة وتلوين', 'مسك القلم وتلوين داخل الخط'],
+      ['11:00', 'فناء وحركة', 'ألعاب جماعية بموسيقى'],
+      ['12:00', 'غدا وراحة قصيرة', 'غدا وبعدها راحة اختيارية'],
+      ['1:15', 'حكاية ومراجعة', 'حكاية قبل الرجوع ومراجعة الحرف']
+    ]},
+    c: {title:'كي جي', time:'من 7:30 ص لـ 3:30 م', rows:[
+      ['7:30', 'استقبال وقراءة حرة', 'كتب مصورة والطفل يختار'],
+      ['8:15', 'عربي وكتابة', 'كتابة الاسم وكلمات من الحروف'],
+      ['9:30', 'حساب وأرقام', 'جمع وطرح بالأشياء قبل الأرقام'],
+      ['10:45', 'سناك وفناء', 'أكل وحركة في الفناء'],
+      ['11:45', 'إنجليزي بالأغاني', 'كلمات وأغاني ومسرح'],
+      ['12:45', 'غدا ووقت راحة', 'غدا وبعدها وقت هادي'],
+      ['1:30', 'مشروع الأسبوع', 'شغل جماعي بيكمل على مدى الأسبوع']
+    ]}
+  };
+
+  function $(id){ return document.getElementById(id); }
+
+  function renderSched(key){
+    var g = SCHED[key];
+    $('schedTitle').innerHTML = g.title + '<span>' + g.time + '</span>';
+    var html = '';
+    for (var i = 0; i < g.rows.length; i++){
+      html += '<div class="trow"><b>' + g.rows[i][0] + ' — ' + g.rows[i][1] + '</b><span>' + g.rows[i][2] + '</span></div>';
+    }
+    $('schedBody').innerHTML = html;
+  }
+
+  var progs = document.getElementsByClassName('prog');
+  for (var i = 0; i < progs.length; i++){
+    (function(el){
+      el.onclick = function(){
+        for (var j = 0; j < progs.length; j++){ progs[j].className = progs[j].className.replace(' on',''); }
+        el.className = el.className + ' on';
+        renderSched(el.getAttribute('data-g'));
+        var target = $('schedule');
+        if (target && target.scrollIntoView){ target.scrollIntoView({block:'start'}); }
+      };
+    })(progs[i]);
+  }
+  renderSched('a');
+
+  // birth year -> suggested group
+  $('birth').onchange = function(){
+    var y = parseInt(this.value, 10);
+    if (!y) return;
+    var age = 2026 - y;
+    var g = $('grp');
+    if (age <= 3) g.value = 'حضانة الصغار';
+    else if (age === 4) g.value = 'تمهيدي';
+    else g.value = 'كي جي';
+  };
+
+  $('send').onclick = function(){
+    var kid = $('kid').value.replace(/^\s+|\s+$/g,'');
+    var par = $('par').value.replace(/^\s+|\s+$/g,'');
+    var tel = $('tel').value.replace(/[^0-9]/g,'');
+    if (kid.length < 2 || par.length < 2 || !/^01[0-9]{9}$/.test(tel)){
+      $('err').className = 'err on';
+      $('done').className = 'done';
+      return;
+    }
+    $('err').className = 'err';
+    $('doneTxt').innerHTML = 'اللي اخترته: ' + $('grp').value + ' — بداية ' + $('start').value +
+      '. البيانات دي متسجلتش ومتبعتتش لحد؛ الصفحة نموذج عرض والتسجيل الحقيقي بيتعمل مع الحضانة.';
+    $('done').className = 'done on';
+    if ($('done').scrollIntoView){ $('done').scrollIntoView({block:'center'}); }
+  };
+})();
+</script>
+</body>
+</html>

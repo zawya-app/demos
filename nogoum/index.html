@@ -1,0 +1,2373 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-layout="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F7F1E6">
+<meta name="description" content="احجز الملعب بالساعة: اختار اليوم والوقت من كام لكام، شوف المواعيد الفاضية، وأكّد الحجز في نص دقيقة.">
+<title>ملعب النجوم — احجز ساعتك</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="ملعب النجوم — احجز ساعتك">
+<meta property="og:description" content="شوف المواعيد الفاضية والسعر، واحجز في نص دقيقة.">
+<meta property="og:image" content="https://nogoum.surge.sh/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="alex-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 48'%3E%3Crect width='44' height='48' rx='11' fill='%23F7F1E6'/%3E%3Ccircle cx='22' cy='24' r='10' fill='none' stroke='%23CCFF4D' stroke-width='2'/%3E%3Cpath d='M22 14v20M12 24h20' stroke='%23CCFF4D' stroke-width='1.4' opacity='.5'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F7F1E6;
+    --bg-2:#F1E9DA;
+    --surface:#FFFFFF;
+    --surface-2:#F2EADB;
+    --line:rgba(31,22,12,.10);
+    --line-2:rgba(31,22,12,.18);
+    --ink:#14100B;
+    --ink-2:#3B3125;
+    --dim:#6E6252;
+    --muted:#94897A;
+    --accent:#CCFF4D;
+    --accent-2:#B4E044;
+    --on-accent:#FFFFFF;
+    --glow:rgba(204,255,77,.16);
+    --blue:#1D9BF0;
+    --danger:#C63A2C;
+    --ok:#2C8A57;
+    --serif:"Naskh","Noto Naskh Arabic",Amiri,serif;
+    --sans:"Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --r-lg:24px; --r-md:16px; --r-sm:12px;
+    --bar:rgba(247,241,230,.96);
+    --sheet:#FFFFFF;
+  }
+
+
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%;background:var(--bg)}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:15px;font-weight:500;line-height:1.7;
+    font-variant-numeric:tabular-nums;overflow-x:hidden;
+  }
+  h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+  button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none;border:0;background:none}
+  a{color:inherit;text-decoration:none}
+  img{display:block}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* ---------------- app bar ---------------- */
+  .appbar{
+    position:fixed;top:0;left:0;right:0;z-index:30;
+    display:flex;align-items:center;gap:10px;
+    padding:calc(9px + env(safe-area-inset-top)) 16px 9px;
+    background:var(--bar);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);
+    border-bottom:1px solid var(--line);
+  }
+  .appbar .logo{width:26px;height:26px;flex:0 0 26px;color:var(--accent)}
+  .appbar .logo svg{width:26px;height:26px}
+  .appbar .nm{display:flex;align-items:center;gap:5px;min-width:0}
+  .appbar .nm b{font-family:var(--serif);font-weight:700;font-size:15.5px;color:var(--ink);white-space:nowrap}
+  .appbar .live{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--dim);margin-inline-start:2px}
+  .appbar .live i{width:5px;height:5px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 18%,transparent)}
+  .appbar .tools{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+  .ibtn{
+    width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:var(--surface);
+    display:grid;place-items:center;color:var(--ink-2);cursor:pointer;
+  }
+  .ibtn:active{background:var(--surface-2)}
+  .ibtn svg{width:16px;height:16px;fill:currentColor}
+  .ibtn.line svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------------- hero ---------------- */
+  .hero{position:relative;height:38svh;min-height:250px;max-height:390px;overflow:hidden;background:#000}
+  .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(10,11,13,.62) 0%,rgba(10,11,13,.05) 34%,rgba(10,11,13,.08) 62%,var(--bg) 100%);
+  }
+
+  /* ---------------- sheet ---------------- */
+  .sheetwrap{
+    position:relative;z-index:2;margin-top:-30px;background:var(--bg);
+    border-radius:26px 26px 0 0;padding:18px 16px calc(34px + env(safe-area-inset-bottom));
+    max-width:520px;margin-inline:auto;
+  }
+  .vrow{display:flex;align-items:flex-start;gap:9px}
+  .vrow .vname{display:flex;align-items:center;gap:6px}
+  .vrow h1{font-family:var(--serif);font-weight:800;font-size:24px;line-height:1.35;letter-spacing:-.015em;-webkit-text-stroke:.35px currentColor}
+  .vrow p{font-size:12px;color:var(--dim);margin-top:2px}
+  .badge{width:17px;height:17px;flex:0 0 17px;display:inline-block;vertical-align:-3px}
+  .badge svg{width:100%;height:100%;display:block}
+  .status{
+    margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
+    font-size:11px;font-weight:700;color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);
+    border:1px solid color-mix(in srgb,var(--ok) 26%,transparent);border-radius:999px;padding:5px 10px;margin-top:4px;
+  }
+  .status i{width:5px;height:5px;border-radius:50%;background:currentColor}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:16px;background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+  .stats div{padding:11px 8px;text-align:center;position:relative}
+  .stats div + div::before{content:"";position:absolute;inset-block:12px;inset-inline-start:0;width:1px;background:var(--line)}
+  .stats b{display:block;font-size:14px;font-weight:800;color:var(--ink);line-height:1.5}
+  .stats span{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+
+  /* ---------------- booking card ---------------- */
+  .card{margin-top:14px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:16px 14px;box-shadow:0 1px 0 rgba(31,22,12,.03)}
+  .card-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .card-h h2{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--ink)}
+  .card-h span{font-size:11.5px;color:var(--muted)}
+
+  .days{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;-webkit-mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 18px),transparent 100%);scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x proximity}
+  .days::-webkit-scrollbar{display:none}
+  .drow{
+    flex:0 0 auto;min-width:62px;padding:9px 10px;border-radius:14px;cursor:pointer;
+    background:var(--surface-2);border:1px solid transparent;color:var(--ink-2);
+    display:flex;flex-direction:column;align-items:center;gap:1px;scroll-snap-align:center;
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .drow .dname{font-size:11.5px;font-weight:700;opacity:.9}
+  .drow .ddate{font-size:10.5px;color:var(--muted);font-weight:600}
+  .drow[aria-selected="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  .drow[aria-selected="true"] .ddate{color:color-mix(in srgb,var(--on-accent) 62%,transparent)}
+  .drow.sold{opacity:.42}
+
+  /* dial */
+  .dial{position:relative;width:min(268px,74vw);aspect-ratio:1;margin:6px auto 0}
+  .dial-face{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line);background:
+    radial-gradient(circle at 50% 12%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 62%)}
+  .dial-face::after{content:"";position:absolute;inset:15%;border-radius:50%;border:1px dashed var(--line)}
+  .hand{
+    position:absolute;left:50%;top:50%;width:2px;height:calc(50% - 70px);
+    background:linear-gradient(to top,transparent,var(--accent));
+    transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(0deg);
+    transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .25s ease;border-radius:2px;pointer-events:none;opacity:0;
+  }
+  .hand::after{
+    content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;border-radius:50%;
+    background:var(--accent);transform:translateX(-50%);box-shadow:0 0 14px var(--glow);
+  }
+  .dial-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;pointer-events:none;text-align:center;padding:0 30%}
+  .dial-center b{font-family:var(--serif);font-size:29px;font-weight:700;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+  .dial-center span{font-size:11px;color:var(--muted);line-height:1.5}
+  #marks{position:absolute;inset:0}
+  /* متاح = دايرة بيضا بحد واضح · محجوز = منقّطة وباهتة ومشطوبة · اختيارك = برتقالي مليان */
+  .mark{
+    position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;gap:1px;cursor:pointer;
+    background:var(--surface);border:1.5px solid color-mix(in srgb,var(--ink) 16%,transparent);color:var(--ink);
+    font-size:15px;font-weight:800;
+    transition:background .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease,transform .15s ease;
+  }
+  .mark small{font-size:9px;font-weight:700;opacity:.6;margin-top:2px}
+  .mark.part{border:1.5px dashed color-mix(in srgb,var(--accent) 52%,transparent);color:var(--ink)}
+  .mark.taken{
+    background:color-mix(in srgb,var(--ink) 8%,var(--surface));
+    border:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent);
+    color:var(--muted);opacity:1;cursor:default;
+    text-decoration:line-through;text-decoration-thickness:1.5px;
+    text-decoration-color:color-mix(in srgb,var(--ink) 45%,transparent);
+  }
+  .mark.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);box-shadow:0 10px 20px -10px var(--glow)}
+  .mark.on small{opacity:.8}
+  .mark.on::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+
+  .legend{display:flex;justify-content:center;gap:14px;margin-top:10px;font-size:11px;color:var(--muted)}
+  .legend span{display:flex;align-items:center;gap:5px}
+  .legend i{width:11px;height:11px;border-radius:50%;display:block;flex:0 0 11px}
+  .legend .lg.free{background:var(--surface);border:1.5px solid color-mix(in srgb,var(--ink) 26%,transparent)}
+  .legend .lg.taken{background:color-mix(in srgb,var(--ink) 8%,var(--surface));border:1px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+  .legend .lg.part{background:var(--surface);border:1.5px dashed color-mix(in srgb,var(--accent) 52%,transparent)}
+  .legend .lg.sel{background:var(--accent)}
+  .legend [hidden]{display:none}
+
+  .seg{display:flex;justify-content:center;gap:6px;margin-top:14px}
+  .seg .half{
+    min-width:78px;padding:8px 0;border-radius:12px;cursor:pointer;font-size:13px;font-weight:800;
+    background:var(--surface-2);color:var(--ink-2);border:1px solid transparent;direction:ltr;unicode-bidi:isolate;
+  }
+  .seg .half.on{background:color-mix(in srgb,var(--accent) 16%,transparent);border-color:color-mix(in srgb,var(--accent) 52%,transparent);color:var(--accent)}
+  .seg .half:disabled{opacity:.3;text-decoration:line-through;cursor:default}
+
+  .durs{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:8px;direction:ltr}
+  .durs[hidden]{display:none}
+  .dur{
+    min-width:58px;padding:7px 9px;border-radius:13px;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:1px;
+    background:var(--surface-2);border:1px solid transparent;color:var(--ink-2);
+  }
+  .dur b{font-size:12.5px;font-weight:800;color:var(--ink);direction:ltr;unicode-bidi:isolate}
+  .dur i{font-style:normal;font-size:10px;color:var(--muted)}
+  .dur.on{background:color-mix(in srgb,var(--accent) 16%,transparent);border-color:color-mix(in srgb,var(--accent) 52%,transparent)}
+  .dur.on b{color:var(--accent)}
+  .dur.on i{color:color-mix(in srgb,var(--accent) 78%,var(--muted))}
+  .dur-none{margin:10px 2px 0;font-size:12px;color:var(--muted);text-align:center;line-height:1.8}
+  .card-h[hidden]{display:none}
+
+  .totals{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+  .totals .t{font-size:11.5px;color:var(--muted)}
+  .totals .v{font-size:13px;font-weight:700;color:var(--ink-2)}
+  .totals .v.big{font-size:17px;font-weight:800;color:var(--accent);font-family:var(--serif)}
+
+  .cta{
+    width:100%;margin-top:12px;padding:15px 12px;border-radius:15px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    font-size:14.5px;font-weight:800;color:var(--on-accent);
+    background:linear-gradient(180deg,var(--accent),var(--accent-2));
+    box-shadow:0 12px 28px -14px var(--glow);
+  }
+  .cta:active{filter:brightness(.95)}
+  .cta:disabled{background:var(--surface-2);color:var(--muted);box-shadow:none;cursor:default}
+
+  /* ---------------- أقرب ميعاد / خطوات / شريط الحجز ---------------- */
+  .nearest{
+    width:100%;margin-top:10px;padding:11px 12px;border-radius:13px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    font-size:12.5px;font-weight:700;color:var(--ink-2);
+    background:var(--surface-2);border:1px solid var(--line-2);
+  }
+  .nearest svg{width:15px;height:15px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 15px}
+  .nearest b{color:var(--ink);font-weight:800}
+  .nearest:active{filter:brightness(.97)}
+  .steps{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:9px}
+  .steps li{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--ink-2);line-height:1.6}
+  .steps b{
+    flex:0 0 21px;height:21px;border-radius:50%;display:grid;place-items:center;
+    font-size:11px;font-weight:800;color:var(--accent);
+    background:color-mix(in srgb,var(--accent) 13%,transparent);
+  }
+  .steps small{color:var(--muted);font-size:11px;white-space:nowrap}
+  .pickbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:35;
+    display:flex;align-items:center;gap:10px;
+    padding:9px 14px calc(9px + env(safe-area-inset-bottom));
+    background:var(--bar);border-top:1px solid var(--line);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    transform:translateY(115%);transition:transform .24s ease;
+    max-width:520px;margin-inline:auto;
+  }
+  .pickbar.on{transform:none}
+  .pb-txt{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+  .pb-txt b{font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pb-txt span{font-size:11px;color:var(--muted)}
+  .pickbar .cta{width:auto;flex:0 0 auto;margin:0;padding:12px 18px;font-size:13.5px}
+  body.has-pickbar{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+
+  /* ---------------- actions ---------------- */
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .act{
+    display:flex;align-items:center;justify-content:center;gap:7px;padding:13px 10px;border-radius:14px;cursor:pointer;
+    background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:12.5px;font-weight:700;
+  }
+  .act:active{background:var(--surface-2)}
+  .act svg{width:16px;height:16px;fill:currentColor;opacity:.85}
+  .act.wa svg{fill:var(--ok)}
+
+  .footnote{margin-top:12px;text-align:center;font-size:10.5px;color:var(--muted);line-height:1.9}
+  .ver{display:inline;font-size:10px;color:var(--muted);opacity:.85}
+
+
+  /* ---------------- overlays ---------------- */
+  .scrim{position:fixed;inset:0;z-index:40;background:rgba(26,17,9,.58);opacity:0;transition:opacity .22s ease}
+  .scrim.on{opacity:1}
+  .scrim[hidden]{display:none}
+
+  /* chat sheet */
+  .chat{
+    position:fixed;z-index:42;left:0;right:0;bottom:0;height:82svh;
+    background:var(--sheet);border-radius:24px 24px 0 0;border-top:1px solid var(--line);
+    display:flex;flex-direction:column;transform:translateY(102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);
+    box-shadow:0 -20px 60px -24px rgba(0,0,0,.7);
+  }
+  .chat.on{transform:translateY(0)}
+  .chat[hidden]{display:none}
+  .chat-top{padding:10px 16px 0}
+  .grab{width:38px;height:4px;border-radius:99px;background:var(--line-2);margin:0 auto 10px}
+  .tabs{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:13px}
+  .tabs button{
+    flex:1;padding:9px 6px;border-radius:10px;cursor:pointer;font-size:12.5px;font-weight:700;color:var(--dim);
+    display:flex;align-items:center;justify-content:center;gap:5px;
+  }
+  .tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.04)}
+  .tabs button .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .chat-head{display:flex;align-items:center;gap:9px;padding:12px 16px 10px}
+  .chat-head .ava{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:var(--surface-2);display:grid;place-items:center;color:var(--accent)}
+  .chat-head .ava svg{width:19px;height:19px}
+  .chat-head b{display:block;font-size:13.5px;font-weight:700;line-height:1.4}
+  .chat-head span{display:block;font-size:10.5px;color:var(--muted)}
+  .chat-close{margin-inline-start:auto;width:30px;height:30px;border-radius:10px;background:var(--surface-2);color:var(--dim);display:grid;place-items:center;font-size:14px;cursor:pointer}
+  .msgs{flex:1;overflow-y:auto;padding:6px 16px 12px;display:flex;flex-direction:column;gap:8px}
+  .bub{max-width:86%;padding:10px 13px;font-size:13.5px;line-height:1.85;white-space:pre-line;border-radius:14px}
+  .bub.bot{background:var(--surface);color:var(--ink);align-self:flex-start;border-end-start-radius:5px}
+  .bub.me{background:var(--accent);color:var(--on-accent);align-self:flex-end;border-end-end-radius:5px;font-weight:600}
+  .bub.typing{color:var(--muted);letter-spacing:3px}
+  .bub.sys{align-self:center;background:transparent;color:var(--muted);font-size:11.5px;text-align:center;padding:4px 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;align-self:stretch;padding:2px 0 4px}
+  .chip{
+    padding:8px 12px;border-radius:11px;background:var(--surface);border:1px solid var(--line);
+    color:var(--ink-2);font-size:12px;font-weight:700;cursor:pointer;
+  }
+  .chip:active{background:var(--surface-2)}
+  .chip.wa{border-color:color-mix(in srgb,var(--ok) 40%,transparent);color:var(--ok)}
+  .chat-in{display:flex;gap:8px;align-items:center;overflow:hidden;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+  .chat-in input{
+    flex:1 1 0;min-width:0;width:0;background:transparent;border:0;border-bottom:1px solid var(--line-2);padding:8px 2px;
+    color:var(--ink);font-size:14px;font-family:inherit;
+  }
+  .chat-in input::placeholder{color:var(--muted)}
+  .chat-in input:focus{outline:none;border-bottom-color:var(--accent)}
+  .chat-in button{width:40px;height:40px;flex:0 0 40px;border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font-size:17px;font-weight:800;cursor:pointer}
+  .chat-note{padding:0 16px 8px;font-size:10px;color:var(--muted);text-align:center}
+
+  /* booking form sheet */
+  .form{
+    position:fixed;z-index:42;left:0;right:0;bottom:0;background:var(--sheet);
+    border-radius:24px 24px 0 0;border-top:1px solid var(--line);
+    padding:10px 18px calc(18px + env(safe-area-inset-bottom));
+    transform:translateY(102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);
+    max-height:92svh;overflow-y:auto;
+  }
+  .form.on{transform:translateY(0)}
+  .form[hidden]{display:none}
+  .form h2{font-family:var(--serif);font-size:19px;font-weight:700;margin-top:6px}
+  .sum{margin-top:12px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sum b{display:block;font-size:11.5px;font-weight:600;color:var(--muted)}
+  .sum span{display:block;font-size:16px;font-weight:700;color:var(--accent);margin-top:2px}
+  .sum em{display:block;font-style:normal;font-size:12px;color:var(--ink-2);margin-top:1px}
+  .field{margin-top:16px}
+  .field label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:4px}
+  .field input{
+    width:100%;background:transparent;border:0;border-bottom:1px solid var(--line-2);
+    padding:9px 2px;color:var(--ink);font-size:15px;font-family:inherit;
+  }
+  .field input:focus{outline:none;border-bottom-color:var(--accent)}
+  .field input::placeholder{color:var(--muted)}
+  .err{display:none;font-size:11px;color:var(--danger);margin-top:5px}
+  .err.on{display:block}
+  .note{font-size:11px;color:var(--muted);margin-top:14px;line-height:1.9}
+  .btn{width:100%;padding:14px;border-radius:14px;cursor:pointer;font-size:14.5px;font-weight:800}
+  .btn.primary{margin-top:14px;background:linear-gradient(180deg,var(--accent),var(--accent-2));color:var(--on-accent)}
+  .btn.ghost{margin-top:6px;background:transparent;color:var(--muted);font-weight:600;font-size:13px}
+
+  /* ticket */
+  .done{position:fixed;inset:0;z-index:46;background:var(--bg);overflow-y:auto;display:none;padding:24px 16px calc(30px + env(safe-area-inset-bottom))}
+  .done.on{display:flex;flex-direction:column}
+  .done-in{width:100%;max-width:420px;margin:auto}
+  .ticket{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;position:relative}
+  .ticket-top{padding:22px 20px 16px;text-align:center}
+  .tk-kicker{font-size:10px;letter-spacing:.22em;color:var(--muted)}
+  .tk-venue{display:block;font-family:var(--serif);font-size:21px;font-weight:700;margin-top:7px;line-height:1.5}
+  .tk-when{display:flex;align-items:baseline;justify-content:center;gap:9px;margin-top:10px}
+  .tk-when .big{font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:-.01em}
+  .tk-when .dash{color:var(--muted);font-size:17px}
+  .tk-sub{font-size:12px;color:var(--muted);margin-top:4px}
+  .perf{position:relative;height:20px}
+  .perf::before,.perf::after{content:"";position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--bg);transform:translateY(-50%)}
+  .perf::before{right:-9px}
+  .perf::after{left:-9px}
+  .perf i{position:absolute;inset-inline:14px;top:50%;border-top:1px dashed var(--line-2)}
+  .ticket-body{padding:2px 20px 18px}
+  .recap dl{display:grid;grid-template-columns:auto 1fr;margin:0}
+  .recap dt{font-size:11px;letter-spacing:.05em;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--line)}
+  .recap dd{margin:0;font-size:13px;font-weight:700;padding:10px 0;border-bottom:1px solid var(--line);text-align:left}
+  .recap dl > *:nth-last-child(-n+2){border-bottom:0}
+  .recap .code{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--accent);direction:ltr;unicode-bidi:isolate}
+  .tk-note{font-size:11px;color:var(--muted);line-height:1.9;margin-top:10px}
+  .tk-status{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--dim);margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .tk-status i{width:6px;height:6px;border-radius:50%;background:var(--muted)}
+  .tk-status.ok i{background:var(--ok)}
+  .tk-status.no i{background:var(--danger)}
+  .btn.line{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:13.5px}
+  .btn.line svg{width:16px;height:16px;fill:var(--ok)}
+  .btn.line#calBtn svg{fill:none;stroke:var(--accent)}
+  .btn.again{margin-top:8px;background:none;color:var(--muted);font-size:12.5px;font-weight:600}
+
+  @media (max-width:340px){
+    .durs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    .durs .dur{width:100%;min-width:0;padding:7px 4px}
+    .stats b{font-size:13px}
+    .mark{width:42px;height:42px;font-size:14px}
+    .dial{width:min(252px,80vw)}
+    .cta{font-size:13.5px}
+  }
+  /* heavier, blacker type */
+  body{font-weight:500}
+  h1,h2,h3,.card-h h2,.sec-h h3,.cta,.btn,.dial-center b,.tk-when .big{font-weight:800}
+  .dial-center b{-webkit-text-stroke:.3px currentColor}
+  .cta{letter-spacing:-.01em}
+  .tk-when .big{-webkit-text-stroke:.35px currentColor}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  /* ================= dream island upgrade ================= */
+  .hero{height:50svh;min-height:320px;max-height:450px}
+  .hero img{animation:kb 24s ease-in-out infinite alternate;transform-origin:50% 46%;will-change:transform}
+  @keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.13)}}
+  .hero::after{background:linear-gradient(to bottom,rgba(10,11,13,.68) 0%,rgba(10,11,13,.12) 26%,rgba(10,11,13,.34) 56%,rgba(10,11,13,.88) 100%)}
+  .hero-in{position:absolute;inset-inline:0;bottom:0;z-index:2;padding:0 18px 40px;max-width:520px;margin-inline:auto;color:#fff}
+  .hkick{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.02em;color:rgba(255,255,255,.84)}
+  .hkick svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+  .hero-in h1{font-family:var(--serif);font-weight:800;font-size:32px;line-height:1.24;letter-spacing:-.02em;margin-top:4px;text-shadow:0 3px 22px rgba(0,0,0,.5);-webkit-text-stroke:.4px currentColor}
+  .hrow{display:flex;align-items:center;gap:7px;margin-top:12px;flex-wrap:wrap}
+  .hero .status{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.32);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .hero .status i{background:#6BE39A;box-shadow:0 0 0 3px rgba(107,227,154,.22)}
+  .hprice{display:inline-flex;align-items:baseline;gap:4px;padding:5px 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;box-shadow:0 10px 24px -12px rgba(204,255,77,.95)}
+  .hprice b{font-size:13.5px;font-weight:800}
+  .sheetwrap{margin-top:-24px;border-radius:24px 24px 0 0;padding-top:15px}
+
+  .trust{display:flex;flex-wrap:wrap;gap:6px}
+  .trust span{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--dim);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 9px}
+  .trust svg{width:11px;height:11px;stroke:var(--accent);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+  .gal{display:flex;gap:8px;overflow-x:auto;margin-top:13px;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none}
+  .gal::-webkit-scrollbar{display:none}
+  .gal button{flex:0 0 116px;height:76px;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);padding:0;background:var(--surface-2);scroll-snap-align:start;cursor:pointer;position:relative}
+  .gal img{width:100%;height:100%;object-fit:cover;display:block}
+  .gal button::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.22),transparent 62%)}
+  .gal button:active{transform:scale(.975)}
+
+  .lb{position:fixed;inset:0;z-index:70;background:rgba(12,9,6,.95);display:flex;align-items:center;justify-content:center;padding:16px}
+  .lb[hidden]{display:none}
+  .lb img{max-width:100%;max-height:84vh;border-radius:14px;display:block}
+  .lb .lbx{position:absolute;top:calc(14px + env(safe-area-inset-top));inset-inline-end:14px;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.15);color:#fff;border:0;font-size:15px;cursor:pointer}
+
+  .fac{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .fac div{display:flex;align-items:center;gap:8px;padding:10px 11px;border-radius:13px;background:var(--surface-2);font-size:12px;font-weight:600;color:var(--ink-2)}
+  .fac svg{width:16px;height:16px;flex:0 0 16px;stroke:var(--accent);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+  .info{display:flex;flex-direction:column}
+  .info .row{display:flex;align-items:center;gap:11px;padding:11px 0;text-decoration:none;color:inherit}
+  .info .row + .row{border-top:1px solid var(--line)}
+  .info .ic{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:color-mix(in srgb,var(--accent) 13%,transparent);display:grid;place-items:center}
+  .info .ic svg{width:17px;height:17px;stroke:var(--accent);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .info b{display:block;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.6}
+  .info small{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+  .info .go{margin-inline-start:auto;color:var(--muted);font-size:18px;line-height:1;padding-inline-start:6px}
+
+  .ticket-top{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 11%,#fff),#fff);padding:22px 20px 16px}
+  .tk-tick{width:50px;height:50px;border-radius:50%;background:linear-gradient(180deg,var(--accent),var(--accent-2));color:#fff;display:grid;place-items:center;margin:0 auto 11px;box-shadow:0 14px 28px -14px rgba(204,255,77,.9)}
+  .tk-tick svg{width:25px;height:25px;stroke:#fff;fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+  .done.on .tk-tick{animation:pop .55s cubic-bezier(.2,1.5,.4,1) both}
+  @keyframes pop{from{transform:scale(.35);opacity:0}to{transform:scale(1);opacity:1}}
+  .done.on .ticket{animation:rise .5s cubic-bezier(.2,.8,.3,1) both}
+  @keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+  .codebox{margin-top:12px;border:1px dashed var(--line-2);border-radius:14px;padding:11px 12px;text-align:center;background:var(--surface-2)}
+  .codebox small{display:block;font-size:10px;color:var(--muted);letter-spacing:.04em}
+  .codebox b{display:block;font-family:var(--mono);font-size:16px;font-weight:800;letter-spacing:.2em;color:var(--accent);margin-top:4px;direction:ltr;unicode-bidi:isolate}
+  .codebox em{display:block;font-style:normal;font-size:10px;color:var(--muted);margin-top:3px}
+
+  .reveal{opacity:0;transform:translateY(16px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.75,.3,1)}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero img{animation:none}}
+
+  /* =====================================================================
+     CLUB — brand-cover direction. White paper, near-black ink, one accent,
+     sharp corners, real Arabic type (Alexandria), photography carries it.
+     ===================================================================== */
+  @font-face{
+    font-family:"Alexandria";src:url("alex-arabic.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;
+    unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
+  }
+  @font-face{
+    font-family:"Alexandria";src:url("alex-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122;
+  }
+
+  :root{
+    --bg:#F6F6F1; --bg-2:#EDEDE6; --surface:#FFFFFF; --surface-2:#F1F1EA;
+    --line:rgba(10,12,11,.10); --line-2:rgba(10,12,11,.16);
+    --ink:#0A0C0B; --ink-2:#232725; --dim:#575D59; --muted:#868D88;
+    --accent:#CCFF4D; --accent-2:#B8EC3A; --on-accent:#0A0C0B;
+    --glow:rgba(204,255,77,.35);
+    --serif:"Alexandria",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    --sans:"Alexandria",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    --r-lg:2px; --r-md:2px; --r-sm:2px;
+    --bar:rgba(246,246,241,.92);
+    --ok:#2E7D53; --danger:#C0392B;
+  }
+  html,body{background:var(--bg)}
+  body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+  .hidden-ui{display:none!important}
+  [hidden]{display:none!important}
+
+  .appbar{
+    position:fixed;inset-block-start:0;inset-inline:0;z-index:30;display:flex;align-items:center;gap:10px;
+    padding:calc(10px + env(safe-area-inset-top)) 18px 10px;background:transparent;
+    -webkit-backdrop-filter:none;backdrop-filter:none;transition:background .25s ease,border-color .25s ease;
+    border-bottom:1px solid transparent;
+  }
+  .appbar.on{background:rgba(246,246,241,.94);border-bottom-color:var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .appbar .brand{display:flex;align-items:baseline;gap:6px;text-decoration:none;color:#fff;min-width:0}
+  .appbar .brand b{font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+  .appbar .brand span{font-size:10px;color:rgba(255,255,255,.62);white-space:nowrap}
+  .appbar.on .brand{color:var(--ink)}
+  .appbar.on .brand span{color:var(--muted)}
+  .bar-tools{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+  .appbar .ibtn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.10);color:#fff;display:grid;place-items:center;cursor:pointer}
+  .appbar .ibtn svg{width:16px;height:16px;fill:currentColor}
+  .appbar.on .ibtn{border-color:var(--line-2);background:transparent;color:var(--ink)}
+  .bar-cta{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;background:var(--accent);color:var(--ink);font-size:14.5px;font-weight:700;letter-spacing:.01em;border-radius:2px;text-decoration:none;white-space:nowrap}
+
+  .hero{
+    position:relative;height:80svh;min-height:480px;max-height:700px;overflow:hidden;background:#060807;
+    display:block;padding:0;
+  }
+  .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:brightness(.66) contrast(1.08) saturate(.9)}
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(6,8,7,.62) 0%,rgba(6,8,7,.10) 22%,rgba(6,8,7,.42) 58%,rgba(6,8,7,.94) 92%,#060807 100%);
+  }
+  .hero-in{position:absolute;inset-inline:0;bottom:0;z-index:2;padding:0 20px 30px;max-width:none;margin:0;color:#fff;text-align:start}
+  .live-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);font-size:10px;color:rgba(255,255,255,.9);letter-spacing:.02em}
+  .live-pill i{width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(204,255,77,.18)}
+  .kicker{margin-top:16px;font-size:10.5px;letter-spacing:.16em;color:rgba(255,255,255,.66)}
+  .kicker .dot{margin:0 6px;opacity:.5}
+  .hero-in h1{
+    font-family:var(--sans);font-weight:800;font-size:clamp(40px,13.5vw,58px);line-height:.98;letter-spacing:-.045em;
+    margin-top:6px;color:#fff;
+  }
+  .hero-in h1::after{content:"";display:block;width:46px;height:3px;background:var(--accent);margin-top:14px}
+  .lede{margin-top:14px;font-size:13.5px;line-height:1.75;color:rgba(255,255,255,.72);max-width:270px}
+  .hero-actions{margin-top:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .btn-acc{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 22px;background:var(--accent);color:var(--ink);font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:-.01em;border:0;border-radius:2px;text-decoration:none;cursor:pointer;transition:transform .12s ease,filter .2s ease}
+  .btn-acc:active{transform:scale(.985);filter:brightness(.96)}
+  .hero-price{font-size:11.5px;color:rgba(255,255,255,.66)}
+  .hero-price b{color:#fff;font-weight:700}
+
+  .band{display:none!important}
+  .band > div{display:inline-flex;align-items:baseline;gap:5px;position:relative;padding:0}
+  .band > div + div::before{content:"·";position:absolute;inset-inline-start:-11px;color:var(--muted)}
+  .band b{font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  .band span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .map-link{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;font-size:12px;color:var(--dim);text-decoration:none}
+  .map-link span{color:var(--muted)}
+
+  .page{padding:0 0 44px;max-width:560px;margin-inline:auto}
+  .sec-head{display:flex;align-items:baseline;gap:8px;margin:0 0 4px}
+  .sec-head .no{font-size:10px;font-weight:700;color:var(--accent);background:var(--ink);padding:2px 6px;border-radius:2px;letter-spacing:.04em}
+  .sec-head h2,.sec-head h3{font-family:var(--sans);font-size:19px;font-weight:700;letter-spacing:-.025em;color:var(--ink);margin:0}
+  .sec-head .meta{margin-inline-start:auto;font-size:10.5px;color:var(--muted);letter-spacing:.02em}
+  .sec-head.sub{margin-top:26px}
+
+  .book{padding:26px 20px 0}
+  .days{display:flex;gap:20px;overflow-x:auto;margin-top:16px;padding:0;border-bottom:1px solid var(--line);scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x proximity}
+  .days::-webkit-scrollbar{display:none}
+  .drow{
+    flex:0 0 auto;display:flex;flex-direction:column;gap:1px;min-width:auto;padding:0 0 11px;margin:0;
+    background:none;border:0;border-radius:0;color:var(--muted);font-family:var(--sans);cursor:pointer;position:relative;
+    scroll-snap-align:start;text-align:center;
+  }
+  .drow .dname{font-size:12px;font-weight:600;opacity:.62}
+  .drow .ddate{font-size:10px;color:var(--muted);font-weight:500}
+  .drow[aria-selected="true"]{color:var(--ink);background:none;border:0}
+  .drow[aria-selected="true"] .dname{font-weight:700;opacity:1}
+  .drow[aria-selected="true"]::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:3px;background:var(--ink)}
+  .drow[aria-selected="true"] .ddate{color:var(--ink)}
+  .drow.sold{opacity:.4}
+
+  #book{scroll-margin-top:calc(58px + env(safe-area-inset-top))}
+  #durHead{scroll-margin-top:72px}
+  .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+  .slots-sep{grid-column:1/-1;font-size:9.5px;letter-spacing:.16em;color:var(--muted);margin:10px 0 0}
+  .slot{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    padding:11px 4px 10px;background:var(--surface);border:1px solid var(--line-2);border-radius:2px;
+    font-family:var(--sans);color:var(--ink);cursor:pointer;transition:background .15s ease,border-color .15s ease,transform .12s ease;
+  }
+  .slot .t{display:inline-flex;align-items:baseline;gap:2px;line-height:1}
+  .slot:active{transform:scale(.97)}
+  .slot b{font-size:14.5px;font-weight:600;letter-spacing:-.01em;direction:ltr;unicode-bidi:isolate}
+  .slot i{font-style:normal;font-size:9.5px;color:var(--muted)}
+  .slot u{font-size:8px;color:var(--muted);text-decoration:none;letter-spacing:.02em;line-height:1}
+  .slot.sel{background:var(--ink);border-color:var(--ink);color:#fff}
+  .slot.sel i{color:rgba(255,255,255,.55)}
+  .slot.sel::after{content:"";position:absolute;top:6px;inset-inline-end:6px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+  .slot.off{background:transparent;border-color:var(--line);color:var(--muted)}
+  .slot.off b{text-decoration:line-through;opacity:.5}
+  .slot.off u{font-size:7.5px}
+
+  .ghost-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:0;background:none;border:0;font-family:var(--sans);font-size:11.5px;color:var(--dim);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
+  .ghost-link svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  .durs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;direction:rtl}
+  .durs[hidden]{display:none}
+  .dur{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 14px;background:var(--surface);border:1px solid var(--line-2);border-radius:2px;cursor:pointer;font-family:var(--sans)}
+  .dur b{font-size:13px;font-weight:600;color:var(--ink)}
+  .dur i{font-style:normal;font-size:9.5px;color:var(--muted)}
+  .dur.on{background:var(--ink);border-color:var(--ink)}
+  .dur.on b{color:#fff}
+  .dur.on i{color:rgba(255,255,255,.6)}
+  .dur-none{font-size:11.5px;color:var(--muted);margin-top:10px}
+
+  .total{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+  .total span{display:block;font-size:9.5px;color:var(--muted);letter-spacing:.06em}
+  .total b{display:block;font-size:14px;font-weight:600;margin-top:3px;color:var(--ink)}
+  .total .t2{text-align:end}
+  .total .big{font-size:24px;font-weight:800;letter-spacing:-.03em}
+  .cta{
+    width:100%;margin-top:14px;padding:17px;background:var(--accent);color:var(--ink);border:0;border-radius:2px;
+    font-family:var(--sans);font-size:15.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;
+    transition:transform .12s ease,filter .2s ease;
+  }
+  .cta:active{transform:scale(.99)}
+  .cta:disabled{background:var(--bg-2);color:var(--muted);cursor:default}
+
+  .shot{margin:34px 0 0}
+  .shot img{display:block;width:100%;height:auto;filter:brightness(.92) contrast(1.03)}
+  .shot figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 20px 0;font-size:10.5px;color:var(--dim)}
+  .shot figcaption span{color:var(--muted);font-size:9.5px}
+
+  .contact{padding:30px 20px 0;display:grid;gap:8px}
+  .hours-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:14px;margin-bottom:4px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink);font-weight:600}
+  .hours-line span{font-size:10px;color:var(--muted);font-weight:400;white-space:nowrap;flex:0 0 auto}
+  .btn-line{display:flex;align-items:center;justify-content:center;padding:15px;background:var(--ink);color:#fff;font-family:var(--sans);font-size:14px;font-weight:600;border:0;border-radius:2px;text-decoration:none;cursor:pointer}
+  .btn-line.ghost{background:transparent;color:var(--dim);border:1px solid var(--line-2);font-weight:500;font-size:12.5px}
+  .foot{padding:26px 20px 0;text-align:center;font-size:9.5px;line-height:2;color:var(--muted)}
+  .foot .ver{opacity:.8}
+
+  .scrim{background:rgba(6,8,7,.62)}
+  .form,.chat{background:var(--surface);border-radius:0}
+  .form h2{font-family:var(--sans);font-size:21px;font-weight:700;letter-spacing:-.03em}
+  .sum b{font-size:10px;letter-spacing:.06em;color:var(--muted)}
+  .sum span{font-family:var(--sans);font-size:17px;font-weight:700;color:var(--ink)}
+  .sum em{font-size:11.5px;color:var(--dim)}
+  .field label{font-size:10.5px;letter-spacing:.04em;color:var(--muted)}
+  .field input{border-radius:0;font-family:var(--sans)}
+  .note{font-size:10.5px;color:var(--muted)}
+  .btn.primary{margin-top:16px;background:var(--accent);color:var(--ink);border-radius:2px;font-family:var(--sans);font-weight:700;font-size:15px}
+  .btn.ghost{color:var(--muted);font-size:12.5px}
+  .chat-head b,.bub{font-family:var(--sans)}
+  .bub{border-radius:12px}
+  .bub.me{background:var(--ink);color:#fff}
+  .bub.bot{background:var(--surface-2);color:var(--ink)}
+  .tabs{background:var(--surface-2);border-radius:2px}
+  .tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-radius:2px}
+  .chip{border-radius:2px}
+  .chat-in button{background:var(--ink);border-radius:2px}
+  .pickbar{background:rgba(255,255,255,.97);border-top:1px solid var(--line);border-radius:0;box-shadow:0 -12px 30px -24px rgba(6,8,7,.6)}
+  .pickbar .cta{background:var(--accent);color:var(--ink);border-radius:2px}
+  .pb-txt b{font-family:var(--sans);font-size:13px}
+  .pb-txt span{font-size:10.5px}
+
+  .done{background:var(--bg)}
+  .ticket{border-radius:2px;border:1px solid var(--line-2);background:var(--surface)}
+  .ticket-top{background:var(--surface);padding:26px 20px 18px}
+  .tk-tick{background:var(--accent);color:var(--ink);box-shadow:none;width:46px;height:46px}
+  .tk-tick svg{stroke:var(--ink);stroke-width:3.4}
+  .tk-kicker{letter-spacing:.22em;font-size:9px}
+  .tk-venue{font-family:var(--sans);font-size:23px;font-weight:800;letter-spacing:-.03em}
+  .tk-when .big{font-family:var(--sans);font-size:25px;font-weight:700;letter-spacing:-.02em}
+  .perf::before,.perf::after{background:var(--bg)}
+  .recap dt{font-size:9.5px;letter-spacing:.08em}
+  .recap dd{font-size:12.5px}
+  .codebox{border-radius:2px;background:var(--bg-2);border-color:var(--line-2)}
+  .codebox b{color:var(--ink);font-family:var(--mono);letter-spacing:.18em}
+  .btn.line{border-radius:2px;background:var(--surface);border-color:var(--line-2);font-family:var(--sans)}
+  .btn.again{font-size:12px;color:var(--muted)}
+
+  @media (max-width:344px){
+    .sec-head{flex-wrap:wrap}
+    .sec-head h2,.sec-head h3{font-size:17px;white-space:nowrap}
+    .sec-head .meta{order:3;flex-basis:100%;margin:6px 0 0}
+    .slots{grid-template-columns:repeat(4,1fr);gap:5px}
+    .slot{padding:10px 2px}
+    .slot b{font-size:13.5px}
+    .hero-in h1{font-size:38px}
+  }
+
+  .reveal{opacity:0;transform:translateY(10px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.75,.3,1)}
+  .hero img{animation:clubZoom 26s ease-in-out infinite alternate;transform-origin:50% 40%}
+  @keyframes clubZoom{from{transform:scale(1.02)}to{transform:scale(1.10)}}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero img{animation:none}}
+
+  /* ================= الصفحة الكاملة: فهرس، أسعار، ملعب، أكاديمية، مكان، تواصل ================= */
+  .toc{display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-bottom:1px solid var(--line-2)}
+  .toc a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;border-inline-start:1px solid var(--line);border-top:1px solid var(--line)}
+  .toc a:nth-child(-n+3){border-top:0}
+  .toc a:nth-child(3n+1){border-inline-start:0}
+  .toc a i{font-style:normal;font-size:8.5px;font-weight:700;color:var(--muted);letter-spacing:.1em}
+
+  .prices,.pitch,.academy,.place{padding:34px 20px 0}
+  #prices,#pitch,#academy,#place,#contact{scroll-margin-top:64px}
+  .ex-chip{display:inline-block;margin:0 0 12px;padding:2px 7px;border:1px solid var(--line-2);font-size:9.5px;letter-spacing:.04em;color:var(--muted)}
+
+  .price-list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+  .price-list li{border-bottom:1px solid var(--line-2)}
+  .price-list button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;width:100%;padding:15px 0;background:none;border:0;text-align:start;color:var(--ink);cursor:pointer;font-family:var(--sans)}
+  .pr-big{display:flex;align-items:baseline;gap:3px;font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .pr-big i{font-style:normal;font-size:11px;font-weight:600;color:var(--muted)}
+  .pr-lbl{display:flex;flex-direction:column;gap:3px;font-size:13.5px;font-weight:700}
+  .pr-lbl em{font-style:normal;font-size:11px;font-weight:400;color:var(--dim)}
+  .pr-go{font-size:11.5px;font-weight:700;padding-bottom:2px;border-bottom:1px solid var(--ink)}
+
+  .sub-block{margin-top:22px;padding:18px 16px;background:var(--ink);color:var(--bg)}
+  .sub-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .sub-top>span{font-size:10.5px;letter-spacing:.08em;color:rgba(246,246,241,.66)}
+  .sub-top b{display:flex;align-items:baseline;gap:4px;font-size:32px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .sub-top b i{font-style:normal;font-size:11px;font-weight:600;color:rgba(246,246,241,.66)}
+  .sub-note{margin:8px 0 0;font-size:12.5px;color:rgba(246,246,241,.86)}
+  .sub-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .sub-list li{position:relative;padding-inline-start:15px;font-size:12.5px;line-height:1.6;color:rgba(246,246,241,.86)}
+  .sub-list li::before{content:"";position:absolute;inset-inline-start:0;top:8px;width:5px;height:5px;background:var(--accent)}
+  .btn-acc.wide{display:flex;width:100%;margin-top:16px;padding:15px 18px;font-size:14px}
+
+  .pitch-fig{margin:0 -20px;position:relative;background:#0A0C0B}
+  .pitch-fig img{display:block;width:100%;height:auto;filter:brightness(.94) contrast(1.03)}
+  .pitch-fig figcaption{position:absolute;inset-block-end:0;inset-inline:0;padding:22px 20px 10px;font-size:9.5px;color:rgba(255,255,255,.78);background:linear-gradient(to top,rgba(6,8,7,.72),transparent)}
+  .specs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+  .specs li{display:flex;flex-direction:column;gap:3px;padding:12px 0;border-bottom:1px solid var(--line-2)}
+  .specs li:nth-child(odd){border-inline-end:1px solid var(--line-2);padding-inline-end:12px}
+  .specs li:nth-child(even){padding-inline-start:12px}
+  .specs b{font-size:13.5px;font-weight:700}
+  .specs span{font-size:11px;color:var(--dim)}
+
+  .acad-fig{margin:0 -20px;background:#0A0C0B}
+  .acad-fig img{display:block;width:100%;height:auto}
+  .acad-fig figcaption{padding:8px 20px;font-size:9.5px;color:var(--muted);background:var(--bg)}
+  .acad-lede{margin:16px 0 0;font-size:13px;line-height:1.9;color:var(--ink-2)}
+  .acad-points{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+  .acad-points li{display:flex;flex-direction:column;gap:3px;padding:12px 8px;text-align:center;border-inline-start:1px solid var(--line)}
+  .acad-points li:first-child{border-inline-start:0}
+  .acad-points b{font-size:13px;font-weight:800;letter-spacing:-.01em}
+  .acad-points span{font-size:10px;line-height:1.5;color:var(--dim)}
+  .groups{margin-top:22px}
+  .grp-head{margin:0 0 7px;font-size:9px;font-weight:700;letter-spacing:.22em;color:var(--muted)}
+  .groups ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-2)}
+  .groups li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .groups b{font-size:12.5px;font-weight:700;white-space:nowrap}
+  .groups span{font-size:11.5px;color:var(--dim);text-align:end}
+
+  .place-note{margin:0 0 16px;font-size:12.5px;line-height:1.85;color:var(--ink-2)}
+  .hours-tbl{margin:0;border-top:2px solid var(--ink)}
+  .hours-tbl>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line-2)}
+  .hours-tbl dt{font-size:12.5px;font-weight:700}
+  .hours-tbl dd{margin:0;font-size:12px;color:var(--dim);text-align:end}
+  .place .map-link{justify-content:flex-start;padding:16px 0 0;font-size:12px;color:var(--ink);font-weight:600;margin-top:16px}
+  .place .map-link span{color:var(--muted);font-weight:400}
+
+  .contact{scroll-margin-top:64px}
+  .c-actions{display:grid;gap:8px;margin-top:16px}
+  .cform{margin-top:20px;padding-top:18px;border-top:1px solid var(--line-2)}
+  .cform label{display:block;margin-bottom:6px;font-size:9.5px;font-weight:700;letter-spacing:.16em;color:var(--muted)}
+  .cform input,.cform textarea{display:block;width:100%;margin-bottom:14px;padding:12px;background:var(--surface);border:1px solid var(--line-2);border-radius:2px;font-family:var(--sans);font-size:13.5px;color:var(--ink);resize:vertical}
+  .cform input:focus,.cform textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .c-hint{margin:10px 0 0;font-size:10px;color:var(--muted);text-align:center}
+
+  @media (max-width:344px){
+    .prices,.pitch,.academy,.place{padding-inline:16px}
+    .pitch-fig,.acad-fig{margin-inline:-16px}
+    .toc a{padding:9px 10px;font-size:11.5px}
+    .pr-big{font-size:24px}
+    .pr-lbl{font-size:12.5px}
+    .acad-points b{font-size:12px}
+    .acad-points span{font-size:9.5px}
+    .groups li{flex-wrap:wrap;gap:2px}
+    .groups span{text-align:start}
+  }
+
+</style>
+</head>
+<body>
+
+<div class="appbar" id="appbar">
+  <a class="brand" href="#top">
+    <b id="topName">ملعب النجوم</b>
+    <span data-area></span>
+  </a>
+  <div class="bar-tools">
+    <a class="ibtn" id="waTop" href="#" rel="noopener" aria-label="واتساب الملعب">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a11 11 0 0 1-4-2.4 11 11 0 0 1-2.2-3.4c-.2-.6-.2-1.2 0-1.7.1-.3.5-.7.8-.9.2-.2.5-.2.7-.2h.4c.2 0 .3.2.4.5l.6 1.4c0 .2 0 .3-.1.5l-.4.5c-.1.2-.2.3 0 .5a8 8 0 0 0 3.4 2.9c.2.1.4.1.5-.1l.6-.7c.1-.2.3-.2.5-.1l1.5.7c.2.1.3.2.3.4 0 .1 0 .4-.1.6Z"/></svg>
+    </a>
+    <a class="bar-cta" href="#book">احجز</a>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <img src="hero.jpg" width="760" height="1013" fetchpriority="high" alt="ملعب كورة">
+  <div class="hero-in">
+    <span class="live-pill"><i></i><span id="statusTxt">مفتوح دلوقتي</span></span>
+    <p class="kicker">ملعب كورة<span class="dot" data-area>·</span><span data-area></span></p>
+    <h1 id="venueName">ملعب النجوم</h1>
+    <p class="lede">احجز في ٣٠ ثانية، من غير مكالمة.</p>
+    <div class="hero-actions">
+      <a class="btn-acc" href="#book">شوف المواعيد الفاضية</a>
+      <span class="hero-price">من <b id="hPrice">100</b> ج/ساعة</span>
+    </div>
+  </div>
+</header>
+
+<div class="band" id="statsRow">
+  <div><b id="statPrice">—</b><span>سعر الساعة</span></div>
+  <div><b id="statHours">—</b><span>مواعيد العمل</span></div>
+  <div><b id="statFree">—</b><span id="statFreeLbl">فاضية النهاردة</span></div>
+</div>
+
+<nav class="toc" aria-label="محتويات الصفحة">
+  <a href="#book"><i>01</i>الحجز</a>
+  <a href="#prices"><i>02</i>الأسعار</a>
+  <a href="#pitch"><i>03</i>الملعب</a>
+  <a href="#academy"><i>04</i>الأكاديمية</a>
+  <a href="#place"><i>05</i>المكان</a>
+  <a href="#contact"><i>06</i>تواصل</a>
+</nav>
+
+<main class="page">
+  <section class="book" id="book" data-rv>
+    <div class="sec-head">
+      <span class="no">01</span>
+      <h2>اختار ميعادك</h2>
+      <span class="meta" id="slotHint">—</span>
+    </div>
+
+    <div class="days" id="days" role="tablist" aria-label="أيام الحجز"></div>
+
+    <div class="slots" id="slotList" role="group" aria-label="المواعيد"></div>
+
+    <button class="ghost-link" id="nearestBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.6V12l3.1 1.9"/></svg>
+      <span id="nearestTxt">أقرب ميعاد فاضي</span>
+    </button>
+
+    <div class="sec-head sub" id="durHead" hidden>
+      <span class="no">02</span>
+      <h3>لحد امتى؟</h3>
+      <span class="meta" id="durHint"></span>
+    </div>
+    <div class="durs" id="durs" hidden></div>
+
+    <div class="total" id="totalRow">
+      <div><span>المدة</span><b id="sumDur">—</b></div>
+      <div class="t2"><span>الإجمالي</span><b class="big" id="sumTotal">—</b></div>
+    </div>
+    <button class="cta" id="bookBtn" type="button" disabled>اختار ميعاد</button>
+  </section>
+
+
+
+  <section class="prices" id="prices" data-rv>
+    <div class="sec-head">
+      <span class="no">02</span>
+      <h2>أسعار واضحة</h2>
+      <span class="meta">الدفع في الملعب</span>
+    </div>
+    <p class="ex-chip">أسعار مبدئية</p>
+    <ul class="price-list">
+      <li>
+        <button type="button" data-dur="60">
+          <span class="pr-big">100<i>ج</i></span>
+          <span class="pr-lbl">ساعة واحدة<em>أقل مدة للحجز</em></span>
+          <span class="pr-go">احجز</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" data-dur="120">
+          <span class="pr-big">180<i>ج</i></span>
+          <span class="pr-lbl">ساعتين<em>توفير 20 ج</em></span>
+          <span class="pr-go">احجز</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" data-dur="180">
+          <span class="pr-big">260<i>ج</i></span>
+          <span class="pr-lbl">3 ساعات<em>توفير 40 ج</em></span>
+          <span class="pr-go">احجز</span>
+        </button>
+      </li>
+    </ul>
+
+    <div class="sub-block">
+      <div class="sub-top">
+        <span>الاشتراك الشهري</span>
+        <b>700<i>ج</i></b>
+      </div>
+      <p class="sub-note">8 ساعات في الشهر بدل 800 ج</p>
+      <ul class="sub-list">
+        <li>تختار مواعيدك وقت ما تحب</li>
+        <li>بيتجدد كل شهر، وتقدر توقفه في أي وقت</li>
+        <li>الحجز من نفس الصفحة زي العادي</li>
+      </ul>
+      <a class="btn-acc wide" id="waSub" href="#">اسأل عن الاشتراك</a>
+    </div>
+  </section>
+
+  <section class="pitch" id="pitch" data-rv>
+    <div class="sec-head">
+      <span class="no">03</span>
+      <h2>نجيل صناعي وإضاءة ليلية</h2>
+      <span class="meta">الملعب</span>
+    </div>
+    <p class="ex-chip">مواصفات مبدئية</p>
+    <figure class="pitch-fig">
+      <img src="g1.jpg" alt="الملعب" width="820" height="615" loading="lazy" decoding="async">
+      <figcaption><span>صورة توضيحية</span></figcaption>
+    </figure>
+    <ul class="specs">
+      <li><b>نجيل صناعي</b><span>الملعب كله</span></li>
+      <li><b>كشافات LED</b><span>إضاءة ليلية</span></li>
+      <li><b>7 × 7</b><span>حجم الفريقين</span></li>
+      <li><b>غرف تغيير</b><span>دُش ومراية</span></li>
+      <li><b>باركينج</b><span>قصاد الملعب</span></li>
+      <li><b>كافيتريا</b><span>مياه ومشروبات</span></li>
+    </ul>
+  </section>
+
+  <section class="academy" id="academy" data-rv>
+    <div class="sec-head">
+      <span class="no">04</span>
+      <h2>أكاديمية ملعب النجوم</h2>
+      <span class="meta">من 5 لـ 15 سنة</span>
+    </div>
+    <p class="ex-chip">مواعيد مبدئية</p>
+    <figure class="acad-fig">
+      <img src="acad.jpg" alt="تدريب الأطفال" width="1000" height="667" loading="lazy" decoding="async">
+      <figcaption>صورة توضيحية</figcaption>
+    </figure>
+    <p class="acad-lede">تدريب كورة للأطفال على نفس الملعب، مجموعات صغيرة ومدربين معتمدين. الحصة ساعة ونص، والاشتراك شهري.</p>
+    <ul class="acad-points">
+      <li><b>8 لاعبين</b><span>أقصى عدد في المجموعة</span></li>
+      <li><b>حصتين</b><span>في الأسبوع</span></li>
+      <li><b>مباراة</b><span>كل شهر</span></li>
+    </ul>
+    <div class="groups">
+      <p class="grp-head">المواعيد</p>
+      <ul>
+        <li><b>من 5 لـ 7 سنين</b><span>السبت والثلاثة · من 4 لـ 5 العصر</span></li>
+        <li><b>من 8 لـ 11 سنة</b><span>السبت والثلاثة · من 5 لـ 6:30 بالليل</span></li>
+        <li><b>من 12 لـ 15 سنة</b><span>الأحد والأربع · من 6:30 لـ 8 بالليل</span></li>
+      </ul>
+    </div>
+    <a class="btn-acc wide" id="waAcad" href="#">سجّل في الأكاديمية</a>
+  </section>
+
+  <section class="place" id="place" data-rv>
+    <div class="sec-head">
+      <span class="no">05</span>
+      <h2 id="placeH2"></h2>
+      <span class="meta" id="placeMeta">المكان</span>
+    </div>
+    <p class="place-note">العنوان التفصيلي واللوكيشن بيتبعتوا على واتساب قبل أول حجز.</p>
+    <dl class="hours-tbl">
+      <div><dt>كل يوم</dt><dd>من 3 العصر لـ 11 بالليل</dd></div>
+      <div><dt>آخر ميعاد بيبدأ</dt><dd>10 بالليل</dd></div>
+      <div><dt>الحجز</dt><dd>بالساعة · أقصى مدة 3 ساعات</dd></div>
+    </dl>
+    <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D9%85%D9%84%D8%B9%D8%A8%20%D8%A7%D9%84%D9%86%D8%AC%D9%88%D9%85" target="_blank" rel="noopener">افتح على خرطة جوجل<span data-area>· </span></a>
+  </section>
+
+  <section class="contact" id="contact" data-rv>
+    <div class="sec-head">
+      <span class="no">06</span>
+      <h2>كلّمنا</h2>
+      <span class="meta">بنرد بسرعة</span>
+    </div>
+    <div class="c-actions">
+      <a class="btn-line" id="waMain" href="#" rel="noopener">واتساب صاحب الملعب</a>
+      <a class="btn-line ghost" id="telMain" href="tel:+201204696965">اتصل</a>
+    </div>
+    <form class="cform" id="cForm" novalidate>
+      <label for="cName">اسمك</label>
+      <input id="cName" type="text" autocomplete="name" placeholder="اكتب اسمك">
+      <label for="cMsg">رسالتك</label>
+      <textarea id="cMsg" rows="3" placeholder="مثال: عايز أحجز بكرة الساعة 8، فاضل؟"></textarea>
+      <button class="btn-acc wide" id="cSend" type="submit">ابعت على واتساب</button>
+      <p class="c-hint">الرسالة بتفتح على واتساب وبتتبعت من رقمك.</p>
+    </form>
+    <button class="btn-line ghost" id="openOwnerChat" type="button">اسأل قبل ما تحجز</button>
+  </section>
+
+  <p class="foot" id="footNote">نسخة تجريبية · الطلبات والرسائل بتتحفظ على الجهاز ده لحد ما يتربط سيرفر<br>الأسعار والمواصفات ومواعيد الأكاديمية والصور أمثلة · آخر تحديث <span class="ver">17 ديسمبر</span></p>
+</main>
+
+<div class="hidden-ui" aria-hidden="true">
+  <span id="dialTime"></span><span id="dialMeta"></span><span id="dayHint"></span>
+  <div id="marks"></div><div id="hand"></div><span id="lgPart" hidden></span>
+  <div id="halfs"><button type="button" data-m="0">:00</button><button type="button" data-m="30">:30</button></div>
+</div>
+
+<div class="pickbar" id="pickbar">
+  <div class="pb-txt"><b id="pbTime">—</b><span id="pbPrice">—</span></div>
+  <button class="cta" id="pbGo" type="button">كمّل الحجز</button>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<section class="chat" id="chat" role="dialog" aria-modal="true" aria-label="المحادثة" hidden>
+  <div class="chat-top">
+    <div class="grab"></div>
+    <div class="tabs" role="tablist">
+      <button type="button" id="tabAssistant" role="tab" aria-selected="true">مساعد الملعب</button>
+      <button type="button" id="tabOwner" role="tab" aria-selected="false">صاحب الملعب <span class="dot" id="tabDot" hidden></span></button>
+    </div>
+  </div>
+  <div class="chat-head">
+    <span class="ava" id="chatAva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.4c0 3.8-3.6 6.9-8 6.9-1 0-2-.2-2.9-.5L4.4 20l1.3-3.6A6.6 6.6 0 0 1 4 12.4c0-3.8 3.6-6.9 8-6.9s8 3.1 8 6.9Z"/></svg></span>
+    <div><b id="chatTitle">مساعد الملعب</b><span id="chatSub">متاح دلوقتي · بيرد فورًا</span></div>
+    <button class="chat-close" id="chatClose" type="button" aria-label="اقفل">✕</button>
+  </div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <p class="chat-note" id="chatNote" hidden>الرسائل بتتحفظ على الجهاز ده لحد ما يتربط سيرفر.</p>
+  <form class="chat-in" id="chatForm">
+    <input id="chatInput" type="text" placeholder="اكتب رسالتك…" autocomplete="off" enterkeyhint="send" aria-label="رسالتك">
+    <button type="submit" aria-label="ابعت">↑</button>
+  </form>
+</section>
+
+
+<section class="form" id="sheet" role="dialog" aria-modal="true" aria-label="تأكيد الحجز" hidden>
+  <div class="grab"></div>
+  <h2>تأكيد الحجز</h2>
+  <div class="sum">
+    <b id="sumDay">—</b>
+    <span id="sumTime">—</span>
+    <em id="sumPrice">—</em>
+  </div>
+  <div class="field">
+    <label for="name">الاسم</label>
+    <input id="name" type="text" autocomplete="name" placeholder="اسمك" enterkeyhint="next">
+    <p class="err" id="nameErr">اكتب اسمك الأول على الأقل.</p>
+  </div>
+  <div class="field">
+    <label for="phone">رقم الموبايل</label>
+    <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="01xxxxxxxxx" enterkeyhint="done">
+    <p class="err" id="phoneErr">اكتب رقم موبايل مصري صحيح (11 رقم).</p>
+  </div>
+  <p class="note">الحجز مبدئي · صاحب الملعب بيأكده معاك على واتساب.</p>
+  <button class="btn primary" id="confirm" type="button">تأكيد الحجز</button>
+  <button class="btn ghost" id="cancel" type="button">إلغاء</button>
+</section>
+
+<section class="done" id="done" aria-live="polite">
+  <div class="done-in">
+    <div class="ticket">
+      <div class="ticket-top">
+        <span class="tk-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.6L19 7.4"/></svg></span>
+        <p class="tk-kicker">تم الحجز</p>
+        <strong class="tk-venue" id="rVenue">—</strong>
+        <div class="tk-when">
+          <span class="big" id="rTime">—</span>
+          <span class="dash">–</span>
+          <span class="big" id="rEnd">—</span>
+        </div>
+        <p class="tk-sub" id="rDay">—</p>
+      </div>
+      <div class="perf" aria-hidden="true"><i></i></div>
+      <div class="ticket-body">
+        <div class="recap">
+          <dl>
+            <dt>الاسم</dt><dd id="rName">—</dd>
+            <dt>الموبايل</dt><dd id="rPhone">—</dd>
+            <dt>المدة</dt><dd id="rDur">—</dd>
+            <dt>السعر</dt><dd id="rPrice">—</dd>
+          </dl>
+        </div>
+        <div class="codebox">
+          <small>كود الحجز</small>
+          <b id="rCode">—</b>
+          <em>قول الكود لصاحب الملعب لو سأل</em>
+        </div>
+        <p class="tk-note">الحجز مبدئي · التأكيد على واتساب.</p>
+        <div class="tk-status" id="tkStatus"><i></i><span id="tkStatusText">بانتظار تأكيد صاحب الملعب</span></div>
+      </div>
+    </div>
+    <a class="btn line" id="waBook" href="#" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a11 11 0 0 1-4-2.4 11 11 0 0 1-2.2-3.4c-.2-.6-.2-1.2 0-1.7.1-.3.5-.7.8-.9.2-.2.5-.2.7-.2h.4c.2 0 .3.2.4.5l.6 1.4c0 .2 0 .3-.1.5l-.4.5c-.1.2-.2.3 0 .5a8 8 0 0 0 3.4 2.9c.2.1.4.1.5-.1l.6-.7c.1.2.3.2.5.1l1.5.7c.2.1.3.2.3.4 0 .1 0 .4-.1.6Z"/></svg>
+      ابعت الحجز على واتساب
+    </a>
+    <button class="btn line" id="calBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M8 3v5M16 3v5M3.5 10.5h17"/><path d="M12 13.5v4M10 15.5h4"/></svg>
+      أضف الميعاد للتقويم
+    </button>
+    <button class="btn again" id="again" type="button">احجز ميعاد تاني</button>
+  </div>
+</section>
+
+<script>
+
+/* ============================================================
+   عدّل من هنا فقط: بيانات الملعب
+   ============================================================ */
+var VENUE = {
+  name: "ملعب النجوم",                 // ← اسم الملعب
+  phone: "201204696965",             // ← رقم واتساب صاحب الملعب، دولي من غير +
+  openHour: 15,                      // أول ساعة متاحة (3 العصر)
+  closeHour: 23,                     // الملعب بيقفل 11 بالليل
+  price: 100,                        // ← سعر الساعة بالجنيه
+  minDur: 60,                        // أقل مدة حجز بالدقايق
+  maxDur: 180,                       // أقصى مدة بالدقايق
+  area: "",                 // ← عنوان الملعب (سيبه فاضي لو مش عايزه يظهر)
+  bookedDemo: [[17, 21], [19], [15, 16, 17, 18, 19, 20, 21, 22], [18], [21], [17, 19], [20]]
+};
+/* ============================================================ */
+
+var AR_DAYS = ["الأحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"];
+var state = { day: 0, start: null, dur: 0, days: [], booked: {} };
+var el = function (id) { return document.getElementById(id); };
+
+var BADGE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+  '<circle cx="12" cy="12" r="11" fill="#1D9BF0"/>' +
+  '<path d="M6.8 12.4l3.5 3.5 7-7.1" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>' +
+  '</svg>';
+
+function hourLabel(h) {
+  var h12 = h % 12 === 0 ? 12 : h % 12;
+  return h12 + ":00\u00a0" + (h < 12 ? "ص" : "م");
+}
+function hourPlain(h) { return (h % 12 === 0 ? 12 : h % 12) + ":00"; }
+function hourPeriod(h) { return h < 12 ? "ص" : "م"; }
+
+/* المواعيد بنص ساعة */
+function slotKey(h, m) { return h + ":" + m; }
+function slotLabel(h, m) {
+  var h12 = h % 12 === 0 ? 12 : h % 12;
+  return h12 + ":" + (m < 10 ? "0" + m : "" + m) + "\u00a0" + (h < 12 ? "ص" : "م");
+}
+function timeShort(h, m) {
+  var h12 = h % 12 === 0 ? 12 : h % 12;
+  return h12 + ":" + (m < 10 ? "0" + m : "" + m);
+}
+function isPast(d, h, m) {
+  if (d !== 0) return false;
+  var n = new Date();
+  return (h * 60 + m) <= (n.getHours() * 60 + n.getMinutes());
+}
+function isTaken(d, h, m) { return isPast(d, h, m) || (state.booked[d] || []).indexOf(slotKey(h, m)) !== -1; }
+function hourState(d, h) {
+  var a = isTaken(d, h, 0), b = isTaken(d, h, 30);
+  return (a && b) ? "taken" : ((a || b) ? "part" : "free");
+}
+function freeSlots(d) {
+  var out = [];
+  for (var h = VENUE.openHour; h < VENUE.closeHour; h++) {
+    if (!isTaken(d, h, 0)) out.push({ h: h, m: 0 });
+    if (!isTaken(d, h, 30)) out.push({ h: h, m: 30 });
+  }
+  return out;
+}
+function freeHourCount(d) {
+  var n = 0;
+  for (var h = VENUE.openHour; h < VENUE.closeHour; h++) if (hourState(d, h) !== "taken") n++;
+  return n;
+}
+
+/* bookable minutes on a day, using the same predicates as the slot grid */
+function freeMinutes(d) {
+  var n = 0;
+  for (var h = VENUE.openHour; h < VENUE.closeHour; h++) {
+    for (var m = 0; m < 60; m += 30) {
+      var kind = isPast(d, h, m) ? "past" : isTaken(d, h, m) ? "taken"
+               : (maxMinutes(d, h, m) < VENUE.minDur ? "short" : "free");
+      if (kind === "free") n += 30;
+    }
+  }
+  return n;
+}
+
+/* ---------- المدة والسعر ---------- */
+var DUR_WORDS = { 30: "نص ساعة", 60: "ساعة", 90: "ساعة ونص", 120: "ساعتين", 150: "ساعتين ونص", 180: "3 ساعات" };
+function durLabel(m) {
+  if (DUR_WORDS[m]) return DUR_WORDS[m];
+  var h = Math.floor(m / 60), r = m % 60;
+  if (!r) return h + " ساعات";
+  if (r === 30) return h + " ساعات ونص";
+  return h + " ساعات و" + r + " دقيقة";
+}
+/* باقات: كل مدة ليها سعرها، وأطول من كده بالساعة العادية */
+var PRICE_TIERS = { 60: 1, 90: 1.5, 120: 1.8, 150: 2.2, 180: 2.6 };
+function setFreeStat() {
+  var lbl = el("statFreeLbl"), val = el("statFree");
+  if (!lbl || !val) return;
+  var a = freeMinutes(0);
+  if (a >= VENUE.minDur) { lbl.textContent = "فاضية النهاردة"; val.textContent = durLabel(a); }
+  else { lbl.textContent = "فاضية بكرة"; val.textContent = durLabel(freeMinutes(1)); }
+}
+function totalPrice(m) {
+  var k = PRICE_TIERS[m];
+  return k ? Math.round(VENUE.price * k) : Math.round(m / 60 * VENUE.price);
+}
+function endOf(h, m, dur) {
+  var t = h * 60 + m + dur;
+  return { h: Math.floor(t / 60), m: t % 60 };
+}
+function maxMinutes(d, h, m) {
+  if (isTaken(d, h, m)) return 0;
+  var n = 0, t = h * 60 + m;
+  while (t + 30 <= VENUE.closeHour * 60) {
+    if (isTaken(d, Math.floor(t / 60), t % 60)) break;
+    n++; t += 30;
+  }
+  return n * 30;
+}
+function fitDur(d, h, m, want) {
+  var max = Math.min(maxMinutes(d, h, m), VENUE.maxDur);
+  if (max < VENUE.minDur) return 0;
+  var v = Math.min(want, max);
+  v = v - (v % 30);
+  return v < VENUE.minDur ? max : v;
+}
+function rangeText(h, m, dur) {
+  var e = endOf(h, m, dur);
+  return "من " + slotLabel(h, m) + " لـ " + slotLabel(e.h, e.m);
+}
+
+function dayLabel(i) {
+  var d = state.days[i];
+  if (i === 0) return "النهاردة " + AR_DAYS[d.getDay()];
+  if (i === 1) return "بكرة " + AR_DAYS[d.getDay()];
+  return AR_DAYS[d.getDay()];
+}
+function shortDate(d) { return d.getDate() + "/" + (d.getMonth() + 1); }
+function shortDay(i) {
+  if (i === 0) return "النهاردة";
+  if (i === 1) return "بكرة";
+  return AR_DAYS[state.days[i].getDay()];
+}
+
+function buildDays() {
+  var today = new Date();
+  var box = el("days");
+  box.innerHTML = "";
+  state.days = [];
+  for (var i = 0; i < 7; i++) {
+    var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    state.days.push(d);
+    var keys = [];
+    (VENUE.bookedDemo[i] || []).forEach(function (h) { keys.push(slotKey(h, 0), slotKey(h, 30)); });
+    state.booked[i] = keys;
+
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "drow";
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    b.dataset.day = i;
+    b.innerHTML = '<span class="dname">' + shortDay(i) + '</span><span class="ddate">' + shortDate(d) + "</span>";
+    b.addEventListener("click", function (e) { selectDay(Number(e.currentTarget.dataset.day)); });
+    box.appendChild(b);
+  }
+}
+
+function selectDay(idx) {
+  state.day = idx;
+  state.start = null;
+  state.dur = 0;
+  var kids = el("days").children;
+  for (var j = 0; j < kids.length; j++) {
+    kids[j].setAttribute("aria-selected", j === idx ? "true" : "false");
+    if (freeHourCount(j) === 0) kids[j].classList.add("sold"); else kids[j].classList.remove("sold");
+  }
+  if (kids[idx] && kids[idx].scrollIntoView) kids[idx].scrollIntoView({ block: "nearest", inline: "center" });
+  renderDial();
+}
+
+function setStart(h, m) {
+  state.start = { h: h, m: m };
+  state.dur = fitDur(state.day, h, m, state.dur || VENUE.minDur);
+  renderDial();
+}
+
+function onMark(h, st) {
+  if (st === "taken") { if (window.__takenTap) window.__takenTap(h); return; }
+  var d = state.day;
+  var keep = (state.start && state.start.m === 30) ? 30 : 0;
+  var m = !isTaken(d, h, keep) ? keep : (keep === 0 ? 30 : 0);
+  setStart(h, m);
+}
+
+function renderDurs() {
+  var box = el("durs");
+  box.innerHTML = "";
+  el("durHead").hidden = !state.start;
+  var tr = el("totalRow"); if (tr) tr.hidden = !state.start;
+  if (!state.start) { box.hidden = true; return; }
+  box.hidden = false;
+  var d = state.day, h = state.start.h, m = state.start.m;
+  var max = Math.min(maxMinutes(d, h, m), VENUE.maxDur);
+  if (max < VENUE.minDur) {
+    var p = document.createElement("p");
+    p.className = "dur-none";
+    p.textContent = "مفيش وقت كفاية بعد " + slotLabel(h, m) + "، اختار بداية تانية.";
+    box.appendChild(p);
+    return;
+  }
+  for (var dur = VENUE.minDur; dur <= max; dur += 30) {
+    (function (dur) {
+      var e = endOf(h, m, dur);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "dur" + (state.dur === dur ? " on" : "");
+      b.dataset.dur = dur;
+      b.setAttribute("aria-pressed", state.dur === dur ? "true" : "false");
+      b.innerHTML = "<b>" + timeShort(e.h, e.m) + "\u00a0" + hourPeriod(e.h) + "</b><i>" + durLabel(dur) + "</i>";
+      b.addEventListener("click", function () { state.dur = dur; renderDial(); });
+      box.appendChild(b);
+    })(dur);
+  }
+}
+
+function renderDial() {
+  var d = state.day;
+  var hours = [];
+  for (var h = VENUE.openHour; h < VENUE.closeHour; h++) hours.push(h);
+  var n = hours.length || 1;
+  var box = el("marks");
+  box.innerHTML = "";
+
+  hours.forEach(function (h, i) {
+    var ang = (-90 + i * (360 / n)) * Math.PI / 180;
+    var R = 36.5;
+    var st = hourState(d, h);
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "mark " + st + ((state.start && state.start.h === h) ? " on" : "");
+    b.style.left = (50 + R * Math.cos(ang)) + "%";
+    b.style.top = (50 + R * Math.sin(ang)) + "%";
+    b.dataset.hour = h;
+    var h12 = h % 12 === 0 ? 12 : h % 12;
+    b.innerHTML = h12 + "<small>" + (h < 12 ? "ص" : "م") + "</small>";
+    b.setAttribute("aria-label", (st === "taken" ? "محجوز " : "ابدأ ") + slotLabel(h, 0));
+    b.addEventListener("click", function () { onMark(h, st); });
+    box.appendChild(b);
+  });
+
+  var parts = box.getElementsByClassName("part").length;
+  if (el("lgPart")) el("lgPart").hidden = parts === 0;
+
+  var idx = state.start ? hours.indexOf(state.start.h) : -1;
+  el("hand").style.transform = "translate(-50%,-100%) rotate(" + (idx < 0 ? 0 : idx * (360 / n)) + "deg)";
+  el("hand").style.opacity = idx < 0 ? "0" : "1";
+
+  if (state.start) {
+    el("dialTime").textContent = slotLabel(state.start.h, state.start.m);
+    if (state.dur) {
+      var e = endOf(state.start.h, state.start.m, state.dur);
+      el("dialMeta").textContent = "لحد " + slotLabel(e.h, e.m);
+    } else {
+      el("dialMeta").textContent = "مفيش وقت كفاية بعد كده";
+    }
+  } else {
+    el("dialTime").textContent = "\u2014";
+    el("dialMeta").textContent = "اختار البداية";
+  }
+
+  var hs = el("halfs").children;
+  for (var k = 0; k < hs.length; k++) {
+    var mm = Number(hs[k].dataset.m);
+    var dis = state.start ? isTaken(d, state.start.h, mm) : false;
+    hs[k].disabled = !!dis;
+    hs[k].classList.toggle("on", !!state.start && state.start.m === mm && !dis);
+  }
+
+  renderDurs();
+
+  el("sumDur").textContent = state.dur ? durLabel(state.dur) : "—";
+  el("sumTotal").textContent = state.dur ? totalPrice(state.dur) + " ج" : "—";
+
+  var btn = el("bookBtn");
+  if (state.start && state.dur) {
+    var e2 = endOf(state.start.h, state.start.m, state.dur);
+    btn.disabled = false;
+    btn.textContent = "احجز من " + timeShort(state.start.h, state.start.m) + " لـ " +
+      slotLabel(e2.h, e2.m) + " · " + totalPrice(state.dur) + " ج";
+  } else {
+    btn.disabled = true;
+    btn.textContent = state.start ? "اختار بداية تانية" : "اختار وقت البداية";
+  }
+
+  el("dayHint").textContent = shortDay(d) + " · " + shortDate(state.days[d]);
+  var fm = freeMinutes(d);
+  el("slotHint").textContent = fm ? shortDay(d) + " · " + durLabel(fm) + " فاضية" : shortDay(d) + " · مليان";
+  el("durHint").textContent = state.dur ? durLabel(state.dur) + " · " + totalPrice(state.dur) + " جنيه" : "";
+}
+
+function openSheet(start, dur) {
+  state.start = start;
+  state.dur = dur;
+  var e = endOf(start.h, start.m, dur);
+  el("sumDay").textContent = dayLabel(state.day) + " · " + shortDate(state.days[state.day]);
+  el("sumTime").textContent = "من " + slotLabel(start.h, start.m) + " لـ " + slotLabel(e.h, e.m);
+  el("sumPrice").textContent = durLabel(dur) + " · " + totalPrice(dur) + " جنيه";
+  el("nameErr").classList.remove("on");
+  el("phoneErr").classList.remove("on");
+  el("name").removeAttribute("aria-invalid");
+  el("phone").removeAttribute("aria-invalid");
+
+  el("scrim").hidden = false;
+  el("sheet").hidden = false;
+  requestAnimationFrame(function () {
+    el("scrim").classList.add("on");
+    el("sheet").classList.add("on");
+  });
+  document.body.style.overflow = "hidden";
+  setTimeout(function () { el("name").focus({ preventScroll: true }); }, 240);
+}
+
+function closeSheet() {
+  el("scrim").classList.remove("on");
+  el("sheet").classList.remove("on");
+  document.body.style.overflow = "";
+  setTimeout(function () {
+    el("scrim").hidden = true;
+    el("sheet").hidden = true;
+  }, 200);
+}
+
+function bookingCode() {
+  var s = Date.now().toString(36).slice(-4).toUpperCase();
+  var r = Math.random().toString(36).slice(2, 4).toUpperCase();
+  return s + r;
+}
+
+/* ---------- طلبات الحجز (محفوظة على الجهاز) ---------- */
+var REQ_KEY = "pitch.requests.v1";
+var STATUS_TEXT = {
+  pending: "بانتظار تأكيد صاحب الملعب",
+  ok: "صاحب الملعب أكد الحجز",
+  no: "صاحب الملعب اعتذر عن الميعاد"
+};
+function loadRequests() {
+  try { return JSON.parse(localStorage.getItem(REQ_KEY) || "[]"); } catch (e) { return []; }
+}
+function storeRequests(all) {
+  try { localStorage.setItem(REQ_KEY, JSON.stringify(all.slice(0, 40))); } catch (e) {}
+}
+function saveRequest(r) {
+  var all = loadRequests();
+  all.unshift(r);
+  storeRequests(all);
+}
+function requestById(id) {
+  var all = loadRequests();
+  for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+  return null;
+}
+function renderTicketStatus(id) {
+  var box = el("tkStatus"), txt = el("tkStatusText");
+  if (!box || !txt) return;
+  var r = requestById(id);
+  var s = r ? r.status : "pending";
+  box.className = "tk-status" + (s === "ok" ? " ok" : s === "no" ? " no" : "");
+  txt.textContent = STATUS_TEXT[s] || STATUS_TEXT.pending;
+  el("done").dataset.req = id;
+}
+
+/* ---------- محادثة صاحب الملعب (محفوظة على الجهاز) ---------- */
+var THREADS_KEY = "pitch.threads.v2";
+var WHO_KEY = "pitch.who.v2";
+function allThreads() {
+  try { return JSON.parse(localStorage.getItem(THREADS_KEY) || "{}"); } catch (e) { return {}; }
+}
+function saveThreads(o) {
+  try { localStorage.setItem(THREADS_KEY, JSON.stringify(o)); } catch (e) {}
+}
+function myThreadId() {
+  var id = null;
+  try { id = localStorage.getItem(WHO_KEY); } catch (e) {}
+  if (!id) {
+    id = "z" + Date.now().toString(36).slice(-6);
+    try { localStorage.setItem(WHO_KEY, id); } catch (e) {}
+  }
+  return id;
+}
+function myThread() {
+  var o = allThreads(), id = myThreadId();
+  if (!o[id]) o[id] = { id: id, name: "", phone: "", msgs: [], at: Date.now() };
+  return o[id];
+}
+function pushThreadMsg(who, text) {
+  var o = allThreads(), id = myThreadId();
+  if (!o[id]) o[id] = { id: id, name: "", phone: "", msgs: [], at: Date.now() };
+  o[id].msgs.push({ who: who, text: text, at: Date.now() });
+  o[id].at = Date.now();
+  saveThreads(o);
+}
+function linkThread(name, phone) {
+  var o = allThreads(), id = myThreadId();
+  if (!o[id]) o[id] = { id: id, msgs: [], at: Date.now() };
+  if (name) o[id].name = name;
+  if (phone) o[id].phone = phone;
+  saveThreads(o);
+}
+
+function bookingText(name, phone, code) {
+  var e = endOf(state.start.h, state.start.m, state.dur);
+  return "حجز جديد — " + VENUE.name + "\n" +
+    "كود الحجز: " + code + "\n" +
+    "اليوم: " + dayLabel(state.day) + " " + shortDate(state.days[state.day]) + "\n" +
+    "الميعاد: من " + slotLabel(state.start.h, state.start.m) + " لـ " + slotLabel(e.h, e.m) + "\n" +
+    "المدة: " + durLabel(state.dur) + "\n" +
+    "السعر: " + totalPrice(state.dur) + " جنيه\n" +
+    "الاسم: " + name + "\n" +
+    "الموبايل: " + phone;
+}
+
+function confirmBooking() {
+  var name = el("name").value.trim();
+  var phone = el("phone").value.replace(/[\s-]/g, "");
+  var ok = true;
+
+  if (name.length < 2) {
+    el("nameErr").classList.add("on");
+    el("name").setAttribute("aria-invalid", "true");
+    ok = false;
+  } else {
+    el("nameErr").classList.remove("on");
+    el("name").removeAttribute("aria-invalid");
+  }
+
+  if (!/^01[0125][0-9]{8}$/.test(phone)) {
+    el("phoneErr").classList.add("on");
+    el("phone").setAttribute("aria-invalid", "true");
+    ok = false;
+  } else {
+    el("phoneErr").classList.remove("on");
+    el("phone").removeAttribute("aria-invalid");
+  }
+
+  if (!ok) {
+    (el("name").getAttribute("aria-invalid") ? el("name") : el("phone")).focus();
+    return;
+  }
+
+  var code = bookingCode();
+  var start = state.start, dur = state.dur;
+  var e = endOf(start.h, start.m, dur);
+  var price = totalPrice(dur);
+
+  for (var i = 0; i < dur / 30; i++) {
+    var c = endOf(start.h, start.m, i * 30);
+    var key = slotKey(c.h, c.m);
+    if (state.booked[state.day].indexOf(key) === -1) state.booked[state.day].push(key);
+  }
+
+  el("rVenue").textContent = VENUE.name;
+  el("rTime").textContent = slotLabel(start.h, start.m);
+  el("rEnd").textContent = slotLabel(e.h, e.m);
+  el("rDay").textContent = dayLabel(state.day) + " " + shortDate(state.days[state.day]) + " · " + durLabel(dur);
+  el("rName").textContent = name;
+  el("rPhone").textContent = phone;
+  el("rDur").textContent = durLabel(dur);
+  el("rPrice").textContent = price + " جنيه";
+  el("rCode").textContent = code;
+  el("waBook").href = "https://wa.me/" + VENUE.phone + "?text=" +
+    encodeURIComponent(bookingText(name, phone, code));
+
+  saveRequest({
+    id: code, name: name, phone: phone,
+    day: dayLabel(state.day) + " " + shortDate(state.days[state.day]),
+    hour: "من " + slotLabel(start.h, start.m) + " لـ " + slotLabel(e.h, e.m),
+    dur: durLabel(dur), price: price,
+    status: "pending", at: Date.now()
+  });
+  linkThread(name, phone);
+  renderTicketStatus(code);
+  closeSheet();
+  el("done").classList.add("on");
+  window.scrollTo(0, 0);
+}
+
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+function addToCalendar() {
+  if (!state.start) return;
+  var d = state.days[state.day];
+  var st = new Date(d.getFullYear(), d.getMonth(), d.getDate(), state.start.h, state.start.m, 0);
+  var en = new Date(st.getTime() + state.dur * 60000);
+  function f(x) { return x.getFullYear() + pad2(x.getMonth() + 1) + pad2(x.getDate()) + "T" + pad2(x.getHours()) + pad2(x.getMinutes()) + "00"; }
+  var code = el("rCode").textContent;
+  var stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+  var lines = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//pitch-booking//AR", "CALSCALE:GREGORIAN",
+    "BEGIN:VEVENT", "UID:" + code + "@pitch-booking", "DTSTAMP:" + stamp,
+    "DTSTART:" + f(st), "DTEND:" + f(en),
+    "SUMMARY:" + VENUE.name + " — حجز ملعب",
+    "LOCATION:" + VENUE.name,
+    "DESCRIPTION:كود الحجز " + code + " · " + durLabel(state.dur) + " · " + totalPrice(state.dur) + " جنيه",
+    "END:VEVENT", "END:VCALENDAR"
+  ];
+  var blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "booking-" + code + ".ics";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+}
+
+/* ============================================================
+   أقرب ميعاد فاضي + شريط الحجز اللي بيفضل تحت
+   ============================================================ */
+function nearestFreeStart(d) {
+  for (var h = VENUE.openHour; h < VENUE.closeHour; h++) {
+    if (hourState(d, h) === "taken") continue;
+    if (maxMinutes(d, h, 0) >= VENUE.minDur) return h;
+  }
+  return -1;
+}
+
+function paintNearest() {
+  var btn = el("nearestBtn");
+  if (!btn) return;
+  var d = state.day, h = nearestFreeStart(d);
+  if (h < 0) {
+    for (var k = 1; k <= 6; k++) {
+      var j = (d + k) % 7, hh = nearestFreeStart(j);
+      if (hh >= 0) { d = j; h = hh; break; }
+    }
+  }
+  if (h < 0) { btn.hidden = true; return; }
+  btn.hidden = false;
+  el("nearestTxt").innerHTML = "أقرب ميعاد فاضي: <b>" + shortDay(d) + " " + slotLabel(h, 0) + "</b>";
+}
+
+var ctaVisible = true;
+function paintPickbar() {
+  var bar = el("pickbar");
+  if (!bar) return;
+  var ready = !!(state.start && state.dur);
+  var show = ready && !ctaVisible && el("sheet").hidden &&
+             !el("done").classList.contains("on") && el("chat").hidden;
+  if (ready) {
+    var e = endOf(state.start.h, state.start.m, state.dur);
+    el("pbTime").textContent = slotLabel(state.start.h, state.start.m) + " – " + slotLabel(e.h, e.m);
+    el("pbPrice").textContent = durLabel(state.dur) + " · " + totalPrice(state.dur) + " جنيه";
+  }
+  bar.classList.toggle("on", show);
+  document.body.classList.toggle("has-pickbar", show);
+}
+
+function paintBookingUi() { paintNearest(); paintPickbar(); }
+
+document.addEventListener("DOMContentLoaded", function () {
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (rows) {
+      ctaVisible = rows[0].isIntersecting;
+      paintPickbar();
+    }, { threshold: 0 }).observe(el("bookBtn"));
+  }
+  el("nearestBtn").addEventListener("click", function () {
+    var d = state.day, h = nearestFreeStart(d);
+    if (h < 0) {
+      for (var k = 1; k <= 6; k++) {
+        var j = (d + k) % 7, hh = nearestFreeStart(j);
+        if (hh >= 0) { selectDay(j); h = hh; break; }
+      }
+    }
+    if (h < 0) return;
+    setStart(h, 0);
+    setTimeout(function () { el("days").scrollIntoView({ block: "center", behavior: "smooth" }); }, 80);
+  });
+  el("pbGo").addEventListener("click", function () {
+    if (state.start && state.dur) openSheet(state.start, state.dur);
+  });
+  document.addEventListener("click", function () { setTimeout(paintBookingUi, 0); }, true);
+  paintBookingUi();
+});
+
+function resetAll() {
+  el("done").classList.remove("on");
+  el("name").value = "";
+  el("phone").value = "";
+  state.start = null;
+  state.dur = 0;
+  renderDial();
+  window.scrollTo(0, 0);
+}
+
+(function init() {
+  document.title = VENUE.name + " — احجز ساعتك";
+  el("venueName").textContent = VENUE.name;
+  el("topName").textContent = VENUE.name;
+
+  var waLink = "https://wa.me/" + VENUE.phone + "?text=" +
+    encodeURIComponent("السلام عليكم، عايز أستفسر عن حجز " + VENUE.name);
+  el("waTop").href = waLink;
+  el("waMain").href = waLink;
+
+  Array.prototype.forEach.call(document.querySelectorAll(".badge"), function (b) {
+    b.innerHTML = BADGE_SVG;
+  });
+
+  var open = VENUE.openHour, close = VENUE.closeHour;
+  el("statPrice").textContent = VENUE.price + " ج";
+  el("statHours").textContent = (open%12===0?12:open%12) + " – " + (close%12===0?12:close%12) + " م";
+  setFreeStat();
+
+  var nowH = new Date().getHours();
+  var isOpen = nowH >= VENUE.openHour && nowH < VENUE.closeHour;
+  el("statusTxt").textContent = isOpen ? "مفتوح دلوقتي" : "مقفول دلوقتي";
+  if (!isOpen) {
+    var st = document.querySelector(".status");
+    if (st) { st.style.color = "var(--dim)"; st.style.background = "var(--surface-2)"; st.style.borderColor = "var(--line)"; }
+  }
+
+  buildDays();
+  selectDay(0);
+  setFreeStat();
+
+  Array.prototype.forEach.call(el("halfs").children, function (btn) {
+    btn.addEventListener("click", function () {
+      if (!state.start) return;
+      var mm = Number(btn.dataset.m);
+      if (isTaken(state.day, state.start.h, mm)) return;
+      setStart(state.start.h, mm);
+    });
+  });
+  el("bookBtn").addEventListener("click", function () {
+    if (state.start && state.dur && maxMinutes(state.day, state.start.h, state.start.m) >= state.dur) {
+      openSheet(state.start, state.dur);
+    }
+  });
+
+  el("confirm").addEventListener("click", confirmBooking);
+  el("cancel").addEventListener("click", closeSheet);
+  el("scrim").addEventListener("click", closeSheet);
+  el("again").addEventListener("click", resetAll);
+  el("calBtn").addEventListener("click", addToCalendar);
+
+  [el("name"), el("phone")].forEach(function (input) {
+    input.addEventListener("focus", function () {
+      setTimeout(function () { input.scrollIntoView({ block: "center", behavior: "smooth" }); }, 260);
+    });
+  });
+  el("phone").addEventListener("input", function (e) {
+    e.target.value = e.target.value.replace(/[^\d]/g, "");
+  });
+  el("phone").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); confirmBooking(); }
+  });
+  el("name").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); el("phone").focus(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !el("sheet").hidden) closeSheet();
+  });
+})();
+
+</script>
+<script>
+
+/* ============================================================
+   المحادثة: مساعد الملعب + شات مباشر مع صاحب الملعب
+   ============================================================ */
+(function () {
+  var chat = el("chat"), msgs = el("msgs"), input = el("chatInput"), form = el("chatForm");
+  var tabA = el("tabAssistant"), tabO = el("tabOwner"), tabDot = el("tabDot");
+  var mode = "assistant";
+  var awaitingDay = false, started = false, stale = false, pendingRange = null;
+  var poll = null;
+
+  /* ---------- helpers on the live slot data ---------- */
+  function freeHours(d) {
+    var out = [];
+    for (var h = VENUE.openHour; h < VENUE.closeHour; h++) if (hourState(d, h) !== "taken") out.push(h);
+    return out;
+  }
+  function nearestFree(d) {
+    for (var k = 1; k <= 6; k++) { var j = (d + k) % 7; if (freeHours(j).length) return j; }
+    return null;
+  }
+  function waOpen(msg) {
+    window.open("https://wa.me/" + VENUE.phone + "?text=" + encodeURIComponent(msg), "_blank");
+  }
+  function askOwner() { waOpen("السلام عليكم، عايز أستفسر عن حجز " + VENUE.name); }
+  function askOwnerFull(d) {
+    waOpen("السلام عليكم، يوم " + dayLabel(d) + " " + shortDate(state.days[d]) +
+      " مليان في " + VENUE.name + ". عايز أعرف لو فيه إلغاء أو ميعاد تاني.");
+  }
+  function selectDay(d) { window.selectDay(d); }
+
+  function pickStart(d, h, m) {
+    selectDay(d);
+    window.setStart(h, m);
+    stale = true;
+    closeChat();
+    setTimeout(function () {
+      var sec = document.querySelector(".card");
+      if (!sec) return;
+      var y = sec.getBoundingClientRect().top + window.pageYOffset - 70;
+      window.scrollTo({ top: y < 0 ? 0 : y, behavior: "smooth" });
+    }, 200);
+    return true;
+  }
+  function openBooking(d, h, m, dur) {
+    if (isTaken(d, h, m)) return false;
+    if (maxMinutes(d, h, m) < dur) return false;
+    selectDay(d);
+    window.openSheet({ h: h, m: m }, dur);
+    stale = true;
+    closeChat();
+    return true;
+  }
+  function rangeLine(d, h, m, dur) {
+    return dayLabel(d) + " " + rangeText(h, m, dur) + " · " + durLabel(dur) + " · " + totalPrice(dur) + " جنيه";
+  }
+
+  /* ---------- bubbles ---------- */
+  function down() { msgs.scrollTop = msgs.scrollHeight; }
+  function bubble(text, who) {
+    var b = document.createElement("div");
+    b.className = "bub " + who;
+    b.textContent = text;
+    msgs.appendChild(b); down();
+    return b;
+  }
+  function chips(items) {
+    var old = msgs.querySelectorAll(".chips");
+    for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+    var box = document.createElement("div");
+    box.className = "chips";
+    items.forEach(function (it) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (it.wa ? " wa" : "");
+      b.textContent = it.label;
+      b.addEventListener("click", function () {
+        if (box.parentNode) box.parentNode.removeChild(box);
+        bubble(it.label, "me");
+        it.act(it);
+      });
+      box.appendChild(b);
+    });
+    msgs.appendChild(box); down();
+  }
+  function say(text, items) {
+    var t = bubble("…", "bot typing");
+    setTimeout(function () {
+      t.className = "bub bot";
+      t.textContent = text;
+      if (items && items.length) chips(items);
+      down();
+      requestAnimationFrame(down);
+    }, 320);
+  }
+
+  /* ---------- language ---------- */
+  function norm(x) {
+    return String(x || "")
+      .replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627")
+      .replace(/\u0649/g, "\u064A")
+      .replace(/\u0629/g, "\u0647")
+      .replace(/[\u064B-\u0652\u0640]/g, "")
+      .replace(/[\u061F?!.,\u060C]/g, " ")
+      .replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  var DAY_ALIASES = [
+    ["الاحد", "احد"],
+    ["الاتنين", "الاثنين", "اتنين", "اثنين"],
+    ["التلات", "الثلاث", "ثلاثاء", "التلاتاء"],
+    ["الاربع", "الاربعاء", "اربع"],
+    ["الخميس"],
+    ["الجمعه"],
+    ["السبت"]
+  ];
+  function findDay(t) {
+    if (/بعد بكره/.test(t)) return 2;
+    if (/بكره|غدا/.test(t)) return 1;
+    if (/النهارده|اليوم|دلوقتي|حالا/.test(t)) return 0;
+    for (var g = 0; g < DAY_ALIASES.length; g++) {
+      for (var a = 0; a < DAY_ALIASES[g].length; a++) {
+        if (t.indexOf(DAY_ALIASES[g][a]) !== -1) {
+          for (var d = 0; d < 7; d++) if (norm(AR_DAYS[state.days[d].getDay()]) === DAY_ALIASES[g][0]) return d;
+        }
+      }
+    }
+    var m = t.match(/(\d{1,2})\s*\/\s*(\d{1,2})/);
+    if (m) {
+      for (var i = 0; i < 7; i++) {
+        if (state.days[i].getDate() == +m[1] && state.days[i].getMonth() + 1 == +m[2]) return i;
+      }
+    }
+    return null;
+  }
+  function findHour(t) {
+    var mm = /ونص|نص|نصف|:30/.test(t) ? 30 : 0;
+    var m = t.match(/(?:الساعه)\s*(\d{1,2})/) || t.match(/(\d{1,2})\s*(?:بالليل|المسا|مساء|العصر|بالعصر|م)\b/);
+    if (!m) return null;
+    var n = +m[1];
+    if (n < 12) n += 12;
+    if (n < VENUE.openHour || n >= VENUE.closeHour) return null;
+    return { h: n, m: mm };
+  }
+  function findRange(t) {
+    var m = t.match(/من\s*(\d{1,2})(?::(\d{2}))?(?:\s*(?:ونص|نص|نصف))?\s*(?:ل|لحد|لين|الي|حتي)\s*(\d{1,2})(?::(\d{2}))?(?:\s*(?:ونص|نص|نصف))?/);
+    if (!m) return null;
+    var h1 = +m[1], h2 = +m[3];
+    var m1 = m[2] ? +m[2] : (/ونص|نص|نصف/.test(m[0].split(/\s*ل/)[0]) ? 30 : 0);
+    var m2 = m[4] ? +m[4] : (/ونص|نص|نصف/.test(m[0].split(/\s*ل/).slice(1).join("")) ? 30 : 0);
+    if (h1 < 12) h1 += 12;
+    if (h2 < 12) h2 += 12;
+    var dur = (h2 * 60 + m2) - (h1 * 60 + m1);
+    if (dur <= 0) return null;
+    if (h1 < VENUE.openHour || h1 >= VENUE.closeHour) return null;
+    if (h2 * 60 + m2 > VENUE.closeHour * 60) return null;
+    return { h: h1, m: m1, dur: dur };
+  }
+  function findDur(t) {
+    if (/ساعتين ونص|ساعه ونص|ساعه و نص/.test(t)) return 90;
+    if (/ساعتين|ساعتان/.test(t)) return 120;
+    if (/تلات ساعات|3 ساعات|ثلاث ساعات/.test(t)) return 180;
+    if (/نص ساعه/.test(t)) return 30;
+    return null;
+  }
+
+  /* ---------- answers ---------- */
+  function dayChips() {
+    var out = [];
+    for (var i = 0; i < 7; i++) {
+      (function (d) {
+        out.push({
+          label: dayLabel(d) + " " + shortDate(state.days[d]), d: d,
+          act: function (it) {
+            awaitingDay = false;
+            if (pendingRange) { var rg = pendingRange; pendingRange = null; tryRange(it.d, rg); }
+            else bookDay(it.d);
+          }
+        });
+      })(i);
+    }
+    return out;
+  }
+  function hourChips(d) {
+    return freeSlots(d).slice(0, 10).map(function (sl) {
+      return {
+        label: slotLabel(sl.h, sl.m), d: d, h: sl.h, m: sl.m,
+        act: function (it) { chooseStart(it.d, it.h, it.m); }
+      };
+    });
+  }
+  function chooseStart(d, h, m) {
+    var max = Math.min(maxMinutes(d, h, m), VENUE.maxDur);
+    if (max < VENUE.minDur) { say("الوقت ده مش فاضي كفاية بعد " + slotLabel(h, m) + ".\nاختار بداية تانية:", hourChips(d)); return; }
+    var e = endOf(h, m, max);
+    say("تمام، البداية " + slotLabel(h, m) + " يوم " + dayLabel(d) + ".\nفاضي بعدها لحد " + slotLabel(e.h, e.m) + ".\nعلى الصفحة اختار المدة، وبعدها اسمك ورقمك.");
+    setTimeout(function () { pickStart(d, h, m); }, 1200);
+  }
+  function noSlots(d) {
+    var near = nearestFree(d);
+    if (near === null) {
+      say("الأيام السبعة الجاية كلها مليانة، مفيش ولا ميعاد فاضي.", [
+        { label: "كلم صاحب الملعب", wa: true, act: askOwner }
+      ]);
+      return;
+    }
+    say("يوم " + dayLabel(d) + " مليان للأسف، مفيش ولا ساعة فاضية.\n" +
+      "أقرب يوم فيه مواعيد هو " + dayLabel(near) + " (" + shortDate(state.days[near]) + ") وفاضي فيه " + freeHours(near).length + " مواعيد.\nتحب أحجزلك فيه؟", [
+        { label: "احجز " + dayLabel(near), d: near, act: function (it) { bookDay(it.d); } },
+        { label: "كلم صاحب الملعب", wa: true, act: function () { askOwnerFull(d); } }
+      ]);
+  }
+  function availability(d) {
+    if (!freeHours(d).length) { noSlots(d); return; }
+    say("أكيد، يوم " + dayLabel(d) + " (" + shortDate(state.days[d]) + ") فاضي فيه " + freeHours(d).length + " مواعيد.\nاختار البداية وأنا أفتحلك الحجز:", hourChips(d));
+  }
+  function tryRange(d, rg) {
+    if (isTaken(d, rg.h, rg.m) || maxMinutes(d, rg.h, rg.m) < rg.dur) {
+      say("الميعاد ده مش فاضي يوم " + dayLabel(d) + " كله.\nفاضي يومها " + freeHours(d).length + " مواعيد، اختار بداية:", hourChips(d));
+      return;
+    }
+    say("تمام، " + rangeLine(d, rg.h, rg.m, rg.dur) + ".\nفتحتلك الحجز، كمّل بياناتك.");
+    setTimeout(function () { openBooking(d, rg.h, rg.m, rg.dur); }, 900);
+  }
+  function bookDay(d) {
+    var fs = freeSlots(d), pick = null;
+    for (var i = 0; i < fs.length; i++) {
+      if (Math.min(maxMinutes(d, fs[i].h, fs[i].m), VENUE.maxDur) >= VENUE.minDur) { pick = fs[i]; break; }
+    }
+    if (!pick) { noSlots(d); return; }
+    var dur = fitDur(d, pick.h, pick.m, VENUE.minDur);
+    say("تمام، أقرب ميعاد فاضي يوم " + dayLabel(d) + " هو " + slotLabel(pick.h, pick.m) + " لمدة " + durLabel(dur) + ".\nفتحتلك الحجز، كمّل اسمك ورقمك.");
+    setTimeout(function () { openBooking(d, pick.h, pick.m, dur); }, 900);
+  }
+  function price(d) {
+    say("الساعة في " + VENUE.name + " بـ " + VENUE.price + " جنيه.\n" +
+      "وتحجز من ساعة لحد " + durLabel(VENUE.maxDur) + " — يعني من 8:30 لـ 10 = " + totalPrice(90) + " جنيه.\n" +
+      "الحجز مبدئي، وصاحب الملعب بيأكده معاك.", [
+      { label: "المواعيد الفاضية", d: d, act: function (it) { availability(it.d); } },
+      { label: "كلّم صاحب الملعب", act: function () { openChat("owner"); } }
+    ]);
+  }
+  function takenTap(h) {
+    var d = state.day;
+    openChat("assistant", true);
+    var free = freeSlots(d);
+    if (!free.length) { setTimeout(function () { noSlots(d); }, 240); return; }
+    var target = h * 60;
+    var near = free.slice().sort(function (a, b) {
+      return Math.abs(a.h * 60 + a.m - target) - Math.abs(b.h * 60 + b.m - target) ||
+             (a.h * 60 + a.m) - (b.h * 60 + b.m);
+    }).slice(0, 3).sort(function (a, b) { return (a.h * 60 + a.m) - (b.h * 60 + b.m); });
+    var items = near.map(function (x) {
+      return { label: slotLabel(x.h, x.m), d: d, h: x.h, m: x.m, act: function (it) { chooseStart(it.d, it.h, it.m); } };
+    });
+    items.push({ label: "كلّم صاحب الملعب", act: function () { openChat("owner"); } });
+    say("الساعة " + slotLabel(h, 0) + " محجوزة يوم " + dayLabel(d) + ".\n" +
+      "أقرب بدايات فاضية: " + near.map(function (x) { return slotLabel(x.h, x.m); }).join(" · ") + ".\n" +
+      "تحب نبدأ امتى؟", items);
+  }
+  function openingHours() {
+    say("الملعب شايف من " + hourLabel(VENUE.openHour) + " لحد " + hourLabel(VENUE.closeHour) + " كل يوم.\n" +
+      "أقل حجز " + durLabel(VENUE.minDur) + "، وأقصى مدة " + durLabel(VENUE.maxDur) + ".");
+  }
+  function where() {
+    if (VENUE.area) {
+      say("الملعب في " + VENUE.area + ".\nلو محتاج وصف أدق كلّم صاحب الملعب.", [
+        { label: "كلّم صاحب الملعب", act: function () { openChat("owner"); } }
+      ]);
+    } else {
+      say("العنوان مش متسجل عندي للأسف.\nكلّم صاحب الملعب وهو يوصّفلك المكان بالظبط.", [
+        { label: "كلّم صاحب الملعب", act: function () { openChat("owner"); } }
+      ]);
+    }
+  }
+  function fallback() {
+    say("مش عارف أجاوب على ده بصراحة، ومش هخترع لك إجابة.\nأقدر أساعدك في المواعيد الفاضية، والسعر، والحجز. أو كلّم صاحب الملعب.", [
+      { label: "المواعيد الفاضية", d: state.day, act: function (it) { availability(it.d); } },
+      { label: "بكام الساعة؟", d: state.day, act: function (it) { price(it.d); } },
+      { label: "كلّم صاحب الملعب", act: function () { openChat("owner"); } }
+    ]);
+  }
+
+  /* ---------- router ---------- */
+  function handle(raw) {
+    var t = norm(raw);
+    if (!t) return;
+
+    if (/شكرا|تسلم|مشكور|ربنا يكرمك/.test(t)) { awaitingDay = false; say("العفو، تحت أمرك في أي وقت."); return; }
+
+    if (awaitingDay) {
+      var picked = findDay(t);
+      awaitingDay = false;
+      if (picked !== null) {
+        if (pendingRange) { var rg0 = pendingRange; pendingRange = null; tryRange(picked, rg0); }
+        else bookDay(picked);
+        return;
+      }
+      if (/مش عايز|لا |خلاص|مش دلوقتي/.test(t)) { say("ماشي، لو احتجت أي حاجة أنا هنا."); return; }
+    }
+
+    var d = findDay(t), h = findHour(t), rg = findRange(t);
+
+    if (/بكام|سعر|تمن|تكلف|فلوس|كام الساعه/.test(t)) { price(state.day); return; }
+    if (/بتفتح|بتقفل|مواعيد العمل|ساعات العمل|امتي|امتى/.test(t) && /فتح|قفل|شغل|مواعيد/.test(t)) { openingHours(); return; }
+    if (/فين|عنوان|مكان|لوكيشن|اوصل|وصل/.test(t)) { where(); return; }
+
+    if (/احجز|حجز|نلعب|عايز العب|عاوز العب/.test(t)) {
+      if (d === null) {
+        pendingRange = rg;
+        awaitingDay = true;
+        say("تحب تحجز أنهي يوم؟", dayChips());
+        return;
+      }
+      if (rg) { tryRange(d, rg); return; }
+      var free = freeHours(d);
+      if (!free.length) { noSlots(d); return; }
+      if (h !== null) {
+        if (!isTaken(d, h.h, h.m)) {
+          var want = findDur(t) || VENUE.minDur;
+          var dur = fitDur(d, h.h, h.m, want);
+          if (!dur) {
+            say("الساعة " + slotLabel(h.h, h.m) + " محجوزة يوم " + dayLabel(d) + ".\nفاضي يومها " + free.length + " مواعيد، اختار:", hourChips(d));
+            return;
+          }
+          say("تمام، " + rangeLine(d, h.h, h.m, dur) + ".\nفتحتلك الحجز، كمّل بياناتك.");
+          setTimeout(function () { openBooking(d, h.h, h.m, dur); }, 900);
+        } else {
+          say("الساعة " + slotLabel(h.h, h.m) + " محجوزة يوم " + dayLabel(d) + ".\nفاضي يومها " + free.length + " مواعيد، اختار:", hourChips(d));
+        }
+        return;
+      }
+      bookDay(d);
+      return;
+    }
+
+    if (/متاح|فاضي|فاضيه|مواعيد|معاد|ميعاد|اوقات|ايه الكلام/.test(t)) {
+      availability(d === null ? state.day : d);
+      return;
+    }
+
+    if (/سلام|ازيك|اهلا|مرحبا|هاي/.test(t)) {
+      say("أهلاً بيك في " + VENUE.name + ".\nأقدر أقولك المواعيد الفاضية وأحجزلك في ثانية.", openingChips());
+      return;
+    }
+
+    fallback();
+  }
+
+  function openingChips() {
+    return [
+      { label: "فيه معاد النهاردة؟", d: 0, act: function (it) { availability(it.d); } },
+      { label: "بكام الساعة؟", d: state.day, act: function (it) { price(it.d); } },
+      { label: "عايز أحجز", act: function () { awaitingDay = true; say("تحب تحجز أنهي يوم؟", dayChips()); } },
+      { label: "كلّم صاحب الملعب", act: function () { openChat("owner"); } }
+    ];
+  }
+
+  /* ---------- owner thread ---------- */
+  function renderThread() {
+    msgs.innerHTML = "";
+    var t = myThread();
+    if (!t.msgs.length) {
+      var s = document.createElement("div");
+      s.className = "bub sys";
+      s.textContent = "اكتب رسالتك لصاحب الملعب وهو هيرد عليك هنا.";
+      msgs.appendChild(s);
+    }
+    t.msgs.forEach(function (m) {
+      var b = document.createElement("div");
+      b.className = "bub " + (m.who === "owner" ? "bot" : "me");
+      b.textContent = m.text;
+      msgs.appendChild(b);
+    });
+    down();
+  }
+  function threadCount() { return myThread().msgs.length; }
+
+  /* ---------- open / close / tabs ---------- */
+  function setMode(m) {
+    mode = m;
+    var isA = m === "assistant";
+    tabA.setAttribute("aria-selected", isA ? "true" : "false");
+    tabO.setAttribute("aria-selected", isA ? "false" : "true");
+    el("chatTitle").textContent = isA ? "مساعد الملعب" : "صاحب الملعب";
+    el("chatSub").textContent = isA ? "متاح دلوقتي · بيرد فورًا" : "بيرد عليك هنا";
+    el("chatNote").hidden = isA;
+    el("chatInput").placeholder = isA ? "اكتب سؤالك…" : "اكتب رسالتك…";
+    if (isA) {
+      tabDot.hidden = true;
+      started = false; stale = true;
+    } else {
+      tabDot.hidden = true;
+      renderThread();
+    }
+  }
+
+  function openChat(which, silent) {
+    var m = which || "assistant";
+    chat.hidden = false;
+    el("scrim").hidden = false;
+    requestAnimationFrame(function () {
+      el("scrim").classList.add("on");
+      chat.classList.add("on");
+    });
+    document.body.style.overflow = "hidden";
+    if (m === "assistant") {
+      if (stale) { msgs.innerHTML = ""; started = false; stale = false; }
+      setMode("assistant");
+      if (!started) {
+        started = true;
+        if (!silent) {
+          setTimeout(function () {
+            say("أهلاً بيك في " + VENUE.name + ".\nأنا مساعد الملعب، أقدر أقولك المواعيد الفاضية وأحجزلك في ثانية.", openingChips());
+          }, 200);
+        }
+      }
+    } else {
+      setMode("owner");
+    }
+    if (!poll) poll = setInterval(function () {
+      if (mode === "owner" && !chat.hidden) renderThread();
+    }, 2000);
+  }
+  function closeChat() {
+    if (chat.hidden) return;
+    chat.classList.remove("on");
+    setTimeout(function () { chat.hidden = true; }, 220);
+    if (el("sheet").hidden && !el("done").classList.contains("on")) {
+      el("scrim").classList.remove("on");
+      document.body.style.overflow = "";
+      setTimeout(function () { if (el("sheet").hidden) el("scrim").hidden = true; }, 200);
+    }
+  }
+
+  /* ---------- wire up ---------- */
+  el("openOwnerChat").addEventListener("click", function () { openChat("owner"); });
+  tabA.addEventListener("click", function () { if (mode !== "assistant") { msgs.innerHTML = ""; started = false; stale = false; setMode("assistant"); openChat("assistant"); } });
+  tabO.addEventListener("click", function () { if (mode !== "owner") { setMode("owner"); } });
+  window.__takenTap = takenTap;
+  window.__openOwnerChat = function () { openChat("owner"); };
+  el("chatClose").addEventListener("click", closeChat);
+  el("scrim").addEventListener("click", closeChat);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !chat.hidden) closeChat();
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = input.value.trim();
+    if (!v) return;
+    input.value = "";
+    if (mode === "owner") {
+      pushThreadMsg("me", v);
+      renderThread();
+      return;
+    }
+    bubble(v, "me");
+    handle(v);
+  });
+})();
+
+</script>
+
+<script>
+/* club skin: slot list, scroll state, reveal, count-up */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function slotRow(h, m, kind){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "slot" + (kind === "free" ? "" : " off") + (state.start && state.start.h === h && state.start.m === m ? " sel" : "");
+    b.setAttribute("data-h", h); b.setAttribute("data-m", m);
+    var lbl = (h % 12 === 0 ? 12 : h % 12) + ":" + (m < 10 ? "0" + m : m);
+    var per = h < 12 ? "ص" : "م";
+    b.innerHTML = '<span class="t"><b>' + lbl + '</b><i>' + per + '</i></span>' +
+      (kind === "taken" ? '<u>محجوز</u>' : kind === "past" ? '<u>عدّى</u>' : kind === "short" ? '<u>قرب يقفل</u>' : '');
+    if (kind !== "free") b.setAttribute("aria-disabled", "true");
+    b.addEventListener("click", function(){
+      if (kind === "free") { setStart(h, m); }
+      else if (window.__takenTap) { window.__takenTap(h); }
+    });
+    return b;
+  }
+
+  window.renderSlots = function(){
+    var box = document.getElementById("slotList");
+    if (!box) return;
+    box.innerHTML = "";
+    var d = state.day, frag = document.createDocumentFragment(), period = "";
+    for (var h = VENUE.openHour; h < VENUE.closeHour; h++){
+      var p = h < 18 ? "العصر" : "بالليل";
+      if (p !== period){
+        period = p;
+        var lab = document.createElement("div");
+        lab.className = "slots-sep"; lab.textContent = p;
+        frag.appendChild(lab);
+      }
+      for (var m = 0; m < 60; m += 30){
+        var kind = isPast(d, h, m) ? "past" : isTaken(d, h, m) ? "taken"
+                 : (maxMinutes(d, h, m) < VENUE.minDur ? "short" : "free");
+        frag.appendChild(slotRow(h, m, kind));
+      }
+    }
+    box.appendChild(frag);
+  };
+
+  try{
+    if (freeHourCount(0) < 2 && freeHourCount(1) > 0) selectDay(1);
+    window.scrollTo(0, 0);
+  }catch(e){}
+
+  var _renderDial = renderDial;
+  renderDial = function(){ _renderDial(); try { window.renderSlots(); } catch(e){} };
+  try { window.renderSlots(); } catch(e){}
+
+  var bar = document.getElementById("appbar");
+  var onScroll = function(){
+    if (!bar) return;
+    if (window.scrollY > 40) bar.classList.add("on"); else bar.classList.remove("on");
+  };
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  try{
+    var els = [].slice.call(document.querySelectorAll("[data-rv]"));
+    if (els.length && "IntersectionObserver" in window){
+      els.forEach(function(el){ el.classList.add("reveal"); });
+      var io = new IntersectionObserver(function(en){
+        en.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } });
+      }, {rootMargin:"0px 0px -6% 0px", threshold:.06});
+      els.forEach(function(el){ io.observe(el); });
+    }
+  }catch(e){}
+
+  try{
+    var row = document.getElementById("statsRow");
+    var nums = row ? [].slice.call(row.querySelectorAll("b")) : [];
+    var run = function(el){
+      if (el.getAttribute("data-counted")) return; el.setAttribute("data-counted","1");
+      var txt = el.textContent, m = txt.match(/^(\d+)/);
+      if (!m || reduce) return;
+      var target = +m[1]; if (target < 2) return;
+      var suffix = txt.slice(m[1].length), t0 = performance.now(), dur = 800;
+      var step = function(t){
+        var k = Math.min(1,(t-t0)/dur), v = Math.round(target*(1-Math.pow(1-k,3)));
+        el.textContent = v + suffix;
+        if (k<1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    if (row && nums.length && "IntersectionObserver" in window){
+      var io2 = new IntersectionObserver(function(en){
+        en.forEach(function(x){ if (x.isIntersecting){ nums.forEach(run); io2.disconnect(); } });
+      }, {threshold:.3});
+      io2.observe(row);
+    }
+  }catch(e){}
+})();
+</script>
+
+<script>
+/* ---- لو الملعب مش في مدينة معروفة، بنشيل المدينة من كل مكان ---- */
+(function () {
+  if (VENUE.area) return;
+  var i, els = document.querySelectorAll("[data-area]");
+  for (i = 0; i < els.length; i++) els[i].style.display = "none";
+  var h2 = document.getElementById("placeH2");
+  if (h2) h2.textContent = "المكان";
+  var mt = document.getElementById("placeMeta");
+  if (mt) mt.style.display = "none";
+})();
+
+/* ---- الصفحة الكاملة: الباقات، الأكاديمية، الفورم ---- */
+(function () {
+  var el2 = function (id) { return document.getElementById(id); };
+  function openWa(text) {
+    window.open("https://wa.me/" + VENUE.phone + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+  }
+
+  /* باقة → تحدد المدة وتنزل على الحجز */
+  var pbtns = document.querySelectorAll("[data-dur]");
+  for (var i = 0; i < pbtns.length; i++) {
+    pbtns[i].addEventListener("click", function (e) {
+      var want = Number(e.currentTarget.getAttribute("data-dur")) || VENUE.minDur;
+      state.dur = Math.min(want, VENUE.maxDur);
+      if (state.start) state.dur = fitDur(state.day, state.start.h, state.start.m, state.dur);
+      try { renderDial(); } catch (err) {}
+      var b = el2("book");
+      if (b) b.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  /* رقم التليفون المعروض */
+  var tel = el2("telMain");
+  if (tel) {
+    var d = String(VENUE.phone).replace(/^20/, "0");
+    tel.textContent = "اتصل · ";
+    var bdi = document.createElement("bdi");
+    bdi.setAttribute("dir", "ltr");
+    bdi.textContent = d.replace(/(\d{4})(\d{3})(\d{4})/, "$1 $2 $3");
+    tel.appendChild(bdi);
+  }
+
+  /* الاشتراك والأكاديمية */
+  var sub = el2("waSub");
+  if (sub) sub.addEventListener("click", function (e) {
+    e.preventDefault();
+    openWa("السلام عليكم، عايز أعرف تفاصيل الاشتراك الشهري في " + VENUE.name);
+  });
+  var acad = el2("waAcad");
+  if (acad) acad.addEventListener("click", function (e) {
+    e.preventDefault();
+    openWa("السلام عليكم، عايز أسجل في أكاديمية " + VENUE.name + "\nاسم الطفل: \nسنه: ");
+  });
+
+  /* فورم سريع → واتساب */
+  var f = el2("cForm");
+  if (f) f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var n = (el2("cName").value || "").trim();
+    var m = (el2("cMsg").value || "").trim();
+    if (!m) { el2("cMsg").focus(); return; }
+    openWa("السلام عليكم" + (n ? "، أنا " + n : "") + ".\n" + m);
+  });
+})();
+</script>
+</body>
+</html>
